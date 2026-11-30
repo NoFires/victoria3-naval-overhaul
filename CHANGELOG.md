@@ -2,6 +2,14 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.2] - 2026-11-30
+
+### Fixed
+- Fixed fleets getting permanently stuck around ~95% hull hit points ("Repairing" with an empty shipyard queue and unable to move) and decimal max HP caused by Victoria 3 1.15.1's unimplemented `ship_hit_points_max_mult` engine bug.
+- Replaced all 4 shared hull modifications with 4 displacement-tiered hull groups (Light / Medium / Heavy / Capital — 16 modules total) using pure non-negative integer `ship_hit_points_max_add` and displacement-scaled construction goods, re-baselining all 21 combat ship types to clean integer HP values.
+- Added an automatic temporary save-compatibility layer (`99_legacy_hull_compat.txt`) so existing saves load cleanly without errors and immediately unstick affected fleets on reload.
+- Added regression assertions in `sim_overhaul.py` banning `ship_*_max_mult`, negative `ship_hit_points_max_add`, and non-integer ship HP combinations.
+
 ## [v0.2.1] - 2026-11-22
 
 ### Fixed

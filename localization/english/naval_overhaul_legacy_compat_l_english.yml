@@ -1,0 +1,10 @@
+﻿l_english:
+ # Temporary legacy hull save-compatibility localization (remove together with common/ship_modifications/99_legacy_hull_compat.txt)
+ ship_mod_hull_standard: "Standard Balanced Hull (Legacy)"
+ ship_mod_hull_standard_desc: "Temporary save-compatibility hull structure with fixed integer hit points. Redesign or retrofit to the new displacement-tiered hull when convenient."
+ ship_mod_hull_lightweight: "Lightweight High-Speed Hull (Legacy)"
+ ship_mod_hull_lightweight_desc: "Temporary save-compatibility hull structure with fixed integer hit points. Redesign or retrofit to the new displacement-tiered hull when convenient."
+ ship_mod_hull_reinforced: "Reinforced Armored Hull (Legacy)"
+ ship_mod_hull_reinforced_desc: "Temporary save-compatibility hull structure with fixed integer hit points. Redesign or retrofit to the new displacement-tiered hull when convenient."
+ ship_mod_hull_subdivided: "Subdivided Watertight Hull (Legacy)"
+ ship_mod_hull_subdivided_desc: "Temporary save-compatibility hull structure with fixed integer hit points. Redesign or retrofit to the new displacement-tiered hull when convenient."

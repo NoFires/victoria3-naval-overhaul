@@ -1,0 +1,96 @@
+﻿# ==============================================================================
+# TEMPORARY SAVE-COMPATIBILITY SHIM (Remove in next save-breaking release)
+# ==============================================================================
+# Automatically loaded at game startup so pre-migration saves referencing the
+# legacy 4 hull IDs (`ship_mod_hull_standard/reinforced/lightweight/subdivided`)
+# load cleanly with zero error.log spam, zero `ship_hit_points_max_mult`, and
+# immediately unstuck 100% HP fleets (since `legacy_hp_add (100) <= old_base - new_base`
+# across all 21 combat ship types).
+#
+# None of these 4 keys are listed in `00_ship_types.txt`, so new games and new
+# designs exclusively use the 4-tier `ship_mod_hull_{light|medium|heavy|capital}_*`
+# modifications, and AI (ai_weight = 0) automatically transitions away from them.
+#
+# To retire this temporary compat layer later, simply delete:
+#   1. common/ship_modifications/99_legacy_hull_compat.txt
+#   2. localization/english/naval_overhaul_legacy_compat_l_english.yml
+#   3. localization/simp_chinese/naval_overhaul_legacy_compat_l_simp_chinese.yml
+# ==============================================================================
+
+ship_mod_hull_standard = {
+	type = ship_mod_slot_hull
+	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_armor_low.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_light"
+	modifier = {
+		ship_hit_points_max_add = 100
+		ship_supply_capacity_add = 5
+	}
+	construction_goods = {
+		goods_input_wood_add = 40
+	}
+	ai_weight = {
+		value = 0
+	}
+}
+
+ship_mod_hull_reinforced = {
+	type = ship_mod_slot_hull
+	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_armor_high.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_heavy"
+	unlocking_technologies = { ironclad_tech }
+	modifier = {
+		ship_power_projection_add = 15
+		ship_hit_points_max_add = 100
+		ship_suffered_hull_damage_mult = -0.10
+		ship_armor_add = 12
+		ship_movement_speed_add = -1
+		ship_supply_capacity_add = -4
+	}
+	construction_goods = {
+		goods_input_steel_add = 85
+		goods_input_iron_add = 60
+	}
+	ai_weight = {
+		value = 0
+	}
+}
+
+ship_mod_hull_lightweight = {
+	type = ship_mod_slot_hull
+	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_propulsion_high.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_propulsion_heavy"
+	unlocking_technologies = { screw_frigate }
+	modifier = {
+		ship_movement_speed_add = 2
+		ship_visibility_mult = -0.10
+		ship_supply_capacity_add = 12
+	}
+	construction_goods = {
+		goods_input_steel_add = 65
+		goods_input_engines_add = 35
+	}
+	ai_weight = {
+		value = 0
+	}
+}
+
+ship_mod_hull_subdivided = {
+	type = ship_mod_slot_hull
+	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_armor_mid.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_medium"
+	unlocking_technologies = { pre_dreadnought_tech }
+	modifier = {
+		ship_power_projection_add = 15
+		ship_hit_points_max_add = 100
+		ship_suffered_crit_chance_mult = -0.20
+		ship_suffered_hull_damage_mult = -0.15
+		ship_supply_capacity_add = -3
+	}
+	construction_goods = {
+		goods_input_steel_add = 100
+		goods_input_tools_add = 30
+	}
+	ai_weight = {
+		value = 0
+	}
+}

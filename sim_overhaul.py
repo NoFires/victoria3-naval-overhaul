@@ -968,18 +968,34 @@ def main() -> int:
     active_conflicts = [lbl for lbl, p in conflict_files if p.exists()]
     print(f"Full-file override conflicts present: {len(active_conflicts)} -> {active_conflicts}")
 
-    # Validate modifiers against Vanilla 1.15.1 modifier_type_definitions
+    # Validate modifiers against Vanilla 1.15.1 modifier_type_definitions & ban buggy ship_*_max_mult / negative HP add
     vanilla_mod_defs = load_vanilla_modifier_definitions(args.vanilla_dir)
     unknown_modifiers: List[str] = []
-    if vanilla_mod_defs:
-        mod_txt_files = list((MOD_DIR / "common").rglob("*.txt"))
-        for fp in mod_txt_files:
-            for mk in re.findall(r"^\s*((?:ship|country|building|character)_[a-z0-9_]+)\s*=", fp.read_text(encoding="utf-8-sig"), re.M):
-                if mk == "ship_group" or mk.startswith(("ship_type_", "ship_mod_", "ship_group_", "ship_veterancy_")):
-                    continue
-                if mk not in vanilla_mod_defs:
-                    unknown_modifiers.append(f"{fp.name}:{mk}")
+    banned_engine_modifiers: List[str] = []
+    negative_hp_adds: List[str] = []
+    banned_max_mults = {
+        "ship_hit_points_max_mult",
+        "ship_crew_max_mult",
+        "ship_construction_progress_max_mult",
+    }
+    mod_txt_files = list((MOD_DIR / "common").rglob("*.txt"))
+    for fp in mod_txt_files:
+        ftxt = fp.read_text(encoding="utf-8-sig")
+        for mk, mv in re.findall(r"^\s*((?:ship|country|building|character)_[a-z0-9_]+)\s*=\s*([^\s#]+)", ftxt, re.M):
+            if mk == "ship_group" or mk.startswith(("ship_type_", "ship_mod_", "ship_group_", "ship_veterancy_")):
+                continue
+            if vanilla_mod_defs and mk not in vanilla_mod_defs:
+                unknown_modifiers.append(f"{fp.name}:{mk}")
+            if mk in banned_max_mults:
+                banned_engine_modifiers.append(f"{fp.name}:{mk}={mv}")
+            if mk == "ship_hit_points_max_add":
+                try:
+                    if float(mv) < 0:
+                        negative_hp_adds.append(f"{fp.name}:{mk}={mv}")
+                except ValueError:
+                    pass
     print(f"Unknown 1.15.1 modifier keys: {len(unknown_modifiers)} -> {unknown_modifiers}")
+    print(f"Banned ship_*_max_mult / negative HP add: banned={banned_engine_modifiers}, neg_hp={negative_hp_adds}")
 
     # Check all 22 ship types: required core slots (ship_type.cpp:159), default_modifications, pool validity, utility stacking, supply ship
     required_core_slots = sorted([sl for sl, sdef in slots.items() if isinstance(sdef, dict) and sdef.get("utility") is not True])
@@ -987,6 +1003,14 @@ def main() -> int:
     missing_defaults: List[str] = []
     invalid_defaults: List[str] = []
     negative_supply_defaults: List[Tuple[str, float]] = []
+    non_integer_hp_combos: List[str] = []
+    leaked_legacy_hulls: List[str] = []
+    legacy_hull_ids = {
+        "ship_mod_hull_standard",
+        "ship_mod_hull_lightweight",
+        "ship_mod_hull_reinforced",
+        "ship_mod_hull_subdivided",
+    }
     stackable_utils_by_ship: Dict[str, List[str]] = {}
     specs_default: Dict[str, ShipSpec] = {}
     for sid, sdef in ship_types.items():
@@ -1002,6 +1026,21 @@ def main() -> int:
         for sl, mid in dm.items():
             if mid not in pools.get(sl, []):
                 invalid_defaults.append(f"{sid}:{sl}={mid}")
+            if mid in legacy_hull_ids:
+                leaked_legacy_hulls.append(f"{sid}:default:{mid}")
+        for h_mid in pools.get("ship_mod_slot_hull", []):
+            if h_mid in legacy_hull_ids:
+                leaked_legacy_hulls.append(f"{sid}:pool:{h_mid}")
+        for h_mid in pools.get("ship_mod_slot_hull", [""]):
+            for a_mid in pools.get("ship_mod_slot_armor", [""]):
+                combo = dict(dm)
+                if h_mid:
+                    combo["ship_mod_slot_hull"] = h_mid
+                if a_mid:
+                    combo["ship_mod_slot_armor"] = a_mid
+                sp_c = build_ship_spec(sid, sdef, ship_mods, combo, mod_cost_factor)
+                if sp_c.hp_max <= 0 or abs(sp_c.hp_max - round(sp_c.hp_max)) > 1e-9:
+                    non_integer_hp_combos.append(f"{sid}({h_mid}+{a_mid})={sp_c.hp_max}")
         spec = build_ship_spec(sid, sdef, ship_mods, dm, mod_cost_factor)
         specs_default[sid] = spec
         if sid != "ship_type_supply_ship" and spec.supply_capacity <= 10.0:
@@ -1148,6 +1187,14 @@ def main() -> int:
             failures.append(f"VFS merge warnings remain: {warnings}")
         if unknown_modifiers:
             failures.append(f"Unknown 1.15.1 modifier keys: {unknown_modifiers}")
+        if banned_engine_modifiers:
+            failures.append(f"Banned Victoria 3 1.15.1 ship_*_max_mult modifiers detected: {banned_engine_modifiers}")
+        if negative_hp_adds:
+            failures.append(f"Negative ship_hit_points_max_add detected: {negative_hp_adds}")
+        if non_integer_hp_combos:
+            failures.append(f"Non-integer or non-positive HP hull/armor combinations: {non_integer_hp_combos[:10]}")
+        if leaked_legacy_hulls:
+            failures.append(f"Legacy compat hull IDs leaked into 00_ship_types.txt: {leaked_legacy_hulls}")
         if missing_core_slots:
             failures.append(f"Ship types missing required core (utility=no) slots (ship_type.cpp:159): {missing_core_slots}")
         if missing_defaults or invalid_defaults:

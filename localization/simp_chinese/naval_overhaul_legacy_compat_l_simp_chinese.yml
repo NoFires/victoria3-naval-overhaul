@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ # 临时旧存档兼容船体本地化（未来可与 common/ship_modifications/99_legacy_hull_compat.txt 一并删除）
+ ship_mod_hull_standard: "标准均衡船体（旧版兼容）"
+ ship_mod_hull_standard_desc: "临时旧存档兼容船体，已移除异常百分比船体上限修正。随时可在舰船设计器中换装新版分级船体。"
+ ship_mod_hull_lightweight: "轻量化高速船体（旧版兼容）"
+ ship_mod_hull_lightweight_desc: "临时旧存档兼容船体，已移除异常百分比船体上限修正。随时可在舰船设计器中换装新版分级船体。"
+ ship_mod_hull_reinforced: "加强防护船体（旧版兼容）"
+ ship_mod_hull_reinforced_desc: "临时旧存档兼容船体，已移除异常百分比船体上限修正。随时可在舰船设计器中换装新版分级船体。"
+ ship_mod_hull_subdivided: "细密水密隔舱船体（旧版兼容）"
+ ship_mod_hull_subdivided_desc: "临时旧存档兼容船体，已移除异常百分比船体上限修正。随时可在舰船设计器中换装新版分级船体。"
