@@ -13,6 +13,22 @@
 	scripted_button = naval_arms_race_emergency_budget_btn
 	scripted_button = naval_arms_race_diplomatic_inquiry_btn
 
+	widget = {
+		gui = "gui/journal_entry_widgets/overhaul_arms_race_widgets.gui"
+		name = "widget_overhaul_hide_default_buttons"
+		container = "custom_widget_container_buttons"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/overhaul_arms_race_widgets.gui"
+		name = "widget_overhaul_arms_race_rivalry"
+		container = "custom_widget_container_je_icon"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/overhaul_arms_race_widgets.gui"
+		name = "widget_overhaul_arms_race_decrees"
+		container = "custom_widget_container_2"
+	}
+
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
@@ -31,14 +47,18 @@
 				desc = je_naval_arms_race_status_leading
 				trigger = {
 					exists = var:naval_arms_race_rival
-					navy_size >= var:naval_arms_race_rival.navy_size
+					has_variable = overhaul_fleet_power
+					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
+					var:overhaul_fleet_power >= var:naval_arms_race_rival.var:overhaul_fleet_power
 				}
 			}
 			triggered_desc = {
 				desc = je_naval_arms_race_status_trailing
 				trigger = {
 					exists = var:naval_arms_race_rival
-					navy_size < var:naval_arms_race_rival.navy_size
+					has_variable = overhaul_fleet_power
+					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
+					var:overhaul_fleet_power < var:naval_arms_race_rival.var:overhaul_fleet_power
 				}
 			}
 			triggered_desc = {
@@ -193,6 +213,7 @@
 	}
 
 	immediate = {
+		set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
 		if = {
 			limit = {
 				any_rival_country = {
@@ -207,12 +228,17 @@
 					any_scope_state = { is_coastal = yes }
 					navy_size >= 25
 				}
-				order_by = navy_size
+				order_by = overhaul_combat_fleet_power
 				position = 0
+				set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
+				save_scope_as = arms_race_locked_rival
 				prev = {
 					set_variable = {
 						name = naval_arms_race_rival
-						value = prev
+						value = scope:arms_race_locked_rival
+					}
+					je:je_naval_arms_race ?= {
+						add_involved_country = scope:arms_race_locked_rival
 					}
 				}
 			}
@@ -231,12 +257,17 @@
 						has_treaty_defensive_pact_with = { TARGET = root }
 					}
 				}
-				order_by = navy_size
+				order_by = overhaul_combat_fleet_power
 				position = 0
+				set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
+				save_scope_as = arms_race_locked_rival
 				prev = {
 					set_variable = {
 						name = naval_arms_race_rival
-						value = prev
+						value = scope:arms_race_locked_rival
+					}
+					je:je_naval_arms_race ?= {
+						add_involved_country = scope:arms_race_locked_rival
 					}
 				}
 			}
@@ -246,6 +277,7 @@
 
 	on_monthly_pulse = {
 		effect = {
+			set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
 			# Re-acquire rival if locked opponent collapsed, lost coast, or allied with us
 			if = {
 				limit = {
@@ -275,15 +307,26 @@
 							any_scope_state = { is_coastal = yes }
 							navy_size >= 25
 						}
-						order_by = navy_size
+						order_by = overhaul_combat_fleet_power
 						position = 0
+						set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
+						save_scope_as = arms_race_locked_rival
 						prev = {
 							set_variable = {
 								name = naval_arms_race_rival
-								value = prev
+								value = scope:arms_race_locked_rival
+							}
+							je:je_naval_arms_race ?= {
+								add_involved_country = scope:arms_race_locked_rival
 							}
 						}
 					}
+				}
+			}
+			else_if = {
+				limit = { exists = var:naval_arms_race_rival }
+				var:naval_arms_race_rival = {
+					set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
 				}
 			}
 		}
@@ -313,6 +356,35 @@
 				id = naval_overhaul.1
 				popup = yes
 			}
+		}
+	}
+
+	outcome = {
+		header = je_naval_arms_race_detente_header
+		effect_header = je_naval_arms_race_detente_effect_header
+		color = "gold_positive"
+		conclusion_desc = je_naval_arms_race_detente_desc
+		trigger = {
+			has_modifier = modifier_naval_arms_race_diplomatic_restraint
+			exists = var:naval_arms_race_rival
+			NOT = { has_war_with = var:naval_arms_race_rival }
+			"relations(var:naval_arms_race_rival)" >= 20
+		}
+		effect = {
+			change_relations = {
+				country = var:naval_arms_race_rival
+				value = 10
+			}
+			remove_variable = naval_arms_race_rival
+			set_variable = {
+				name = naval_arms_race_cooldown_var
+				months = 60
+			}
+			add_modifier = {
+				name = modifier_naval_arms_race_detente
+				days = 1095
+			}
+			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_DETENTE|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 

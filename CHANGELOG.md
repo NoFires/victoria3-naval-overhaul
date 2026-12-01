@@ -2,6 +2,22 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.3] - 2026-12-01
+
+### Added
+- Victoria 3 1.15.3 compatibility: merged vanilla 1.15.3 ship balance updates (Monitor pre-dreadnought obsolescence, Early Troop Ship hardwood 230 to 210, Troop Ship carrying capacity 1.25 to 2 and +0.25 naval invasion efficiency, Protected/Armored Cruiser modification cost fix) and replaced all 29 newly tech-locked default modifications so every ship blueprint works cleanly out of the box.
+- Added 5 early- and transition-era ship modifications (Shell-Gun Broadsides, Rifled Secondary Batteries, Copper Sheathing, Armored Ram Bow, and Armored Conning Tower) with differentiated icons across the 1836-1875 progression.
+- Added 3 early-to-mid-era flavor events (Shell-Gun Trials, Overseas Coaling Stations, and Ramming vs. Rifled Broadsides) plus naval battle environment graphics assets eliminating missing battle-condition asset errors.
+- Added Victorian Naval Arms Race journal widgets featuring a head-to-head ruler rivalry banner with live combat fleet power and two-column paper decree cards, plus an honorable Detente resolution when relations recover during naval restraint.
+
+### Changed
+- Ship Designer UI now displays live template counter stats, semantic empty-slot labels, and dimmed/padlocked states on core modifications whose unlocking technology has not yet been researched.
+- Reworked Naval Arms Race to lock onto a coastal rival, measure combat fleet power projection (excluding unarmed supply/troop ships), add a 50% midpoint marker and red/green glow to the rivalry bar, and support bidirectional victory, defeat, and detente outcomes.
+- Rebalanced under-tuned naval event and journal modifiers (Radar Breakthrough, Construction Boom, Victory Morale, and Flagship Triumph) and tightened era tech gates on Extra Bunkers, Underway Replenishment, and Sonar Suite.
+
+### Fixed
+- Fixed an interest group scope error in the Submarine Raiding event and balanced event choices and illustrations.
+
 ## [v0.2.2] - 2026-11-30
 
 ### Fixed

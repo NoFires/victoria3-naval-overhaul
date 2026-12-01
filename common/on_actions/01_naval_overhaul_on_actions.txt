@@ -34,6 +34,9 @@ on_monthly_pulse_country = {
 		5 = naval_overhaul.4
 		5 = naval_overhaul.5
 		5 = naval_overhaul.6
+		5 = naval_overhaul.8
+		5 = naval_overhaul.9
+		5 = naval_overhaul.10
 	}
 }
 
@@ -73,7 +76,7 @@ naval_overhaul_on_ship_constructed = {
 			}
 			add_modifier = {
 				name = modifier_naval_construction_boom
-				days = 90
+				days = 180
 			}
 		}
 	}
@@ -87,7 +90,7 @@ naval_overhaul_on_naval_battle_won = {
 			}
 			add_modifier = {
 				name = modifier_naval_victory_morale
-				days = 90
+				days = 180
 			}
 		}
 	}
@@ -119,7 +122,20 @@ naval_overhaul_on_monthly_pulse_country = {
 			set_global_variable = nte_naval_overhaul_detected
 		}
 		if = {
-			limit = { navy_size >= 300 }
+			limit = { navy_size > 0 }
+			set_variable = {
+				name = overhaul_fleet_power
+				value = overhaul_combat_fleet_power
+			}
+		}
+		else = {
+			set_variable = {
+				name = overhaul_fleet_power
+				value = 0
+			}
+		}
+		if = {
+			limit = { var:overhaul_fleet_power >= 32000 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_1 } remove_modifier = modifier_naval_hegemony_tier_1 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_2 } remove_modifier = modifier_naval_hegemony_tier_2 }
 			if = {
@@ -128,7 +144,7 @@ naval_overhaul_on_monthly_pulse_country = {
 			}
 		}
 		else_if = {
-			limit = { navy_size >= 150 }
+			limit = { var:overhaul_fleet_power >= 15000 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_1 } remove_modifier = modifier_naval_hegemony_tier_1 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_3 } remove_modifier = modifier_naval_hegemony_tier_3 }
 			if = {
@@ -137,7 +153,7 @@ naval_overhaul_on_monthly_pulse_country = {
 			}
 		}
 		else_if = {
-			limit = { navy_size >= 50 }
+			limit = { var:overhaul_fleet_power >= 5000 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_2 } remove_modifier = modifier_naval_hegemony_tier_2 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_3 } remove_modifier = modifier_naval_hegemony_tier_3 }
 			if = {

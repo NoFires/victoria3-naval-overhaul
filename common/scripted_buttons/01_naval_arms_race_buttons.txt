@@ -1,6 +1,7 @@
 ﻿naval_arms_race_emergency_budget_btn = {
 	name = "naval_arms_race_emergency_budget_btn"
 	desc = "naval_arms_race_emergency_budget_btn_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_crises.dds"
 
 	visible = {
 		always = yes
@@ -49,6 +50,7 @@
 naval_arms_race_diplomatic_inquiry_btn = {
 	name = "naval_arms_race_diplomatic_inquiry_btn"
 	desc = "naval_arms_race_diplomatic_inquiry_btn_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
 
 	visible = {
 		always = yes
@@ -83,11 +85,16 @@ naval_arms_race_diplomatic_inquiry_btn = {
 			limit = { exists = var:naval_arms_race_rival }
 			change_relations = {
 				country = var:naval_arms_race_rival
-				value = 15
+				value = 20
 			}
 		}
 		je:je_naval_arms_race ?= {
-			add_progress = { value = -12 name = naval_arms_race_progress_bar }
+			if = {
+				limit = {
+					"scripted_bar_progress(naval_arms_race_progress_bar)" > 20
+				}
+				add_progress = { value = -5 name = naval_arms_race_progress_bar }
+			}
 		}
 	}
 }

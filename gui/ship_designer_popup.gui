@@ -1130,7 +1130,16 @@ types ship_designer_popup_types
 							icon = {
 								size = { 28 28 }
 								parentanchor = center
+								alpha = "[TransparentIfFalse(ShipModificationType.HasRequiredTech)]"
 								texture = "[ShipModificationType.GetIcon]"
+							}
+
+							icon = {
+								visible = "[Not(ShipModificationType.HasRequiredTech)]"
+								size = { 16 16 }
+								parentanchor = bottom|right
+								position = { -3 -2 }
+								texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
 							}
 						}
 						}

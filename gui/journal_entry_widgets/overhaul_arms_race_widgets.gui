@@ -1,0 +1,354 @@
+﻿# Iron & Steam Naval Overhaul - Naval Arms Race Journal Widgets (own file; zero vanilla GUI override)
+types overhaul_arms_race_widget_types
+{
+	type overhaul_race_decree_card = widget {
+		size = { 250 118 }
+		alpha = "[TransparentIfFalse(IsValid( ScriptedButton.ExecuteEffect ))]"
+		tooltip = "overhaul_race_decree_card_tt"
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.28
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		background = {
+			visible = "[ScriptedButton.HasIcon]"
+			alpha = 0.24
+			using = top_illu_properties
+			texture = "[ScriptedButton.GetIcon]"
+		}
+
+		vbox = {
+			size = { 100% 100% }
+			margin = { 6 6 }
+			spacing = 4
+
+			default_header_clean = {
+				blockoverride "size" {
+					layoutpolicy_horizontal = expanding
+					size = { 0 32 }
+				}
+				blockoverride "text_mod" {
+					max_width = 230
+				}
+				blockoverride "margin" {
+					margin = { 6 0 }
+				}
+				blockoverride "header_background" {
+					background = {
+						color = { 0.0 0.0 0.0 1.0 }
+						alpha = 0.34
+						using = entry_bg_mask_top
+						texture = "gfx/interface/backgrounds/white.dds"
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							blend_mode = alphamultiply
+							texture = "gfx/interface/masks/fade_vertical_top.dds"
+						}
+					}
+				}
+				blockoverride "text_size" {
+					fontsize = 15
+				}
+				blockoverride "text" {
+					raw_text = "#b [ScriptedButton.GetName]#!"
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 4 2 }
+
+				expand = {}
+
+				flowcontainer = {
+					spacing = 5
+					margin = { 8 3 }
+
+					background = {
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.42 0.42 0.42 1.0 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					icon = {
+						visible = "[ScriptedButton.IsPossible]"
+						size = { 16 16 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+					}
+
+					icon = {
+						visible = "[Not(ScriptedButton.IsPossible)]"
+						size = { 16 16 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+					}
+
+					textbox = {
+						visible = "[ScriptedButton.IsPossible]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "overhaul_race_decree_ready"
+					}
+
+					textbox = {
+						visible = "[Not(ScriptedButton.IsPossible)]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "overhaul_race_decree_blocked"
+					}
+				}
+
+				expand = {}
+			}
+
+			widget = {
+				layoutpolicy_vertical = expanding
+			}
+
+			button = {
+				size = { 226 31 }
+				using = default_button_action
+				enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
+				onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
+				tooltip = "overhaul_race_decree_card_tt"
+
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 15
+					text = "overhaul_race_decree_enact"
+				}
+			}
+		}
+	}
+}
+
+widget = {
+	name = "widget_overhaul_hide_default_buttons"
+	size = { 0 0 }
+}
+
+# Naval Arms Race head-to-head rivalry banner (own ruler vs rival ruler with live combat fleet power)
+widget = {
+	name = "widget_overhaul_arms_race_rivalry"
+	size = { 510 232 }
+
+	background = {
+		margin = { 25 0 }
+		alpha = 0.36
+		using = top_illu_properties
+		texture = "gfx/interface/illustrations/journal/game_obj_illu_hegemony.dds"
+	}
+
+	# Own ruler & fleet power nameplate
+	widget = {
+		size = { 208 224 }
+		position = { 14 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 202 44 }
+
+			background = {
+				using = dark_area
+				alpha = 0.72
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			vbox = {
+				size = { 100% 100% }
+				margin = { 8 2 }
+
+				hbox = {
+					spacing = 5
+					parentanchor = hcenter
+
+					tiny_flag = {
+						datacontext = "[JournalEntry.GetCountry]"
+					}
+
+					textbox = {
+						autoresize = yes
+						max_width = 150
+						elide = right
+						align = center|nobaseline
+						fontsize = 14
+						text = "overhaul_race_banner_own_name"
+					}
+				}
+
+				textbox = {
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 14
+					text = "overhaul_race_banner_own_power"
+				}
+			}
+		}
+	}
+
+	# Center naval rivalry medallion
+	widget = {
+		size = { 56 64 }
+		parentanchor = center
+		position = { 0 -8 }
+
+		vbox = {
+			size = { 100% 100% }
+			spacing = 2
+
+			widget = {
+				size = { 44 44 }
+				parentanchor = hcenter
+
+				background = {
+					using = entry_bg_simple_solid
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.38 0.36 0.32 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				icon = {
+					size = { 30 30 }
+					parentanchor = center
+					texture = "gfx/interface/icons/military_icons/navy_icons/average_damage_navy.dds"
+				}
+			}
+
+			textbox = {
+				parentanchor = hcenter
+				autoresize = yes
+				align = center|nobaseline
+				fontsize = 13
+				text = "overhaul_race_vs_label"
+			}
+		}
+	}
+
+	# Rival ruler & fleet power nameplate
+	widget = {
+		visible = "[JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid]"
+		size = { 208 224 }
+		position = { 288 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 202 44 }
+
+			background = {
+				using = dark_area
+				alpha = 0.72
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			vbox = {
+				size = { 100% 100% }
+				margin = { 8 2 }
+
+				hbox = {
+					spacing = 5
+					parentanchor = hcenter
+
+					tiny_flag = {
+						datacontext = "[JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry]"
+					}
+
+					textbox = {
+						autoresize = yes
+						max_width = 150
+						elide = right
+						align = center|nobaseline
+						fontsize = 14
+						text = "overhaul_race_banner_rival_name"
+					}
+				}
+
+				textbox = {
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 14
+					text = "overhaul_race_banner_rival_power"
+				}
+			}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_overhaul_arms_race_decrees"
+	direction = vertical
+	parentanchor = hcenter
+	spacing = 4
+	margin = { 0 4 }
+	visible = "[GreaterThan_int32(GetDataModelSize(JournalEntry.GetScriptedButtons), '(int32)0')]"
+
+	divider_clean = {}
+
+	dynamicgridbox = {
+		datamodel = "[JournalEntry.GetScriptedButtons]"
+		datamodel_wrap = 2
+		flipdirection = yes
+
+		item = {
+			widget = {
+				size = { 254 122 }
+				visible = "[ScriptedButton.IsVisible]"
+
+				overhaul_race_decree_card = {
+					parentanchor = center
+				}
+			}
+		}
+	}
+}

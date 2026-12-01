@@ -284,3 +284,19 @@ ship_mod_budget_low_mult = {
 		multiply = 1.15
 	}
 }
+
+# Combat fleet power projection excluding unarmed logistics/troop transports (country scope)
+overhaul_combat_fleet_power = {
+	value = 0
+	every_scope_ship = {
+		limit = {
+			NOR = {
+				is_ship_type = ship_type:ship_type_supply_ship
+				is_ship_type = ship_type:ship_type_early_troop_ship
+				is_ship_type = ship_type:ship_type_troop_ship
+			}
+		}
+		add = power_projection
+	}
+	round = yes
+}

@@ -2,7 +2,11 @@
 	name = "naval_arms_race_progress_bar"
 	desc = "naval_arms_race_progress_bar_desc"
 
-	default_green = yes
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	background_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+	marker = yes
 
 	start_value = 50
 	min_value = 0
@@ -13,8 +17,10 @@
 			limit = {
 				owner = {
 					exists = var:naval_arms_race_rival
-					navy_size >= {
-						value = var:naval_arms_race_rival.navy_size
+					has_variable = overhaul_fleet_power
+					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
+					var:overhaul_fleet_power >= {
+						value = var:naval_arms_race_rival.var:overhaul_fleet_power
 						multiply = 1.25
 					}
 				}
@@ -28,7 +34,9 @@
 			limit = {
 				owner = {
 					exists = var:naval_arms_race_rival
-					navy_size > var:naval_arms_race_rival.navy_size
+					has_variable = overhaul_fleet_power
+					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
+					var:overhaul_fleet_power > var:naval_arms_race_rival.var:overhaul_fleet_power
 				}
 			}
 			add = {
@@ -40,8 +48,10 @@
 			limit = {
 				owner = {
 					exists = var:naval_arms_race_rival
-					navy_size < {
-						value = var:naval_arms_race_rival.navy_size
+					has_variable = overhaul_fleet_power
+					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
+					var:overhaul_fleet_power < {
+						value = var:naval_arms_race_rival.var:overhaul_fleet_power
 						multiply = 0.85
 					}
 				}
@@ -55,7 +65,9 @@
 			limit = {
 				owner = {
 					exists = var:naval_arms_race_rival
-					navy_size < var:naval_arms_race_rival.navy_size
+					has_variable = overhaul_fleet_power
+					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
+					var:overhaul_fleet_power < var:naval_arms_race_rival.var:overhaul_fleet_power
 				}
 			}
 			add = {
@@ -84,7 +96,7 @@
 				owner = { has_modifier = modifier_naval_arms_race_diplomatic_restraint }
 			}
 			add = {
-				value = -1.5
+				value = -0.5
 				desc = "naval_arms_race_progress_restraint_desc"
 			}
 		}
