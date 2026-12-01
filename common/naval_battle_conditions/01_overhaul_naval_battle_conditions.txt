@@ -77,8 +77,23 @@ naval_condition_squall_line = {
 		}
 	}
 
+	max_hull_damage = {
+		value = 4
+	}
+
+	max_crew_damage = {
+		value = 1
+	}
+
 	period = {
 		value = 8
+	}
+
+	intensity = {
+		fixed_range = {
+			min = 0.03
+			max = 0.07
+		}
 	}
 
 	modifier = {
@@ -95,11 +110,13 @@ naval_condition_subsurface_ambush = {
 		OR = {
 			scope:attacker = {
 				any_scope_ship = {
+					count >= 4
 					is_ship_type = ship_type:ship_type_submarine
 				}
 			}
 			scope:defender = {
 				any_scope_ship = {
+					count >= 4
 					is_ship_type = ship_type:ship_type_submarine
 				}
 			}
@@ -168,8 +185,23 @@ naval_condition_heavy_swell = {
 		}
 	}
 
+	max_hull_damage = {
+		value = 6
+	}
+
+	max_crew_damage = {
+		value = 1
+	}
+
 	period = {
 		value = 10
+	}
+
+	intensity = {
+		fixed_range = {
+			min = 0.04
+			max = 0.09
+		}
 	}
 
 	modifier = {

@@ -1,0 +1,77 @@
+entity = {
+	name = "naval_battle_condition_entity"
+	cull_radius = 60.0
+
+	# Strong Winds (1)
+	state = {
+		name = "naval_condition_strong_winds_1"
+		start_event = {	particle = "navalconditions/strong_winds_01" trigger_once = yes keep_particle = yes }
+		event = { soundparameter = { "harvest_condition_intensity_level" = 2 } sound = { soundeffect = "event:/SFX/Ambience/3D/harvestconditions/composites/hc_3D_extremeWinds" } keep_sound = yes }
+	}
+
+	# Calm Waters (2)
+	state = {
+		name = "naval_condition_calm_waters_1"
+	}
+
+	# Fog (3)
+	state = {
+		name = "naval_condition_fog_1"
+		start_event = {	particle = "navalconditions/fog_01" trigger_once = yes keep_particle = yes }
+	}
+
+	# Cyclone (4)
+	state = {
+		name = "naval_condition_cyclone_1"
+		start_event = {	particle = "navalconditions/cyclone_01" trigger_once = yes keep_particle = yes }
+		event = { soundparameter = { "harvest_condition_intensity_level" = 4 } sound = { soundeffect = "event:/SFX/Ambience/3D/harvestconditions/composites/hc_3D_extremeWinds" } keep_sound = yes }
+	}
+
+	# Ice (5)
+	state = {
+		name = "naval_condition_ice_1"
+		start_event = { entity = "naval_conditions_ice_entity" }
+		event = { soundparameter = { "harvest_condition_intensity_level" = 4 } sound = { soundeffect = "event:/SFX/Ambience/3D/harvestconditions/composites/hc_3D_frost" } keep_sound = yes }
+	}
+
+	# Rough Waters (6)
+	state = {
+		name = "naval_condition_rough_waters_1"
+		start_event = {	particle = "navalconditions/rough_waters_01" trigger_once = yes keep_particle = yes }
+		event = { soundparameter = { "harvest_condition_intensity_level" = 4 } sound = { soundeffect = "event:/SFX/Ambience/3D/harvestconditions/composites/hc_3D_flood" } keep_sound = yes }
+	}
+
+	# Tropical Storm (7)
+	state = {
+		name = "naval_condition_tropical_storm_1"
+		start_event = {	particle = "navalconditions/tropical_storm_01" trigger_once = yes keep_particle = yes }
+		event = { soundparameter = { "harvest_condition_intensity_level" = 4 } sound = { soundeffect = "event:/SFX/Ambience/3D/harvestconditions/composites/hc_3D_torrentialRains" } keep_sound = yes }
+	}
+
+	# Iron & Steam Overhaul Custom Battle Conditions
+	state = {
+		name = "naval_condition_night_action_1"
+		start_event = {	particle = "navalconditions/fog_01" trigger_once = yes keep_particle = yes }
+	}
+
+	state = {
+		name = "naval_condition_squall_line_1"
+		start_event = {	particle = "navalconditions/strong_winds_01" trigger_once = yes keep_particle = yes }
+		event = { soundparameter = { "harvest_condition_intensity_level" = 2 } sound = { soundeffect = "event:/SFX/Ambience/3D/harvestconditions/composites/hc_3D_extremeWinds" } keep_sound = yes }
+	}
+
+	state = {
+		name = "naval_condition_subsurface_ambush_1"
+		start_event = {	particle = "navalconditions/rough_waters_01" trigger_once = yes keep_particle = yes }
+	}
+
+	state = {
+		name = "naval_condition_heavy_swell_1"
+		start_event = {	particle = "navalconditions/rough_waters_01" trigger_once = yes keep_particle = yes }
+		event = { soundparameter = { "harvest_condition_intensity_level" = 3 } sound = { soundeffect = "event:/SFX/Ambience/3D/harvestconditions/composites/hc_3D_flood" } keep_sound = yes }
+	}
+
+	state = {
+		name = "naval_condition_clear_horizon_1"
+	}
+}

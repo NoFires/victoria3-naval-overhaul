@@ -4,7 +4,7 @@
 
 utility_mod_fire_control_radar = {
 	type = ship_mod_slot_utility_1
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_guns_mid.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/accuracy.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_guns_medium"
 	unlocking_technologies = { carrier_tech }
 	modifier = {
@@ -29,7 +29,7 @@ utility_mod_fire_control_radar = {
 
 utility_mod_sonar_suite = {
 	type = ship_mod_slot_utility_1
-	icon = "gfx/interface/icons/military_icons/navy_icons/supplies_navy.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/detection_navy.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_range_medium"
 	unlocking_technologies = { destroyer }
 	modifier = {
@@ -74,7 +74,7 @@ utility_mod_damage_control = {
 
 utility_mod_aa_director = {
 	type = ship_mod_slot_utility_3
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_guns_high.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/screening.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_guns_heavy"
 	unlocking_technologies = { military_aviation }
 	modifier = {
@@ -97,7 +97,7 @@ utility_mod_aa_director = {
 
 utility_mod_torpedo_tubes = {
 	type = ship_mod_slot_utility_3
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_guns_high.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/critical_chance_navy.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_guns_heavy"
 	unlocking_technologies = { self_propelled_torpedoes }
 	modifier = {
@@ -122,7 +122,7 @@ utility_mod_torpedo_tubes = {
 
 utility_mod_autoloader = {
 	type = ship_mod_slot_utility_3
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_guns_mid.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/readiness_gain.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_guns_medium"
 	unlocking_technologies = { dreadnought_tech }
 	modifier = {
@@ -145,7 +145,7 @@ utility_mod_autoloader = {
 
 utility_mod_dazzle_camo = {
 	type = ship_mod_slot_utility_2
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_armor_low.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/visibility.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_light"
 	unlocking_technologies = { dreadnought_tech }
 	modifier = {
@@ -166,7 +166,7 @@ utility_mod_dazzle_camo = {
 
 utility_mod_snorkel = {
 	type = ship_mod_slot_utility_4
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_range_mid.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/visibility.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_range_medium"
 	unlocking_technologies = { submarine }
 	modifier = {
@@ -188,7 +188,7 @@ utility_mod_snorkel = {
 
 utility_mod_hydrophone_array = {
 	type = ship_mod_slot_utility_1
-	icon = "gfx/interface/icons/military_icons/navy_icons/supplies_navy.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/screening_vulnerability_ratio.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_range_medium"
 	unlocking_technologies = { submarine }
 	modifier = {
@@ -210,7 +210,7 @@ utility_mod_hydrophone_array = {
 
 utility_mod_extra_bunkers = {
 	type = ship_mod_slot_utility_4
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_range_high.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/supplies_navy.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_range_long"
 	modifier = {
 		ship_max_distance_to_port_add = 80
@@ -232,7 +232,7 @@ utility_mod_extra_bunkers = {
 
 utility_mod_reinforced_magazine = {
 	type = ship_mod_slot_utility_2
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_armor_high.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/armor_navy.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_heavy"
 	unlocking_technologies = { dreadnought_tech }
 	modifier = {
@@ -255,7 +255,7 @@ utility_mod_reinforced_magazine = {
 
 utility_mod_minesweeping_gear = {
 	type = ship_mod_slot_utility_3
-	icon = "gfx/interface/icons/military_icons/navy_icons/ship_designer_icons/ship_designer_propulsion_mid.dds"
+	icon = "gfx/interface/icons/military_icons/navy_icons/blockade_strength_navy.dds"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_propulsion_medium"
 	unlocking_technologies = { sea_lane_strategies }
 	modifier = {
@@ -319,5 +319,81 @@ utility_mod_underway_replenishment = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_power_projection_doctrine
+	}
+}
+
+# ==============================================================================
+# Early & Sail-to-Ironclad Era Utility Modifications (1836-1875)
+# ==============================================================================
+
+utility_mod_copper_sheathing = {
+	type = ship_mod_slot_utility_4
+	icon = "gfx/interface/icons/military_icons/navy_icons/speed_navy.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_propulsion_light"
+	unlocking_technologies = { drydocks }
+	modifier = {
+		ship_movement_speed_add = 1
+		ship_supply_capacity_add = 8
+		ship_supply_efficiency_mult = 0.08
+		ship_max_distance_to_port_add = 40
+	}
+	construction_goods = {
+		goods_input_wood_add = 35
+		goods_input_iron_add = 25
+	}
+	ai_weight = {
+		value = 1.20
+		multiply = ship_mod_market_multiplier
+		multiply = ship_mod_budget_low_mult
+		multiply = ship_mod_merchant_navy_doctrine
+	}
+}
+
+utility_mod_ram_bow = {
+	type = ship_mod_slot_utility_3
+	icon = "gfx/interface/icons/military_icons/navy_icons/hull_damage_navy.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_heavy"
+	unlocking_technologies = { ironclad_tech }
+	modifier = {
+		ship_power_projection_add = 10
+		ship_hull_damage_add = 12
+		ship_critical_hit_chance_add = 0.05
+		ship_critical_hit_multiplier_add = 0.20
+		ship_vulnerability_add = 6
+		ship_movement_speed_add = -0.5
+	}
+	construction_goods = {
+		goods_input_iron_add = 65
+		goods_input_steel_add = 25
+	}
+	ai_weight = {
+		value = 1.15
+		multiply = ship_mod_market_multiplier
+		multiply = ship_mod_budget_mid_mult
+		multiply = ship_mod_capital_doctrine
+	}
+}
+
+utility_mod_armored_conning_tower = {
+	type = ship_mod_slot_utility_2
+	icon = "gfx/interface/icons/military_icons/navy_icons/hull_healthpoints_navy.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_medium"
+	unlocking_technologies = { ironclad_tech }
+	modifier = {
+		ship_power_projection_add = 8
+		ship_armor_add = 6
+		ship_suffered_crit_chance_mult = -0.20
+		ship_suffered_crew_damage_mult = -0.10
+		ship_movement_speed_add = -0.5
+	}
+	construction_goods = {
+		goods_input_iron_add = 55
+		goods_input_steel_add = 30
+	}
+	ai_weight = {
+		value = 1.18
+		multiply = ship_mod_market_multiplier
+		multiply = ship_mod_budget_mid_mult
+		multiply = ship_mod_capital_doctrine
 	}
 }

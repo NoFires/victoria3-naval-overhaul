@@ -67,6 +67,8 @@ ship_type_ship_of_the_line = {
         }
         ship_mod_slot_secondary = {
             ship_mod_secondary_standard
+            ship_mod_secondary_shell_guns
+            ship_mod_secondary_rifled_batteries
         }
         ship_mod_slot_armor = {
             ship_mod_ship_of_the_line_armor_light
@@ -102,6 +104,7 @@ ship_type_ship_of_the_line = {
 			utility_mod_advanced_explosives
 		}
         ship_mod_slot_utility_4 = {
+			utility_mod_copper_sheathing
 			utility_mod_extra_bunkers
 			utility_mod_landing_skiffs
 			utility_mod_underway_replenishment
@@ -196,6 +199,8 @@ ship_type_monitor = {
         }
         ship_mod_slot_secondary = {
             ship_mod_secondary_standard
+            ship_mod_secondary_shell_guns
+            ship_mod_secondary_rifled_batteries
             ship_mod_secondary_torpedo_defense
         }
         ship_mod_slot_armor = {
@@ -226,12 +231,14 @@ ship_type_monitor = {
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
+			utility_mod_armored_conning_tower
 			utility_mod_torpedo_nets
 			utility_mod_damage_control
 		}
         ship_mod_slot_utility_3 = {
 			utility_mod_large_carronades
 			utility_mod_advanced_explosives
+			utility_mod_ram_bow
 			utility_mod_torpedo_tubes
 		}
         ship_mod_slot_utility_4 = {
@@ -327,6 +334,8 @@ ship_type_early_ironclad = {
         }
         ship_mod_slot_secondary = {
             ship_mod_secondary_standard
+            ship_mod_secondary_shell_guns
+            ship_mod_secondary_rifled_batteries
             ship_mod_secondary_torpedo_defense
         }
         ship_mod_slot_armor = {
@@ -357,12 +366,14 @@ ship_type_early_ironclad = {
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
+			utility_mod_armored_conning_tower
 			utility_mod_torpedo_nets
 			utility_mod_damage_control
 		}
         ship_mod_slot_utility_3 = {
 			utility_mod_large_carronades
 			utility_mod_advanced_explosives
+			utility_mod_ram_bow
 			utility_mod_torpedo_tubes
 		}
         ship_mod_slot_utility_4 = {
@@ -461,6 +472,8 @@ ship_type_coastal_defense_ship = {
         }
         ship_mod_slot_secondary = {
             ship_mod_secondary_standard
+            ship_mod_secondary_shell_guns
+            ship_mod_secondary_rifled_batteries
             ship_mod_secondary_torpedo_defense
         }
         ship_mod_slot_armor = {
@@ -492,12 +505,14 @@ ship_type_coastal_defense_ship = {
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
+			utility_mod_armored_conning_tower
 			utility_mod_torpedo_nets
 			utility_mod_damage_control
 		}
         ship_mod_slot_utility_3 = {
 			utility_mod_large_carronades
 			utility_mod_advanced_explosives
+			utility_mod_ram_bow
 			utility_mod_torpedo_tubes
 		}
         ship_mod_slot_utility_4 = {
@@ -595,6 +610,8 @@ ship_type_modern_ironclad = {
         }
         ship_mod_slot_secondary = {
             ship_mod_secondary_standard
+            ship_mod_secondary_shell_guns
+            ship_mod_secondary_rifled_batteries
             ship_mod_secondary_torpedo_defense
         }
         ship_mod_slot_armor = {
@@ -626,12 +643,14 @@ ship_type_modern_ironclad = {
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
+			utility_mod_armored_conning_tower
 			utility_mod_torpedo_nets
 			utility_mod_damage_control
 		}
         ship_mod_slot_utility_3 = {
 			utility_mod_large_carronades
 			utility_mod_advanced_explosives
+			utility_mod_ram_bow
 			utility_mod_torpedo_tubes
 		}
         ship_mod_slot_utility_4 = {
@@ -1127,6 +1146,8 @@ ship_type_frigate = {
         }
         ship_mod_slot_secondary = {
             ship_mod_secondary_standard
+            ship_mod_secondary_shell_guns
+            ship_mod_secondary_rifled_batteries
         }
         ship_mod_slot_armor = {
             ship_mod_frigate_armor_light
@@ -1162,6 +1183,7 @@ ship_type_frigate = {
 			utility_mod_advanced_explosives
 		}
         ship_mod_slot_utility_4 = {
+			utility_mod_copper_sheathing
 			utility_mod_extra_bunkers
 			utility_mod_landing_skiffs
 			utility_mod_underway_replenishment
@@ -1251,6 +1273,8 @@ ship_type_iron_frigate = {
         }
         ship_mod_slot_secondary = {
             ship_mod_secondary_standard
+            ship_mod_secondary_shell_guns
+            ship_mod_secondary_rifled_batteries
             ship_mod_secondary_torpedo_defense
         }
         ship_mod_slot_armor = {
@@ -1281,12 +1305,15 @@ ship_type_iron_frigate = {
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_extended_sick_bay
+			utility_mod_armored_conning_tower
 		}
         ship_mod_slot_utility_3 = {
 			utility_mod_large_carronades
 			utility_mod_advanced_explosives
+			utility_mod_ram_bow
 		}
         ship_mod_slot_utility_4 = {
+			utility_mod_copper_sheathing
 			utility_mod_extra_bunkers
 			utility_mod_landing_skiffs
 			utility_mod_underway_replenishment
@@ -1587,6 +1614,7 @@ ship_type_protected_cruiser = {
         }
         ship_mod_slot_secondary = {
             ship_mod_secondary_standard
+            ship_mod_secondary_rifled_batteries
             ship_mod_secondary_torpedo_defense
         }
         ship_mod_slot_armor = {

@@ -4,36 +4,102 @@
 
 	default_green = yes
 
-	start_value = 20
+	start_value = 50
 	min_value = 0
 	max_value = 100
 
 	monthly_progress = {
 		if = {
 			limit = {
-				owner = { navy_size >= 70 }
+				owner = {
+					exists = var:naval_arms_race_rival
+					navy_size >= {
+						value = var:naval_arms_race_rival.navy_size
+						multiply = 1.25
+					}
+				}
 			}
 			add = {
-				value = 4
+				value = 3
+				desc = "naval_arms_race_progress_commanding_desc"
+			}
+		}
+		else_if = {
+			limit = {
+				owner = {
+					exists = var:naval_arms_race_rival
+					navy_size > var:naval_arms_race_rival.navy_size
+				}
+			}
+			add = {
+				value = 1.5
 				desc = "naval_arms_race_progress_surge_desc"
 			}
 		}
 		else_if = {
 			limit = {
-				owner = { navy_size >= 55 }
+				owner = {
+					exists = var:naval_arms_race_rival
+					navy_size < {
+						value = var:naval_arms_race_rival.navy_size
+						multiply = 0.85
+					}
+				}
 			}
 			add = {
-				value = 2
-				desc = "naval_arms_race_progress_steady_desc"
+				value = -3
+				desc = "naval_arms_race_progress_outpaced_desc"
 			}
 		}
 		else_if = {
 			limit = {
-				owner = { navy_size < 45 }
+				owner = {
+					exists = var:naval_arms_race_rival
+					navy_size < var:naval_arms_race_rival.navy_size
+				}
+			}
+			add = {
+				value = -1.5
+				desc = "naval_arms_race_progress_stall_desc"
+			}
+		}
+		else = {
+			add = {
+				value = 0.5
+				desc = "naval_arms_race_progress_steady_desc"
+			}
+		}
+
+		if = {
+			limit = {
+				owner = { has_modifier = modifier_naval_arms_race_emergency_budget }
+			}
+			add = {
+				value = 1.5
+				desc = "naval_arms_race_progress_budget_desc"
+			}
+		}
+		if = {
+			limit = {
+				owner = { has_modifier = modifier_naval_arms_race_diplomatic_restraint }
+			}
+			add = {
+				value = -1.5
+				desc = "naval_arms_race_progress_restraint_desc"
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						in_default = yes
+						scaled_debt >= 0.35
+					}
+				}
 			}
 			add = {
 				value = -2
-				desc = "naval_arms_race_progress_stall_desc"
+				desc = "naval_arms_race_progress_debt_desc"
 			}
 		}
 	}

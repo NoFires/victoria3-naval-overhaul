@@ -896,65 +896,68 @@ types ship_designer_popup_types
 			size = { 300 36 }
 		}
 
-		datacontext = "[ShipType.GetModifier]"
+		flowcontainer = {
+			direction = vertical
+			datacontext = "[ShipDesignerPopup.GetTemplate.GetModifier]"
 
-		ship_modifier_battle_against_torpedo_boat_accuracy = {
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_torpedo_boat_accuracy_mult'))]"
-		}
+			ship_modifier_battle_against_torpedo_boat_accuracy = {
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_torpedo_boat_accuracy_mult'))]"
+			}
 
-		ship_modifier_battle_against_torpedo_boat_destroyer_accuracy = {
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_torpedo_boat_destroyer_accuracy_mult'))]"
-		}
+			ship_modifier_battle_against_torpedo_boat_destroyer_accuracy = {
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_torpedo_boat_destroyer_accuracy_mult'))]"
+			}
 
-		ship_modifier_battle_against_submarine_accuracy = {
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_submarine_accuracy_mult'))]"
-		}
+			ship_modifier_battle_against_submarine_accuracy = {
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_submarine_accuracy_mult'))]"
+			}
 
-		ship_modifier_battle_against_destroyer_accuracy = {
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_destroyer_accuracy_mult'))]"
-		}
+			ship_modifier_battle_against_destroyer_accuracy = {
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_destroyer_accuracy_mult'))]"
+			}
 
-		ship_stat = {
-			size = { 245 36 }
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult'))]"
-			blockoverride "stat_icon" { texture = "gfx/interface/icons/military_icons/navy_icons/hull_damage_navy.dds" }
-			blockoverride "stat_tooltip" { tooltip = "[Modifier.GetDescFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult')]" }
-			blockoverride "stat_value" { text = "[Modifier.GetValueFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult')|+=v0%]" }
-			blockoverride "stat_label" { text = "[GetShipType('ship_type_early_ironclad').GetName]" }
-		}
+			ship_stat = {
+				size = { 245 36 }
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult'))]"
+				blockoverride "stat_icon" { texture = "gfx/interface/icons/military_icons/navy_icons/hull_damage_navy.dds" }
+				blockoverride "stat_tooltip" { tooltip = "[Modifier.GetDescFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult')]" }
+				blockoverride "stat_value" { text = "[Modifier.GetValueFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult')|+=v0%]" }
+				blockoverride "stat_label" { text = "[GetShipType('ship_type_early_ironclad').GetName]" }
+			}
 
-		ship_stat = {
-			size = { 245 36 }
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_monitor_hull_damage_mult'))]"
-			blockoverride "stat_icon" { texture = "gfx/interface/icons/military_icons/navy_icons/hull_damage_navy.dds" }
-			blockoverride "stat_tooltip" { tooltip = "[Modifier.GetDescFor('ship_battle_against_ship_type_monitor_hull_damage_mult')]" }
-			blockoverride "stat_value" { text = "[Modifier.GetValueFor('ship_battle_against_ship_type_monitor_hull_damage_mult')|+=v0%]" }
-			blockoverride "stat_label" { text = "[GetShipType('ship_type_monitor').GetName]" }
-		}
+			ship_stat = {
+				size = { 245 36 }
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_monitor_hull_damage_mult'))]"
+				blockoverride "stat_icon" { texture = "gfx/interface/icons/military_icons/navy_icons/hull_damage_navy.dds" }
+				blockoverride "stat_tooltip" { tooltip = "[Modifier.GetDescFor('ship_battle_against_ship_type_monitor_hull_damage_mult')]" }
+				blockoverride "stat_value" { text = "[Modifier.GetValueFor('ship_battle_against_ship_type_monitor_hull_damage_mult')|+=v0%]" }
+				blockoverride "stat_label" { text = "[GetShipType('ship_type_monitor').GetName]" }
+			}
 
-		ship_stat = {
-			size = { 245 36 }
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult'))]"
-			blockoverride "stat_icon" { texture = "gfx/interface/icons/military_icons/navy_icons/hull_damage_navy.dds" }
-			blockoverride "stat_tooltip" { tooltip = "[Modifier.GetDescFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult')]" }
-			blockoverride "stat_value" { text = "[Modifier.GetValueFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult')|+=v0%]" }
-			blockoverride "stat_label" { text = "[GetShipType('ship_type_coastal_defense_ship').GetName]" }
-		}
+			ship_stat = {
+				size = { 245 36 }
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult'))]"
+				blockoverride "stat_icon" { texture = "gfx/interface/icons/military_icons/navy_icons/hull_damage_navy.dds" }
+				blockoverride "stat_tooltip" { tooltip = "[Modifier.GetDescFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult')]" }
+				blockoverride "stat_value" { text = "[Modifier.GetValueFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult')|+=v0%]" }
+				blockoverride "stat_label" { text = "[GetShipType('ship_type_coastal_defense_ship').GetName]" }
+			}
 
-		ship_modifier_battle_against_modern_ironclad_hull_damage = {
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_modern_ironclad_hull_damage_mult'))]"
-		}
+			ship_modifier_battle_against_modern_ironclad_hull_damage = {
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_modern_ironclad_hull_damage_mult'))]"
+			}
 
-		ship_modifier_battle_against_pre_dreadnought_hull_damage = {
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_pre_dreadnought_hull_damage_mult'))]"
-		}
+			ship_modifier_battle_against_pre_dreadnought_hull_damage = {
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_pre_dreadnought_hull_damage_mult'))]"
+			}
 
-		ship_modifier_battle_against_dreadnought_hull_damage = {
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_dreadnought_hull_damage_mult'))]"
-		}
+			ship_modifier_battle_against_dreadnought_hull_damage = {
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_dreadnought_hull_damage_mult'))]"
+			}
 
-		ship_modifier_battle_against_super_dreadnought_hull_damage = {
-			visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_super_dreadnought_hull_damage_mult'))]"
+			ship_modifier_battle_against_super_dreadnought_hull_damage = {
+				visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_super_dreadnought_hull_damage_mult'))]"
+			}
 		}
 		
 	}
@@ -1152,26 +1155,34 @@ types ship_designer_popup_types
 
 			hbox = {
 				layoutpolicy_horizontal = expanding
+				spacing = 6
 
-				button = {
+				icon = {
 					visible = "[Not(ShipDesignerModSlot.HasSelection)]"
-					size = { 40 40 }
-					alwaystransparent = yes
-					texture = "gfx/interface/buttons/button_icons/plus.dds"
+					size = { 26 26 }
+					parentanchor = vcenter
+					alpha = 0.8
+					texture = "[ShipDesignerModSlot.GetSlot.GetIcon]"
 				}
 
 				textbox = {
 					visible = "[Not(ShipDesignerModSlot.HasSelection)]"
+					parentanchor = vcenter
 					align = nobaseline
 					autoresize = yes
-					using = fontsize_large
-					text = "SHIP_DESIGNER_ADD_UTILITY_MOD"
+					max_width = 185
+					using = elide_fontsize_min
+					using = fontsize_medium
+					text = "[ShipDesignerModSlot.GetSlot.GetName]"
 				}
 
 				textbox = {
 					visible = "[ShipDesignerModSlot.HasSelection]"
+					parentanchor = vcenter
 					align = nobaseline
 					autoresize = yes
+					max_width = 195
+					using = elide_fontsize_min
 					using = fontsize_large
 					text = "[ShipDesignerModSlot.GetSelectedModification.GetNameNoFormatting]"
 				}
@@ -1179,8 +1190,17 @@ types ship_designer_popup_types
 				expand = {}
 
 				icon = {
+					visible = "[Not(ShipDesignerModSlot.HasSelection)]"
+					size = { 22 22 }
+					parentanchor = vcenter
+					alpha = 0.65
+					texture = "gfx/interface/buttons/button_icons/plus.dds"
+				}
+
+				icon = {
 					visible = "[ShipDesignerModSlot.HasSelection]"
-					size = { 40 40 }
+					size = { 38 38 }
+					parentanchor = vcenter
 					texture = "[ShipDesignerModSlot.GetSelectedModification.GetIcon]"
 				}
 			}

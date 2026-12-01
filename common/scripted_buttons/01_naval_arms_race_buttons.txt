@@ -26,8 +26,22 @@
 			name = modifier_naval_arms_race_emergency_budget
 			days = 365
 		}
+		change_infamy = 1
+		if = {
+			limit = { exists = var:naval_arms_race_rival }
+			change_relations = {
+				country = var:naval_arms_race_rival
+				value = -10
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_support
+				days = 365
+			}
+		}
 		je:je_naval_arms_race ?= {
-			add_progress = { value = 15 name = naval_arms_race_progress_bar }
+			add_progress = { value = 10 name = naval_arms_race_progress_bar }
 		}
 	}
 }
@@ -53,6 +67,10 @@ naval_arms_race_diplomatic_inquiry_btn = {
 			limit = { infamy >= 25 }
 			add = 15
 		}
+		if = {
+			limit = { scaled_debt >= 0.25 }
+			add = 15
+		}
 	}
 
 	effect = {
@@ -60,9 +78,16 @@ naval_arms_race_diplomatic_inquiry_btn = {
 			name = modifier_naval_arms_race_diplomatic_restraint
 			days = 365
 		}
-		change_infamy = -2
+		change_infamy = -3
+		if = {
+			limit = { exists = var:naval_arms_race_rival }
+			change_relations = {
+				country = var:naval_arms_race_rival
+				value = 15
+			}
+		}
 		je:je_naval_arms_race ?= {
-			add_progress = { value = -10 name = naval_arms_race_progress_bar }
+			add_progress = { value = -12 name = naval_arms_race_progress_bar }
 		}
 	}
 }

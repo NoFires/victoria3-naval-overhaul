@@ -11,7 +11,7 @@ naval_overhaul.1 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_steam_ship"
+		video = "unspecific_military_parade"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -28,6 +28,12 @@ naval_overhaul.1 = {
 			name = modifier_naval_arms_race_focus
 			days = 1095
 		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = modifier_ig_arms_race_victory_proud
+				days = 1095
+			}
+		}
 	}
 
 	option = {
@@ -37,8 +43,14 @@ naval_overhaul.1 = {
 			remove_modifier = modifier_naval_arms_race_momentum
 		}
 		add_modifier = {
-			name = modifier_naval_construction_boom
+			name = modifier_naval_arms_race_shipyard_contracts
 			days = 1095
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_support
+				days = 1095
+			}
 		}
 	}
 
@@ -49,7 +61,7 @@ naval_overhaul.1 = {
 			remove_modifier = modifier_naval_arms_race_momentum
 		}
 		add_modifier = {
-			name = modifier_naval_victory_morale
+			name = modifier_naval_arms_race_fleet_professionalism
 			days = 1095
 		}
 	}
@@ -66,7 +78,7 @@ naval_overhaul.2 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_steam_ship"
+		video = "unspecific_naval_battle"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -103,6 +115,12 @@ naval_overhaul.2 = {
 			name = modifier_naval_construction_boom
 			days = 730
 		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_support
+				days = 365
+			}
+		}
 	}
 }
 
@@ -121,7 +139,7 @@ naval_overhaul.3 = {
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	trigger = {
 		has_technology_researched = ironclad_tech
@@ -142,7 +160,13 @@ naval_overhaul.3 = {
 		}
 		ig:ig_industrialists ?= {
 			add_modifier = {
-				name = modifier_naval_ironclad_modernization_drive
+				name = modifier_ig_naval_modernization_support
+				days = 730
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_resentment
 				days = 730
 			}
 		}
@@ -153,6 +177,12 @@ naval_overhaul.3 = {
 		add_modifier = {
 			name = modifier_naval_ironclad_transition_strain
 			days = 730
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = modifier_ig_naval_tradition_appeased
+				days = 730
+			}
 		}
 		add_loyalists = {
 			value = small_radicals
@@ -172,7 +202,7 @@ naval_overhaul.4 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_steam_ship"
+		video = "unspecific_naval_battle"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -288,6 +318,12 @@ naval_overhaul.6 = {
 			name = modifier_naval_aviation_pioneers
 			days = 1460
 		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_support
+				days = 730
+			}
+		}
 	}
 
 	option = {
@@ -310,7 +346,7 @@ naval_overhaul.7 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_steam_ship"
+		video = "unspecific_military_parade"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

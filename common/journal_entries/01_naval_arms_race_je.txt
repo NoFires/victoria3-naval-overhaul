@@ -6,7 +6,7 @@
 
 	# Engine-managed: applied on activation, removed by every outcome (incl. timeout).
 	modifiers_while_active = { modifier_naval_arms_race_momentum }
-	# A race stuck between 40 and 80 hulls ends after 5 years, matching the old 60-month momentum.
+	# A protracted stalemate resolves after 5 years.
 	timeout = 1825
 
 	scripted_progress_bar = naval_arms_race_progress_bar
@@ -30,14 +30,15 @@
 			triggered_desc = {
 				desc = je_naval_arms_race_status_leading
 				trigger = {
-					any_rival_country = { always = yes }
-					NOT = { any_rival_country = { navy_size > root.navy_size } }
+					exists = var:naval_arms_race_rival
+					navy_size >= var:naval_arms_race_rival.navy_size
 				}
 			}
 			triggered_desc = {
 				desc = je_naval_arms_race_status_trailing
 				trigger = {
-					any_rival_country = { navy_size > root.navy_size }
+					exists = var:naval_arms_race_rival
+					navy_size < var:naval_arms_race_rival.navy_size
 				}
 			}
 			triggered_desc = {
@@ -50,7 +51,7 @@
 	}
 
 	# Map mode: who is racing, who a treaty froze, who just cooled down.
-	# Stripes: treaty-sanctioned rearmament (escalator clause) and rivals targeted by a race.
+	# Stripes: treaty-sanctioned rearmament (escalator clause) and locked naval race targets.
 	map_color = {
 		if = {
 			limit = { owner ?= { has_journal_entry = je_naval_arms_race } }
@@ -87,7 +88,11 @@
 			limit = {
 				owner ?= {
 					NOT = { has_journal_entry = je_naval_arms_race }
-					any_rivaling_country = { has_journal_entry = je_naval_arms_race }
+					any_country = {
+						has_journal_entry = je_naval_arms_race
+						exists = var:naval_arms_race_rival
+						var:naval_arms_race_rival = prev
+					}
 				}
 			}
 			value = "naval_overhaul_rival_amber"
@@ -127,7 +132,11 @@
 			limit = {
 				owner ?= {
 					NOT = { has_journal_entry = je_naval_arms_race }
-					any_rivaling_country = { has_journal_entry = je_naval_arms_race }
+					any_country = {
+						has_journal_entry = je_naval_arms_race
+						exists = var:naval_arms_race_rival
+						var:naval_arms_race_rival = prev
+					}
 				}
 			}
 			custom_tooltip_no_bullet = "naval_overhaul_map_tt_rival_stripe"
@@ -159,14 +168,125 @@
 			}
 			has_variable = nte_bilateral_restricted_flag
 		}
+		custom_tooltip = {
+			text = je_naval_arms_race_need_rival_tt
+			OR = {
+				any_rival_country = {
+					is_country_alive = yes
+					any_scope_state = { is_coastal = yes }
+					navy_size >= 25
+				}
+				any_country = {
+					NOT = { this = root }
+					is_country_alive = yes
+					country_rank >= rank_value:great_power
+					any_scope_state = { is_coastal = yes }
+					navy_size >= 40
+					"relations(root)" < 20
+					NOR = {
+						has_treaty_alliance_with = { TARGET = root }
+						has_treaty_defensive_pact_with = { TARGET = root }
+					}
+				}
+			}
+		}
 	}
 
 	immediate = {
-		set_variable = {
-			name = naval_arms_race_grace_var
-			months = 3
+		if = {
+			limit = {
+				any_rival_country = {
+					is_country_alive = yes
+					any_scope_state = { is_coastal = yes }
+					navy_size >= 25
+				}
+			}
+			ordered_rival_country = {
+				limit = {
+					is_country_alive = yes
+					any_scope_state = { is_coastal = yes }
+					navy_size >= 25
+				}
+				order_by = navy_size
+				position = 0
+				prev = {
+					set_variable = {
+						name = naval_arms_race_rival
+						value = prev
+					}
+				}
+			}
+		}
+		else = {
+			ordered_country = {
+				limit = {
+					NOT = { this = root }
+					is_country_alive = yes
+					country_rank >= rank_value:great_power
+					any_scope_state = { is_coastal = yes }
+					navy_size >= 40
+					"relations(root)" < 20
+					NOR = {
+						has_treaty_alliance_with = { TARGET = root }
+						has_treaty_defensive_pact_with = { TARGET = root }
+					}
+				}
+				order_by = navy_size
+				position = 0
+				prev = {
+					set_variable = {
+						name = naval_arms_race_rival
+						value = prev
+					}
+				}
+			}
 		}
 		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_STARTED|country=[THIS.GetCountry.GetNameNoFormatting]"
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			# Re-acquire rival if locked opponent collapsed, lost coast, or allied with us
+			if = {
+				limit = {
+					OR = {
+						NOT = { exists = var:naval_arms_race_rival }
+						var:naval_arms_race_rival = {
+							OR = {
+								is_country_alive = no
+								NOT = { any_scope_state = { is_coastal = yes } }
+								has_treaty_alliance_with = { TARGET = root }
+							}
+						}
+					}
+				}
+				remove_variable = naval_arms_race_rival
+				if = {
+					limit = {
+						any_rival_country = {
+							is_country_alive = yes
+							any_scope_state = { is_coastal = yes }
+							navy_size >= 25
+						}
+					}
+					ordered_rival_country = {
+						limit = {
+							is_country_alive = yes
+							any_scope_state = { is_coastal = yes }
+							navy_size >= 25
+						}
+						order_by = navy_size
+						position = 0
+						prev = {
+							set_variable = {
+								name = naval_arms_race_rival
+								value = prev
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 
 	outcome = {
@@ -175,19 +295,57 @@
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			NOT = { has_variable = naval_arms_race_grace_var }
-			navy_size >= 80
+			custom_tooltip = {
+				text = je_naval_arms_race_win_bar_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(naval_arms_race_progress_bar)" >= 100
+				}
+			}
 		}
 		effect = {
+			remove_variable = naval_arms_race_rival
 			set_variable = {
 				name = naval_arms_race_cooldown_var
-				months = 36
+				months = 60
 			}
 			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_COMPLETED|country=[THIS.GetCountry.GetNameNoFormatting]"
 			trigger_event = {
 				id = naval_overhaul.1
 				popup = yes
 			}
+		}
+	}
+
+	outcome = {
+		header = je_naval_arms_race_defeat_header
+		effect_header = je_naval_arms_race_defeat_effect_header
+		color = "red_negative"
+		conclusion_desc = je_naval_arms_race_defeat_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_naval_arms_race_lose_bar_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(naval_arms_race_progress_bar)" <= 0
+				}
+			}
+		}
+		effect = {
+			remove_variable = naval_arms_race_rival
+			set_variable = {
+				name = naval_arms_race_cooldown_var
+				months = 48
+			}
+			add_modifier = {
+				name = modifier_naval_arms_race_defeat
+				days = 1095
+			}
+			ig:ig_armed_forces ?= {
+				add_modifier = {
+					name = modifier_ig_arms_race_defeat_bitter
+					days = 1095
+				}
+			}
+			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_LOST|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 
@@ -207,6 +365,7 @@
 			}
 		}
 		effect = {
+			remove_variable = naval_arms_race_rival
 			set_variable = {
 				name = naval_arms_race_frozen_cd
 				months = 12
@@ -225,10 +384,13 @@
 		color = "red_negative"
 		conclusion_desc = je_naval_arms_race_shrink_desc
 		trigger = {
-			NOT = { has_variable = naval_arms_race_grace_var }
-			navy_size < 40
+			OR = {
+				navy_size < 35
+				NOT = { exists = var:naval_arms_race_rival }
+			}
 		}
 		effect = {
+			remove_variable = naval_arms_race_rival
 			set_variable = {
 				name = naval_arms_race_cooldown_var
 				months = 24
@@ -247,6 +409,7 @@
 		flags = { timeout }
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
+			remove_variable = naval_arms_race_rival
 			set_variable = {
 				name = naval_arms_race_cooldown_var
 				months = 24
@@ -266,6 +429,7 @@
 			}
 		}
 		effect = {
+			remove_variable = naval_arms_race_rival
 			if = {
 				limit = { has_modifier = modifier_naval_arms_race_focus }
 				remove_modifier = modifier_naval_arms_race_focus
