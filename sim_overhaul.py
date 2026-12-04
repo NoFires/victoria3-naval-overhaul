@@ -353,6 +353,7 @@ class ShipSpec:
     blockade_strength: float
     blockade_mult: float
     power_projection: float
+    build_cost: float
     mod_levels: int
     construction_level_mult: float
     materiel_goods: Dict[str, float] = field(default_factory=dict)
@@ -472,6 +473,11 @@ def build_ship_spec(
             vs_hull[t] = vs_hull.get(t, 0.0) + v
 
     level_mult = mod_cost_factor ** mod_levels
+    build_cost = (
+        float(ship_def.get("modification_construction_cost", 0.0))
+        * len(selected_mods)
+        * level_mult
+    )
 
     return ShipSpec(
         ship_id=ship_id,
@@ -500,6 +506,7 @@ def build_ship_spec(
         blockade_strength=stats.get("ship_blockade_strength_add", 0.0),
         blockade_mult=1.0 + stats.get("ship_blockade_strength_mult", 0.0),
         power_projection=stats.get("ship_power_projection_add", 0.0),
+        build_cost=build_cost,
         mod_levels=mod_levels,
         construction_level_mult=level_mult,
         materiel_goods=materiel,
@@ -729,14 +736,18 @@ def simulate_bombardment_and_blockade(defines: Dict[str, Dict[str, Any]], days: 
 
 
 def _nte_scaled_bonus(value: float, threshold: float, divisor: float, cap: float) -> float:
-    """`if value > threshold: add min(cap, (value - threshold) / divisor)`."""
+    """`if value > threshold: add min(cap, max(0, floor((value - threshold) / divisor)))`."""
     if value <= threshold:
         return 0.0
-    return min(cap, (value - threshold) / divisor)
+    return min(cap, max(0.0, float(math.floor((value - threshold) / divisor))))
 
 
-def nte_effective_tonnage(spec: ShipSpec, jeune_ecole: bool = False) -> float:
-    """Mirror of Naval Treaty Expanded common/script_values/nte_ship_values.txt."""
+def nte_effective_tonnage(
+    spec: ShipSpec,
+    jeune_ecole: bool = False,
+    overhaul_active: bool = True,
+) -> float:
+    """Mirror of Naval Treaty Expanded common/script_values/nte_ship_tonnage_values.txt."""
     capital_bases = {
         "ship_type_monitor": 10.0,
         "ship_type_ship_of_the_line": 12.0,
@@ -761,29 +772,35 @@ def nte_effective_tonnage(spec: ShipSpec, jeune_ecole: bool = False) -> float:
         # Checked before the capital group in the script, with its own lower scale.
         return round(
             14.0
-            + _nte_scaled_bonus(spec.power_projection, 130.0, 30.0, 10.0)
-            + _nte_scaled_bonus(spec.hp_max, 1400.0, 300.0, 8.0),
+            + _nte_scaled_bonus(spec.hp_max, 1400.0, 250.0, 12.0)
+            + _nte_scaled_bonus(spec.armor, 40.0, 20.0, 8.0)
+            + _nte_scaled_bonus(spec.build_cost, 600.0, 200.0, 8.0),
             2,
         )
     if spec.group == "ship_group_capital_ships":
         base = capital_bases.get(spec.ship_id, 20.0)
         tonnage = (
             base
-            + _nte_scaled_bonus(spec.power_projection, 150.0, 22.0, 55.0)
-            + _nte_scaled_bonus(spec.hp_max, 2000.0, 220.0, 50.0)
+            + _nte_scaled_bonus(spec.hp_max, 2000.0, 200.0, 40.0)
+            + _nte_scaled_bonus(spec.armor, 60.0, 15.0, 30.0)
+            + _nte_scaled_bonus(spec.build_cost, 1000.0, 300.0, 35.0)
         )
         return round(tonnage, 2)
     if spec.group == "ship_group_cruisers":
         base = cruiser_bases.get(spec.ship_id, 6.0)
         tonnage = (
             base
-            + _nte_scaled_bonus(spec.power_projection, 120.0, 25.0, 22.0)
-            + _nte_scaled_bonus(spec.hp_max, 1200.0, 220.0, 18.0)
+            + _nte_scaled_bonus(spec.hp_max, 1200.0, 200.0, 16.0)
+            + _nte_scaled_bonus(spec.armor, 50.0, 20.0, 14.0)
+            + _nte_scaled_bonus(spec.build_cost, 600.0, 200.0, 14.0)
         )
         # 10,000t Treaty Cruiser surcharge takes priority over the Jeune Ecole discount.
-        if spec.ship_id not in ("ship_type_aircraft_carrier", "ship_type_seaplane_tender") and (
-            spec.hp_max >= 3400.0 or spec.power_projection >= 380.0
-        ):
+        heavy_hit = (
+            (spec.hp_max >= 3900.0 or spec.armor >= 300.0 or spec.build_cost >= 2400.0)
+            if overhaul_active
+            else (spec.hp_max >= 3400.0 or spec.armor >= 300.0 or spec.build_cost >= 1600.0)
+        )
+        if spec.ship_id not in ("ship_type_aircraft_carrier", "ship_type_seaplane_tender") and heavy_hit:
             tonnage += 8.0
         elif jeune_ecole:
             tonnage *= 0.72

@@ -1,10 +1,116 @@
 ﻿# Iron & Steam Naval Overhaul - Naval Arms Race Journal Widgets (own file; zero vanilla GUI override)
 types overhaul_arms_race_widget_types
 {
+	type overhaul_fancy_tooltip_decree = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.28 0.44 0.58 1 }
+		}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/military_icons/navy_icons/average_damage_navy.dds"
+		}
+
+		blockoverride "name" {
+			text = "[ScriptedButton.GetName]"
+		}
+
+		blockoverride "type" {
+			text = "overhaul_tt_type_admiralty_order"
+		}
+
+		blockoverride "tooltip_content_after" {
+			flowcontainer = {
+				spacing = 6
+				margin = { 10 4 }
+				margin_bottom = 8
+
+				background = {
+					using = entry_bg_simple_solid
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.36 0.36 0.36 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				icon = {
+					visible = "[ScriptedButton.IsPossible]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+				}
+
+				icon = {
+					visible = "[Not(ScriptedButton.IsPossible)]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+				}
+
+				textbox = {
+					visible = "[ScriptedButton.IsPossible]"
+					autoresize = yes
+					align = nobaseline
+					using = tooltip_font
+					text = "overhaul_race_decree_ready"
+				}
+
+				textbox = {
+					visible = "[Not(ScriptedButton.IsPossible)]"
+					autoresize = yes
+					align = nobaseline
+					using = tooltip_font
+					text = "overhaul_race_decree_blocked"
+				}
+			}
+
+			custom_tooltip_textbox_with_empty_line_fixed_width = {
+				visible = "[Not(StringIsEmpty(ScriptedButton.GetDesc))]"
+				text = "[ScriptedButton.GetDesc]"
+			}
+
+			flowcontainer = {
+				visible = "[Not(StringIsEmpty(ScriptedButton.GetPossibleDesc))]"
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "overhaul_tt_sec_requirements"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "[ScriptedButton.GetPossibleDesc]"
+				}
+			}
+
+			tooltip_divider = {}
+
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "overhaul_tt_sec_effects"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "[ScriptedButton.GetEffectDesc]"
+				}
+			}
+		}
+	}
+
 	type overhaul_race_decree_card = widget {
 		size = { 250 118 }
 		alpha = "[TransparentIfFalse(IsValid( ScriptedButton.ExecuteEffect ))]"
-		tooltip = "overhaul_race_decree_card_tt"
+		tooltipwidget = {
+			overhaul_fancy_tooltip_decree = {}
+		}
 
 		background = {
 			using = entry_bg_fancy_dark
@@ -131,7 +237,9 @@ types overhaul_arms_race_widget_types
 				using = default_button_action
 				enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
 				onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
-				tooltip = "overhaul_race_decree_card_tt"
+				tooltipwidget = {
+					overhaul_fancy_tooltip_decree = {}
+				}
 
 				textbox = {
 					parentanchor = center
@@ -189,9 +297,11 @@ widget = {
 				}
 			}
 
-			vbox = {
-				size = { 100% 100% }
+			flowcontainer = {
+				direction = vertical
+				parentanchor = center
 				margin = { 8 2 }
+				spacing = 1
 
 				hbox = {
 					spacing = 5
@@ -212,6 +322,7 @@ widget = {
 				}
 
 				textbox = {
+					parentanchor = hcenter
 					autoresize = yes
 					align = center|nobaseline
 					fontsize = 14
@@ -227,8 +338,9 @@ widget = {
 		parentanchor = center
 		position = { 0 -8 }
 
-		vbox = {
-			size = { 100% 100% }
+		flowcontainer = {
+			direction = vertical
+			parentanchor = center
 			spacing = 2
 
 			widget = {
@@ -292,9 +404,11 @@ widget = {
 				}
 			}
 
-			vbox = {
-				size = { 100% 100% }
+			flowcontainer = {
+				direction = vertical
+				parentanchor = center
 				margin = { 8 2 }
+				spacing = 1
 
 				hbox = {
 					spacing = 5
@@ -315,6 +429,7 @@ widget = {
 				}
 
 				textbox = {
+					parentanchor = hcenter
 					autoresize = yes
 					align = center|nobaseline
 					fontsize = 14

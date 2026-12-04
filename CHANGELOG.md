@@ -2,6 +2,12 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.4] - 2026-12-04
+
+### Changed
+- Rebuilt the Naval Treaty Expanded synergy readout in the Ship Designer (gui/ship_designer_popup.gui, standalone-safe) to show live calculated single-ship treaty tonnage directly on the designer panel, with a unified itemized breakdown (Hull Class Base + Structural Durability + Armor Belt + Armament/Yard Cost) and live qualitative redline and main-gun caliber advisories (>16-inch capitals, >8-inch cruisers), removing naval power projection from treaty accounting.
+- Modularized hull and secondary ship modifications, doctrine/transition events, and ships/arms-race localization files; upgraded Naval Arms Race journal widgets with rich FancyTooltips and synchronized sim_overhaul.py tonnage modeling and regression assertions with the updated formula.
+
 ## [v0.2.3] - 2026-12-01
 
 ### Added
