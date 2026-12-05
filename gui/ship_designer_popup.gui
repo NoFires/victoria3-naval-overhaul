@@ -9,55 +9,55 @@ types ship_designer_popup_types
 		ignoreinvisible = yes
 
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_coastal"
 		}
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_monitor')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_monitor"
 		}
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_ship_of_the_line')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_ship_of_the_line').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_ship_of_the_line"
 		}
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_ironclad')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_ironclad').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_early_ironclad"
 		}
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_modern_ironclad')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_modern_ironclad').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_modern_ironclad"
 		}
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_pre_dreadnought')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_pre_dreadnought').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_pre_dreadnought"
 		}
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_dreadnought')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_dreadnought').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_dreadnought"
 		}
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_super_dreadnought')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_super_dreadnought').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_super_dreadnought"
 		}
 		textbox = {
-			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_monitor')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_ship_of_the_line')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_ironclad')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_modern_ironclad')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_pre_dreadnought')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_dreadnought')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_super_dreadnought'))))))))))]"
+			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_ship_of_the_line').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_ironclad').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_modern_ironclad').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_pre_dreadnought').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_dreadnought').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_super_dreadnought').Self))))))))))]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_cap_other"
@@ -66,40 +66,40 @@ types ship_designer_popup_types
 		# Standard Cruisers
 		flowcontainer = {
 			ignoreinvisible = yes
-			visible = "[Not(Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400'))))]"
+			visible = "[Not(Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600'))))]"
 
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_frigate').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_frigate"
 			}
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_iron_frigate').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_iron_frigate"
 			}
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_protected_cruiser').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_protected_cruiser"
 			}
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_armored_cruiser').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_armored_cruiser"
 			}
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_light_cruiser').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_light_cruiser"
 			}
 			textbox = {
-				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship')))))))))))]"
+				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_frigate').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_iron_frigate').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_protected_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_armored_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_light_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self)))))))))))]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_cru_other"
@@ -109,40 +109,40 @@ types ship_designer_popup_types
 		# Heavy Treaty Cruisers (+8t surcharge)
 		flowcontainer = {
 			ignoreinvisible = yes
-			visible = "[Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))]"
+			visible = "[Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))]"
 
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_frigate').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_frigate_heavy"
 			}
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_iron_frigate').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_iron_frigate_heavy"
 			}
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_protected_cruiser').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_protected_cruiser_heavy"
 			}
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_armored_cruiser').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_armored_cruiser_heavy"
 			}
 			textbox = {
-				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')]"
+				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_light_cruiser').Self)]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_light_cruiser_heavy"
 			}
 			textbox = {
-				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship')))))))))))]"
+				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_frigate').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_iron_frigate').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_protected_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_armored_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_light_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self)))))))))))]"
 				autoresize = yes
 				align = nobaseline
 				text = "overhaul_nte_ton_inline_cru_other_heavy"
@@ -150,19 +150,19 @@ types ship_designer_popup_types
 		}
 
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_seaplane_tender"
 		}
 		textbox = {
-			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')]"
+			visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_aircraft_carrier"
 		}
 		textbox = {
-			visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_supply_ships'), Or(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship'), EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship'))))]"
+			visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_supply_ships'), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self), ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self))))]"
 			autoresize = yes
 			align = nobaseline
 			text = "overhaul_nte_ton_inline_exempt"
@@ -208,7 +208,7 @@ types ship_designer_popup_types
 
 			# Exempt hull notice
 			custom_tooltip_textbox_fixed_width = {
-				visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_supply_ships'), Or(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship'), EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship'))))]"
+				visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_supply_ships'), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self), ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self))))]"
 				text = "overhaul_nte_ref_exempt_notice"
 			}
 
@@ -219,7 +219,7 @@ types ship_designer_popup_types
 				using = tooltip_segment_margin
 				spacing = 2
 				ignoreinvisible = yes
-				visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship')))))]"
+				visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self)))))]"
 
 				# 1. Base Displacement
 				widget = {
@@ -235,119 +235,119 @@ types ship_designer_popup_types
 							text = "overhaul_nte_ref_base_l"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_monitor')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_10"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_ship_of_the_line')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_ship_of_the_line').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_12"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_14"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_ironclad')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_ironclad').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_18"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_modern_ironclad')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_modern_ironclad').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_24"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_pre_dreadnought')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_pre_dreadnought').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_30"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_dreadnought')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_dreadnought').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_40"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_super_dreadnought')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_super_dreadnought').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_55"
 						}
 						textbox = {
-							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_monitor')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_ship_of_the_line')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_ironclad')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_modern_ironclad')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_pre_dreadnought')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_dreadnought')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_super_dreadnought'))))))))))]"
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_ship_of_the_line').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_ironclad').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_modern_ironclad').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_pre_dreadnought').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_dreadnought').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_super_dreadnought').Self))))))))))]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_20"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_frigate').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_3"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_iron_frigate').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_5"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_protected_cruiser').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_6"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_armored_cruiser').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_8"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_light_cruiser').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_9"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_13"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_base_r_22"
 						}
 						textbox = {
-							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')))))))))]"
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_frigate').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_iron_frigate').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_protected_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_armored_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_light_cruiser').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)))))))))]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
@@ -370,14 +370,14 @@ types ship_designer_popup_types
 							text = "overhaul_nte_ref_hp_l"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_hp_r_coastal"
 						}
 						textbox = {
-							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)))]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
@@ -407,14 +407,14 @@ types ship_designer_popup_types
 							text = "overhaul_nte_ref_armor_l"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_armor_r_coastal"
 						}
 						textbox = {
-							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)))]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
@@ -444,14 +444,14 @@ types ship_designer_popup_types
 							text = "overhaul_nte_ref_cost_l"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+							visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "overhaul_nte_ref_cost_r_coastal"
 						}
 						textbox = {
-							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)))]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
@@ -470,7 +470,7 @@ types ship_designer_popup_types
 				# 5a. Heavy Cruiser Surcharge
 				widget = {
 					size = { 496 22 }
-					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400'))))))]"
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600'))))))]"
 					hbox = {
 						spacing = 6
 						textbox = {
@@ -492,7 +492,7 @@ types ship_designer_popup_types
 
 				# 5b. Jeune Ecole note
 				custom_tooltip_textbox_fixed_width = {
-					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), Not(And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))))))]"
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), Not(And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))))))]"
 					text = "overhaul_nte_ref_jeune_note"
 				}
 			}
@@ -520,18 +520,18 @@ types ship_designer_popup_types
 					direction = vertical
 					spacing = 2
 					ignoreinvisible = yes
-					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)))]"
 
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)8000'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)430'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)7800')))]"
+						visible = "[Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)7200'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)420'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)13500')))]"
 						text = "overhaul_nte_ref_cap_breach"
 					}
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[Not(Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)8000'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)430'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)7800'))))]"
+						visible = "[Not(Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)7200'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)420'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)13500'))))]"
 						text = "overhaul_nte_ref_cap_ok"
 					}
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHullDamage, '(CFixedPoint)450')]"
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHullDamage, '(CFixedPoint)460')]"
 						text = "overhaul_nte_ref_caliber_cap_warn"
 					}
 				}
@@ -541,18 +541,18 @@ types ship_designer_popup_types
 					direction = vertical
 					spacing = 2
 					ignoreinvisible = yes
-					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender'))))]"
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self))))]"
 
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))]"
+						visible = "[Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))]"
 						text = "overhaul_nte_ref_cru_breach"
 					}
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[Not(Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400'))))]"
+						visible = "[Not(Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600'))))]"
 						text = "overhaul_nte_ref_cru_ok"
 					}
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHullDamage, '(CFixedPoint)320')]"
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHullDamage, '(CFixedPoint)330')]"
 						text = "overhaul_nte_ref_caliber_cru_warn"
 					}
 				}

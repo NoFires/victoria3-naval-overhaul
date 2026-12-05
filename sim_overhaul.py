@@ -783,7 +783,7 @@ def nte_effective_tonnage(
             base
             + _nte_scaled_bonus(spec.hp_max, 2000.0, 200.0, 40.0)
             + _nte_scaled_bonus(spec.armor, 60.0, 15.0, 30.0)
-            + _nte_scaled_bonus(spec.build_cost, 1000.0, 300.0, 35.0)
+            + _nte_scaled_bonus(spec.build_cost, 1000.0, 400.0, 35.0)
         )
         return round(tonnage, 2)
     if spec.group == "ship_group_cruisers":
@@ -796,9 +796,9 @@ def nte_effective_tonnage(
         )
         # 10,000t Treaty Cruiser surcharge takes priority over the Jeune Ecole discount.
         heavy_hit = (
-            (spec.hp_max >= 3900.0 or spec.armor >= 300.0 or spec.build_cost >= 2400.0)
+            (spec.hp_max >= 3900.0 or spec.armor >= 315.0 or spec.build_cost >= 3600.0)
             if overhaul_active
-            else (spec.hp_max >= 3400.0 or spec.armor >= 300.0 or spec.build_cost >= 1600.0)
+            else (spec.hp_max >= 3400.0 or spec.armor >= 310.0 or spec.build_cost >= 1500.0)
         )
         if spec.ship_id not in ("ship_type_aircraft_carrier", "ship_type_seaplane_tender") and heavy_hit:
             tonnage += 8.0

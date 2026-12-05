@@ -2,6 +2,15 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.5] - 2026-12-06
+
+### Changed
+- Recalibrated the Naval Treaty Expanded synergy tonnage cost divisor and qualitative ceilings inside the Ship Designer (capitals calibrated to 7200 HP / 420 Armor / 13500 Cost, heavy cruisers to 3900 HP / 315 Armor / 3600 Cost, with >16-inch and >8-inch caliber advisories) and synchronized the offline model in sim_overhaul.py.
+
+### Fixed
+- Fixed missing .Self in ShipTemplate type comparisons inside gui/ship_designer_popup.gui that caused inaccurate single-ship treaty tonnage displays and error.log spam.
+- Fixed Naval Arms Race leading/trailing status localization scope using ROOT.GetCountry instead of JournalEntry.GetCountry.
+
 ## [v0.2.4] - 2026-12-04
 
 ### Changed
