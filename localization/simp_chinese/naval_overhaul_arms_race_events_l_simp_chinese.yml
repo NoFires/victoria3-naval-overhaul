@@ -33,6 +33,8 @@
  je_naval_arms_race_need_rival_tt: "存在至少一个拥有一定规模[concept_fleet]的沿海宿敌或海上竞争列强"
  naval_arms_race_progress_msv_artery_desc: "牢控黄金主航道海洋主权"
  naval_arms_race_progress_msv_contested_desc: "主权航道正遭对手巡航挑战"
+ overhaul_race_msv_artery_pill: "#g ★ 主航道优势：每月推进 +1.0#!"
+ overhaul_race_msv_contested_pill: "#n ▲ 主权航道遭挑衅：每月受阻 -1.0#!"
  je_naval_arms_race_win_bar_tt: "大洋造舰争锋推进至 #v 100#!"
  je_naval_arms_race_lose_bar_tt: "大洋造舰争锋跌落至 #v 0#!"
  je_naval_arms_race_defeat_header: "大洋争锋受挫"

@@ -258,16 +258,59 @@ widget = {
 	size = { 0 0 }
 }
 
-# Naval Arms Race head-to-head rivalry banner (own ruler vs rival ruler with live combat fleet power)
+# Naval Arms Race head-to-head rivalry banner (own ruler vs rival ruler with bespoke drydock art & MSV synergy pill)
 widget = {
 	name = "widget_overhaul_arms_race_rivalry"
-	size = { 510 232 }
+	size = { 510 236 }
 
 	background = {
-		margin = { 25 0 }
-		alpha = 0.36
+		using = entry_bg_fancy_dark
+		margin = { 2 0 }
+
+		modify_texture = {
+			spriteType = Corneredstretched
+			spriteborder = { 0 0 }
+			blend_mode = add
+			alpha = 0.16
+			texture = "gfx/interface/backgrounds/paper_texture.dds"
+		}
+	}
+
+	background = {
+		margin = { 4 2 }
+		alpha = 0.78
 		using = top_illu_properties
-		texture = "gfx/interface/illustrations/journal/game_obj_illu_hegemony.dds"
+		texture = "gfx/interface/illustrations/journal/overhaul_arms_race_banner.png"
+	}
+
+	# Optional 3-Mod Synergy Pill (Mare Nostrum Primary Artery / Contested Waters)
+	flowcontainer = {
+		visible = "[And(GetGlobalVariable('msv_active').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_has_primary_artery').GetValue, '(CFixedPoint)1'), JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet))]"
+		parentanchor = top|hcenter
+		position = { 0 6 }
+		spacing = 5
+		margin = { 10 3 }
+
+		background = {
+			using = dark_area
+			alpha = 0.80
+		}
+
+		textbox = {
+			visible = "[And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_has_primary_artery').GetValue, '(CFixedPoint)1'), Not(JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet))]"
+			autoresize = yes
+			align = center|nobaseline
+			fontsize = 13
+			text = "overhaul_race_msv_artery_pill"
+		}
+
+		textbox = {
+			visible = "[JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet]"
+			autoresize = yes
+			align = center|nobaseline
+			fontsize = 13
+			text = "overhaul_race_msv_contested_pill"
+		}
 	}
 
 	# Own ruler & fleet power nameplate
