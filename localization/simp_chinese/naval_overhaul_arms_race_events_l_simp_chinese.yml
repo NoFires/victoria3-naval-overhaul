@@ -31,6 +31,8 @@
  naval_arms_race_diplomatic_inquiry_btn: "外交质询与降温"
  naval_arms_race_diplomatic_inquiry_btn_desc: "向宿敌释放克制信号以缓解恶名、大幅改善关系并节流海军开支。若克制期间双边关系回暖至 #v +20#! 以上且未交战，即可体面达成「大洋军备缓和」并和平收场。"
  je_naval_arms_race_need_rival_tt: "存在至少一个拥有一定规模[concept_fleet]的沿海宿敌或海上竞争列强"
+ naval_arms_race_progress_msv_artery_desc: "牢控黄金主航道海洋主权"
+ naval_arms_race_progress_msv_contested_desc: "主权航道正遭对手巡航挑战"
  je_naval_arms_race_win_bar_tt: "大洋造舰争锋推进至 #v 100#!"
  je_naval_arms_race_lose_bar_tt: "大洋造舰争锋跌落至 #v 0#!"
  je_naval_arms_race_defeat_header: "大洋争锋受挫"

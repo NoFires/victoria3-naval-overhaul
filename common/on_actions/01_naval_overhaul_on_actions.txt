@@ -37,6 +37,10 @@ on_monthly_pulse_country = {
 		5 = naval_overhaul.8
 		5 = naval_overhaul.9
 		5 = naval_overhaul.10
+		5 = naval_overhaul.11
+		5 = naval_overhaul.12
+		5 = naval_overhaul.13
+		5 = naval_overhaul.14
 	}
 }
 
@@ -91,6 +95,12 @@ naval_overhaul_on_naval_battle_won = {
 			add_modifier = {
 				name = modifier_naval_victory_morale
 				days = 180
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_naval_arms_race }
+			je:je_naval_arms_race ?= {
+				add_progress = { value = 12 name = naval_arms_race_progress_bar }
 			}
 		}
 	}
@@ -165,6 +175,35 @@ naval_overhaul_on_monthly_pulse_country = {
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_1 } remove_modifier = modifier_naval_hegemony_tier_1 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_2 } remove_modifier = modifier_naval_hegemony_tier_2 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_3 } remove_modifier = modifier_naval_hegemony_tier_3 }
+		}
+		# 3-Mod Soft-Compat Synergy (Mare Nostrum): Wartime Secured Primary Artery sustains fleet morale & readiness
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				is_at_war = yes
+				has_variable = msv_wartime_artery_secured
+				NOT = { has_modifier = modifier_naval_victory_morale }
+			}
+			add_modifier = {
+				name = modifier_naval_victory_morale
+				days = 90
+			}
+		}
+		# Safety cleanup: if an AI takes over a former player country (MP drop / tag switch),
+		# release the supply ship auto-build cap pause so AI naval logistics are never stuck.
+		if = {
+			limit = {
+				is_player = no
+				OR = {
+					has_modifier = modifier_overhaul_supply_ship_cap_paused
+					has_variable = overhaul_supply_cap_paused
+				}
+			}
+			if = {
+				limit = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
+				remove_modifier = modifier_overhaul_supply_ship_cap_paused
+			}
+			remove_variable = overhaul_supply_cap_paused
 		}
 	}
 }

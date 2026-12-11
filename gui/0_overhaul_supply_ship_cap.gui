@@ -1,0 +1,441 @@
+﻿# =============================================================================
+# Iron & Steam: Naval Overhaul — Supply Ship Auto-Build Cap UI
+# -----------------------------------------------------------------------------
+# Partial type override (first-load-wins via 0_ prefix): overrides ONLY
+# `type construction_panel_ships_content` from vanilla 1.15.1
+# `gui/construction_panel.gui`, preserving full compatibility with vanilla and
+# UI mods such as Gora UI+ (`0_gora_construction_panel.gui`).
+# =============================================================================
+
+@panel_width = 540
+@panel_width_plus_14 = 554
+
+types overhaul_construction_panel_ships
+{
+	type overhaul_supply_ship_cap_row = widget {
+		visible = "[And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver))]"
+		parentanchor = hcenter
+		size = { @panel_width 58 }
+
+		background = {
+			using = entry_bg_simple
+		}
+
+		background = {
+			visible = "[GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet]"
+			using = highlighted_square_selection
+			alpha = 0.35
+		}
+
+		hbox = {
+			size = { 100% 100% }
+			margin = { 10 6 }
+			spacing = 8
+
+			### Enable / Disable Cap Checkbox
+			checkbutton = {
+				using = check_button
+				size = { 28 28 }
+				checked = "[GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet]"
+				onclick = "[GetScriptedGui('overhaul_supply_cap_toggle_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+				tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
+			}
+
+			### Title & Live Status
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					max_width = 248
+					autoresize = yes
+					align = left|nobaseline
+					using = elide_fontsize_min
+					text = "OVERHAUL_SUPPLY_CAP_TITLE"
+					tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
+				}
+
+				textbox = {
+					visible = "[Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet)]"
+					layoutpolicy_horizontal = expanding
+					max_width = 248
+					autoresize = yes
+					align = left|nobaseline
+					default_format = "#low"
+					fontsize_min = 12
+					using = elide_fontsize_min
+					text = "OVERHAUL_SUPPLY_CAP_STATUS_OFF"
+					tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
+				}
+
+				textbox = {
+					visible = "[And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet))]"
+					layoutpolicy_horizontal = expanding
+					max_width = 248
+					autoresize = yes
+					align = left|nobaseline
+					fontsize_min = 12
+					using = elide_fontsize_min
+					text = "OVERHAUL_SUPPLY_CAP_STATUS_BUILDING"
+					tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
+				}
+
+				textbox = {
+					visible = "[And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet)]"
+					layoutpolicy_horizontal = expanding
+					max_width = 248
+					autoresize = yes
+					align = left|nobaseline
+					fontsize_min = 12
+					using = elide_fontsize_min
+					text = "OVERHAUL_SUPPLY_CAP_STATUS_PAUSED"
+					tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
+				}
+			}
+
+			### Target Cap Stepper & Quick-Lock Controls
+			hbox = {
+				spacing = 4
+
+				button_icon_minus = {
+					size = { 28 28 }
+					tooltip = "OVERHAUL_SUPPLY_CAP_DEC_TT"
+
+					click_modifiers = {
+						ondefault = "[GetScriptedGui('overhaul_supply_cap_adjust_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('delta', MakeScopeValue('(CFixedPoint)-1')).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+						onshift = "[GetScriptedGui('overhaul_supply_cap_adjust_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('delta', MakeScopeValue('(CFixedPoint)-10')).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+						onctrl = "[GetScriptedGui('overhaul_supply_cap_adjust_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('delta', MakeScopeValue('(CFixedPoint)-50')).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+						onalt = "[GetScriptedGui('overhaul_supply_cap_adjust_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('delta', MakeScopeValue('(CFixedPoint)-100')).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+					}
+				}
+
+				widget = {
+					size = { 104 30 }
+					tooltip = "OVERHAUL_SUPPLY_CAP_COUNT_TT"
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					textbox = {
+						visible = "[GetPlayer.MakeScope.Var('overhaul_supply_cap_target').IsSet]"
+						parentanchor = center
+						max_width = 96
+						autoresize = yes
+						align = hcenter|nobaseline
+						using = elide_fontsize_min
+						text = "OVERHAUL_SUPPLY_CAP_VALUE_SET"
+					}
+
+					textbox = {
+						visible = "[Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_target').IsSet)]"
+						parentanchor = center
+						max_width = 96
+						autoresize = yes
+						align = hcenter|nobaseline
+						using = elide_fontsize_min
+						text = "OVERHAUL_SUPPLY_CAP_VALUE_UNSET"
+					}
+				}
+
+				button_icon_plus = {
+					size = { 28 28 }
+					tooltip = "OVERHAUL_SUPPLY_CAP_INC_TT"
+
+					click_modifiers = {
+						ondefault = "[GetScriptedGui('overhaul_supply_cap_adjust_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('delta', MakeScopeValue('(CFixedPoint)1')).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+						onshift = "[GetScriptedGui('overhaul_supply_cap_adjust_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('delta', MakeScopeValue('(CFixedPoint)10')).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+						onctrl = "[GetScriptedGui('overhaul_supply_cap_adjust_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('delta', MakeScopeValue('(CFixedPoint)50')).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+						onalt = "[GetScriptedGui('overhaul_supply_cap_adjust_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('delta', MakeScopeValue('(CFixedPoint)100')).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+					}
+				}
+
+				button = {
+					size = { 54 28 }
+					using = default_button
+					text = "OVERHAUL_SUPPLY_CAP_LOCK_CURRENT_BTN"
+					tooltip = "OVERHAUL_SUPPLY_CAP_LOCK_CURRENT_TT"
+					onclick = "[GetScriptedGui('overhaul_supply_cap_set_current_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+				}
+			}
+		}
+	}
+
+	type construction_panel_ships_content = flowcontainer {
+		visible = "[InformationPanel.IsTabSelected('ships')]"
+		direction = vertical
+		datacontext = "[AccessPlayer]"
+
+		flowcontainer = {
+			using = default_list_position
+			direction = vertical
+
+			### Production Methods related to Ship Construction
+			flowcontainer = {
+				parentanchor = hcenter
+				margin_top = 10
+				margin_bottom = 10
+				datacontext = "[GetBuildingType('building_shipyard')]"
+
+				datacontext_from_model = {
+					datamodel = "[ConstructionPanel.GetShipConstructionProductionMethodEntries(GetBuildingType('building_shipyard').Self)]"
+					index = 0
+				}
+
+				### Military Shipyard Production Methods
+				old_buildings_production_method_item = {
+					blockoverride "construction_content" {
+						ship_construction_sector_actions = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+						}
+					}
+				}
+
+				### No Military Shipyards
+				widget = {
+					size = { @panel_width_plus_14 95 }
+					visible = "[IsDataModelEmpty(BuildingProductionMethodsEntry.GetBuildings)]"
+
+					### Building icon
+					icon = {
+						texture = "[BuildingType.GetIcon]"
+						enabled = no
+						size = { 100 100 }
+						position = { 7 0 }
+						parentanchor = vcenter
+					}
+
+					### Dropdown / Expand
+					textbox = {
+						position = { 110 0 }
+						size = { 440 38 }
+
+						raw_text = "CONSTRUCTION_QUEUE_NO_CONSTRUCTION_SECTOR"
+
+						align = nobaseline
+						margin = { 10 0 }
+
+						using = empty_state_text_properties
+						using = fontsize_large
+
+						background = {
+							using = entry_bg_simple
+						}
+					}
+
+					### Info area below the dropdown
+					widget = {
+						position = { 110 38 }
+						size = { 440 57 }
+
+						ship_construction_sector_actions = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+						}
+					}
+				}
+			}
+
+			tax_exp_frame_coin = {
+				parentanchor = hcenter
+				minimumsize = { @panel_width 50 }
+
+				blockoverride "divider" {}
+
+				background = {
+					using = entry_bg_simple
+				}
+
+				blockoverride "tutorial_highilight_name" {
+					name = "tutorial_highlight_supply_ship_construction"
+				}
+
+				blockoverride "text_upper" {
+					margin_left = 10
+					text = "SUPPLY_SHIPS_RATIO"
+				}
+
+				blockoverride "second_line" {}
+
+				blockoverride "text_money" {
+					raw_text = ""
+				}
+
+				### 100% TO MILITARY BUTTON 1
+				blockoverride "button_1_click" {
+					onclick = "[Execute(GetPlayer.SetSupplyShipConstructionLevelVeryLow)]"
+				}
+
+				blockoverride "texture_1" {
+					texture = "gfx/interface/navy/points_to_military_2.dds"
+				}
+
+				### 75% TO MILITARY BUTTON 2
+				blockoverride "button_2_click" {
+					onclick = "[Execute(GetPlayer.SetSupplyShipConstructionLevelLow)]"
+				}
+
+				blockoverride "texture_2" {
+					texture = "gfx/interface/navy/points_to_military_1.dds"
+				}
+
+				### 50% TO MILITARTY AND SUPPLIES BUTTON 3
+				blockoverride "button_3_click" {
+					onclick = "[Execute(GetPlayer.SetSupplyShipConstructionLevelMedium)]"
+				}
+
+				blockoverride "texture_3" {
+					texture = "gfx/interface/navy/points_to_military_supply.dds"
+				}
+
+				### 75% TO SUPPLY BUTTON 4
+				blockoverride "button_4_click" {
+					onclick = "[Execute(GetPlayer.SetSupplyShipConstructionLevelHigh)]"
+				}
+
+				blockoverride "texture_4" {
+					texture = "gfx/interface/navy/points_to_supply_1.dds"
+				}
+
+				### 100% TO SUPPLY BUTTON 5
+				blockoverride "button_5_click" {
+					onclick = "[Execute(GetPlayer.SetSupplyShipConstructionLevelVeryHigh)]"
+				}
+
+				blockoverride "texture_5" {
+					texture = "gfx/interface/navy/points_to_supply_2.dds"
+				}
+
+				blockoverride "tooltip_1" {
+					tooltip = "[GetPlayer.GetSupplyShipConstructionLevelDescVeryLow]"
+				}
+				blockoverride "tooltip_2" {
+					tooltip = "[Concatenate(GetPlayer.GetSupplyShipConstructionLevelDescLow, AddLocalizationIf(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet, 'OVERHAUL_SUPPLY_CAP_ALLOC_PAUSED_NOTE'))]"
+				}
+				blockoverride "tooltip_3" {
+					tooltip = "[Concatenate(GetPlayer.GetSupplyShipConstructionLevelDescMedium, AddLocalizationIf(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet, 'OVERHAUL_SUPPLY_CAP_ALLOC_PAUSED_NOTE'))]"
+				}
+				blockoverride "tooltip_4" {
+					tooltip = "[Concatenate(GetPlayer.GetSupplyShipConstructionLevelDescHigh, AddLocalizationIf(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet, 'OVERHAUL_SUPPLY_CAP_ALLOC_PAUSED_NOTE'))]"
+				}
+				blockoverride "tooltip_5" {
+					tooltip = "[Concatenate(GetPlayer.GetSupplyShipConstructionLevelDescVeryHigh, AddLocalizationIf(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet, 'OVERHAUL_SUPPLY_CAP_ALLOC_PAUSED_NOTE'))]"
+				}
+
+				blockoverride "is_selected_visibility_1" {
+					visible = "[Not(IsValid(GetPlayer.SetSupplyShipConstructionLevelVeryLow))]"
+				}
+				blockoverride "is_clickable_alpha_1" {
+					alpha = "[TransparentIfFalse(IsValid(GetPlayer.SetSupplyShipConstructionLevelVeryLow))]"
+				}
+
+				blockoverride "is_selected_visibility_2" {
+					visible = "[Not(IsValid(GetPlayer.SetSupplyShipConstructionLevelLow))]"
+				}
+				blockoverride "is_clickable_alpha_2" {
+					alpha = "[TransparentIfFalse(IsValid(GetPlayer.SetSupplyShipConstructionLevelLow))]"
+				}
+
+				blockoverride "is_selected_visibility_3" {
+					visible = "[Not(IsValid(GetPlayer.SetSupplyShipConstructionLevelMedium))]"
+				}
+				blockoverride "is_clickable_alpha_3" {
+					alpha = "[TransparentIfFalse(IsValid(GetPlayer.SetSupplyShipConstructionLevelMedium))]"
+				}
+
+				blockoverride "is_selected_visibility_4" {
+					visible = "[Not(IsValid(GetPlayer.SetSupplyShipConstructionLevelHigh))]"
+				}
+				blockoverride "is_clickable_alpha_4" {
+					alpha = "[TransparentIfFalse(IsValid(GetPlayer.SetSupplyShipConstructionLevelHigh))]"
+				}
+
+				blockoverride "is_selected_visibility_5" {
+					visible = "[Not(IsValid(GetPlayer.SetSupplyShipConstructionLevelVeryHigh))]"
+				}
+				blockoverride "is_clickable_alpha_5" {
+					alpha = "[TransparentIfFalse(IsValid(GetPlayer.SetSupplyShipConstructionLevelVeryHigh))]"
+				}
+			}
+
+			widget = {
+				size = { 2 2 }
+			}
+
+			### Iron & Steam: Supply Ship Construction Cap Controls
+			overhaul_supply_ship_cap_row = {}
+
+			widget = {
+				visible = "[And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver))]"
+				size = { 2 2 }
+			}
+
+			widget = {
+				parentanchor = hcenter
+				minimumsize = { @panel_width 50 }
+
+				background = {
+					using = entry_bg_simple
+				}
+
+				textbox = {
+					parentanchor = vcenter
+					max_width = 260
+					autoresize = yes
+					align = nobaseline
+					margin_left = 10
+					using = elide_fontsize_min
+					tooltip = "SUPPLY_SHIPS_TOPBAR_TOOLTIP"
+					text = "DECOMMISSION_SUPPLY_SHIPS_AVAILABLE"
+				}
+
+				button = {
+					size = { 250 36 }
+					parentanchor = right|vcenter
+					position = { -10 0 }
+					enabled = "[GreaterThan_int32(GetPlayer.GetNumAvailableSupplyShips, '(int32)0')]"
+					onclick = "[PopupManager.ShowDecommissionSupplyShipsWindow]"
+					using = default_button
+					tooltip = "DECOMMISSION_SUPPLY_SHIPS_BUTTON_TOOLTIP"
+					text = "DECOMMISSION_SUPPLY_SHIPS_CONFIRM_BUTTON"
+				}
+			}
+
+			widget = {
+				size = { 2 2 }
+			}
+
+			widget = {
+				parentanchor = hcenter
+				minimumsize = { @panel_width 50 }
+
+				background = {
+					using = entry_bg_simple
+				}
+
+				### Navy maintenance cost
+				textbox = {
+					visible = "[GreaterThan_CFixedPoint(Country.GetTotalMaintenanceDemand, '(CFixedPoint)0')]"
+					parentanchor = vcenter
+					autoresize = yes
+					align = nobaseline
+					margin_left = 10
+					text = "NAVY_MAINTENANCE_COST_LABEL"
+					tooltip = "NAVY_MAINTENANCE_COST_TOOLTIP"
+				}
+			}
+
+			widget = {
+				size = { 5 5 }
+			}
+
+			### Queue new ship construction
+			ship_construction_add_to_queue = {}
+
+			### Current ship construction queue
+			ship_construction_queue = {}
+		}
+	}
+}

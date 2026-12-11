@@ -206,6 +206,14 @@ ship_mod_budget_high_mult = {
 		}
 		multiply = 0.85
 	}
+	if = {
+		limit = {
+			has_global_variable = msv_active
+			has_variable = msv_owned_zone_count
+			var:msv_owned_zone_count >= 2
+		}
+		multiply = 1.15
+	}
 	min = 0.35
 }
 
@@ -242,6 +250,14 @@ ship_mod_budget_mid_mult = {
 	if = {
 		limit = { is_at_war = yes }
 		multiply = 1.15
+	}
+	if = {
+		limit = {
+			has_global_variable = msv_active
+			has_variable = msv_owned_zone_count
+			var:msv_owned_zone_count >= 1
+		}
+		multiply = 1.10
 	}
 	min = 0.25
 }
@@ -299,4 +315,148 @@ overhaul_combat_fleet_power = {
 		add = power_projection
 	}
 	round = yes
+}
+
+# =============================================================================
+# AI Supply Ship Logistics Model (1.5x combined Army + Trade + Fleet/Supply demand)
+# =============================================================================
+
+# Army overseas/amphibious logistics baseline (country scope)
+overhaul_ai_army_supply_demand = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_state = { is_coastal = yes }
+		}
+		# Coastal/amphibious baseline scaled to standing army (capped so continental armies do not over-spam)
+		add = {
+			value = army_size
+			multiply = 2
+			max = 300
+		}
+		# Overseas expeditionary & colonial empire army projection demand
+		if = {
+			limit = {
+				OR = {
+					cached_ai_unincorporated_coastal_population >= 500000
+					cached_ai_overseas_subject_population >= 1000000
+					has_strategy = ai_strategy_colonial_expansion
+					has_strategy = ai_strategy_economic_imperialism
+				}
+			}
+			add = {
+				value = army_size
+				multiply = 3
+				max = 600
+			}
+		}
+		if = {
+			limit = { cached_ai_overseas_subject_population > 0 }
+			add = {
+				value = cached_ai_overseas_subject_population
+				divide = 500000
+				max = 300
+			}
+		}
+	}
+}
+
+# Country-owned maritime trade & port network escort/supply-line baseline (country scope)
+overhaul_ai_trade_supply_demand = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_state = { is_coastal = yes }
+		}
+		add = {
+			value = 0
+			every_scope_building = {
+				limit = { is_building_type = building_port }
+				add = this.level
+			}
+			multiply = 6
+			max = 600
+		}
+		add = {
+			value = 0
+			every_scope_building = {
+				limit = { is_building_type = building_trade_center }
+				add = this.level
+			}
+			multiply = 3
+			max = 600
+		}
+	}
+}
+
+# Standing & planned naval fleet supply baseline (country scope)
+overhaul_ai_fleet_supply_demand = {
+	value = wanted_navy_size_script_value
+	min = navy_size
+	multiply = 12
+}
+
+# Live supply ships currently assigned across all active fleets & overseas armies (country scope)
+overhaul_ai_assigned_supply_demand = {
+	value = 0
+	every_military_formation = {
+		add = num_assigned_supply_ships
+	}
+}
+
+# Mirrors per-supply-ship carry capacity multiplier from vanilla + Overhaul logistics techs
+# (1.00x base up to 2.80x at full Era 5) so AI builds correspondingly fewer hulls as tech advances.
+overhaul_ai_supply_ship_capacity_mult = {
+	value = 1.0
+	if = {
+		limit = { has_technology_researched = logistics }
+		add = 0.15
+	}
+	if = {
+		limit = { has_technology_researched = hydraulic_cranes }
+		add = 0.15
+	}
+	if = {
+		limit = { has_technology_researched = gantry_cranes }
+		add = 0.25
+	}
+	if = {
+		limit = { has_technology_researched = floating_harbor }
+		add = 0.20
+	}
+	if = {
+		limit = { has_technology_researched = concrete_dockyards }
+		add = 0.30
+	}
+	if = {
+		limit = { has_technology_researched = sea_lane_strategies }
+		add = 0.25
+	}
+	if = {
+		limit = { has_technology_researched = arc_welding }
+		add = 0.25
+	}
+	if = {
+		limit = { has_technology_researched = battlefleet_tactics }
+		add = 0.25
+	}
+}
+
+# Target AI supply ship count = 1.5x combined (Army + Trade + Fleet/Supply) demand
+# scaled inversely by per-ship carry capacity, floored against live active formation consumption.
+# Paired with SUPPLY_SHIP_ALLOCATION_VERY_LOW_RATIO = 1.00.
+overhaul_ai_wanted_supply_ships = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_state = { is_coastal = yes }
+		}
+		add = overhaul_ai_fleet_supply_demand
+		add = overhaul_ai_army_supply_demand
+		add = overhaul_ai_trade_supply_demand
+		divide = overhaul_ai_supply_ship_capacity_mult
+		min = overhaul_ai_assigned_supply_demand
+		multiply = 1.5
+		round = yes
+	}
 }

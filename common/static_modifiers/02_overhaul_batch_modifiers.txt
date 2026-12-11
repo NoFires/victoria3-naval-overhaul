@@ -161,3 +161,38 @@ modifier_naval_gunnery_discipline = {
 	ship_readiness_gain_mult = 0.08
 	country_navy_goods_cost_mult = 0.05
 }
+
+# Ship Design & Dockyard Economy Flavor Modifiers
+modifier_naval_design_heavy_line = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	ship_armor_mult = 0.08
+	ship_hull_damage_mult = 0.06
+	country_navy_goods_cost_mult = 0.06
+}
+
+modifier_naval_design_cruiser_school = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	ship_movement_speed_mult = 0.06
+	ship_detection_add = 6
+	ship_supply_efficiency_mult = 0.10
+}
+
+modifier_naval_flagship_trials_prestige = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_from_navy_power_projection_mult = 0.15
+	ship_accuracy_mult = 0.06
+}
+
+modifier_naval_dockyard_standardization = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_shipyard_throughput_add = 0.12
+	building_port_throughput_add = 0.08
+	state_trade_capacity_mult = 0.05
+}
+
+modifier_naval_overseas_coaling_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	ship_supply_efficiency_mult = 0.15
+	country_navy_goods_cost_mult = 0.05
+	state_trade_capacity_mult = 0.04
+}

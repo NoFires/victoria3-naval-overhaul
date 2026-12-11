@@ -1,0 +1,24 @@
+﻿l_english:
+ naval_overhaul.11.t: "The Admiralty Design Board Debate"
+ naval_overhaul.11.d: "Chief naval constructors have split into two fierce camps before the next dockyard estimates: one demands thicker belt armor and crushing main batteries for decisive fleet actions, while the other champions fast, far-ranging cruisers to command global sea lanes."
+ naval_overhaul.11.f: "\"Armor wins the day of battle,\" declared the Director of Naval Construction. \"Speed and coal bunkerage win the three hundred days before it,\" retorted the Cruiser Committee."
+ naval_overhaul.11.a: "Back the Heavy Battle-Line school: thick steel and heavy guns."
+ naval_overhaul.11.b: "Back the Station Cruiser school: speed, scouting, and oceanic reach."
+
+ naval_overhaul.12.t: "Sea Trials of the Modern Flagship"
+ naval_overhaul.12.d: "Fresh from the fitting-out basin, our armored flagship has completed full-speed runs and live-fire gunnery calibration off the coast, proving the worth of our modern modular naval architecture."
+ naval_overhaul.12.f: "When the main turrets fired their first full salvo in unison, the shockwave rattled windowpanes five miles ashore."
+ naval_overhaul.12.a: "Publish the gunnery records to awe rival admiralties."
+ naval_overhaul.12.b: "Invite domestic merchant shipyards to adopt the new hull standards."
+
+ naval_overhaul.13.t: "Dockyard Standardization & Modular Refits"
+ naval_overhaul.13.d: "Master engineers at our royal shipyards propose standardizing steel plates, boiler fittings, and modular auxiliary mounts across both warships and merchant steamers—promising faster refits and brisker commercial port turnover."
+ naval_overhaul.13.f: "\"A spare boiler tube cast in Clydebank should fit a cruiser in Singapore without a single file stroke,\" argued the chief inspector."
+ naval_overhaul.13.a: "Standardize modular fittings across naval and commercial yards."
+ naval_overhaul.13.b: "Guard Admiralty design blueprints strictly for armored warships."
+
+ naval_overhaul.14.t: "Overseas Station Endurance Crisis"
+ naval_overhaul.14.d: "Captains returning from distant ocean stations warn that operating heavy warships beyond easy port reach is exhausting coal reserves and straining fleet readiness. The Admiralty urges dedicated endurance refits—extra bunkers, cruising boilers, or underway replenishment rigs—alongside chartered colliers."
+ naval_overhaul.14.f: "\"The finest dreadnought afloat is merely an expensive floating fort if her bunkers run dry three hundred miles short of the station.\""
+ naval_overhaul.14.a: "Charter overseas colliers and subsidize long-range cruising refits."
+ naval_overhaul.14.b: "Conserve fuel and pull heavy squadrons back toward home waters."

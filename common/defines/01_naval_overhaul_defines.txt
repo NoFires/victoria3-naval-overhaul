@@ -35,4 +35,10 @@ NAI = {
 	# Widen AI ship-modification score variance so navies build mixed/cost-effective designs instead of uniform max-tier
 	SHIP_DESIGN_MODIFICATION_RANDOM_FACTOR = 0.65		# Vanilla: 0.25
 	SHIP_DESIGN_UTILITY_MOD_MIN_SCORE = 1.125			# Lowered from 1.65 so non-GP/peacetime AI retains utility slots
+
+	# Align AI supply ship stop-building threshold to 1.0x wanted (= exact 1.5x combined army/trade/supply demand)
+	SUPPLY_SHIP_ALLOCATION_HIGH_RATIO = 0.50			# Vanilla: 0.50 (< 0.75x base demand -> 75% allocation)
+	SUPPLY_SHIP_ALLOCATION_LOW_RATIO = 0.85				# Vanilla: 1.00 (0.75x..1.275x -> 50%; 1.275x..1.50x -> 25%)
+	SUPPLY_SHIP_ALLOCATION_VERY_LOW_RATIO = 1.00		# Vanilla: 1.50 (>= 1.00x wanted = 1.50x demand -> 0% stop auto-building)
+	DISBAND_EXCESS_SUPPLY_SHIPS_MIN_RATIO = 1.50		# Vanilla: 2.00 (>= 2.25x demand -> trim surplus back down to 1.50x)
 }

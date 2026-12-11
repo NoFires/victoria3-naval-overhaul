@@ -31,6 +31,8 @@
  naval_arms_race_diplomatic_inquiry_btn: "Diplomatic Fleet Inquiry"
  naval_arms_race_diplomatic_inquiry_btn_desc: "Signal restraint to our naval rival to reduce infamy, substantially improve relations, and ease upkeep. Reaching #v +20#! relations while restraint is active secures an honorable Naval Détente."
  je_naval_arms_race_need_rival_tt: "Must have at least one coastal rival or unfriendly peer Great Power with a standing [concept_fleet]"
+ naval_arms_race_progress_msv_artery_desc: "Uncontested Primary Trade Artery Dominance"
+ naval_arms_race_progress_msv_contested_desc: "Sovereign Sea Lanes Contested by Rival Fleet"
  je_naval_arms_race_win_bar_tt: "Maritime Race Balance reaches #v 100#!"
  je_naval_arms_race_lose_bar_tt: "Maritime Race Balance drops to #v 0#!"
  je_naval_arms_race_defeat_header: "Naval Arms Race Lost"

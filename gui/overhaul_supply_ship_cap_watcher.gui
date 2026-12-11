@@ -1,0 +1,42 @@
+﻿# =============================================================================
+# Iron & Steam: Naval Overhaul - Supply Ship Auto-Build Cap Watcher
+# -----------------------------------------------------------------------------
+# Bridges GUI-only Country.GetTotalSupplyShipCount into synchronized scripted
+# GUIs so supply ship construction automatically pauses at the player's target
+# and resumes if losses or decommissioning reduce the fleet below target.
+# =============================================================================
+
+widget = {
+	name = "overhaul_supply_ship_cap_watcher"
+	layer = top
+	size = { 0 0 }
+	alpha = 0
+	max_update_rate = 8
+	visible = "[And(IsInGame, And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver)))]"
+
+	# Trigger pause once total supply ships reach or exceed the configured cap
+	widget = {
+		size = { 0 0 }
+		visible = "[And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, And(Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet), GreaterThanOrEqualTo_CFixedPoint(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount), GetPlayer.MakeScope.Var('overhaul_supply_cap_target').GetValue)))]"
+
+		state = {
+			name = _show
+			alpha = 1
+			duration = 0
+			on_start = "[GetScriptedGui('overhaul_supply_cap_pause_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+	}
+
+	# Trigger resume if cap is disabled or total supply ships drop below target
+	widget = {
+		size = { 0 0 }
+		visible = "[And(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet, Or(Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet), LessThan_CFixedPoint(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount), GetPlayer.MakeScope.Var('overhaul_supply_cap_target').GetValue)))]"
+
+		state = {
+			name = _show
+			alpha = 1
+			duration = 0
+			on_start = "[GetScriptedGui('overhaul_supply_cap_resume_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+	}
+}

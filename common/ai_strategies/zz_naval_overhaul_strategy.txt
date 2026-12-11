@@ -52,6 +52,20 @@ INJECT:ai_strategy_default = {
 		}
 
 		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_naval_arms_race
+					AND = {
+						has_global_variable = msv_active
+						has_variable = msv_owned_zone_count
+						var:msv_owned_zone_count >= 2
+					}
+				}
+			}
+			add = 2
+		}
+
+		if = {
 			limit = { in_default = yes }
 			subtract = 4
 		}
@@ -167,6 +181,16 @@ INJECT:ai_strategy_default = {
 				}
 				add = 10
 			}
+
+			# Maritime Sovereignty synergy: naval powers prioritize blue-water cruisers to hold sea lanes
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+				}
+				add = 8
+			}
 		}
 		ai_ship_category_torpedo_craft = {
 			value = 20
@@ -268,5 +292,10 @@ INJECT:ai_strategy_default = {
 		ai_ship_category_transports = {
 			value = 20
 		}
+	}
+
+	# Target 1.5x combined army, maritime trade, and fleet/active supply demand
+	wanted_num_supply_ships = {
+		value = overhaul_ai_wanted_supply_ships
 	}
 }

@@ -398,3 +398,56 @@ utility_mod_armored_conning_tower = {
 		multiply = ship_mod_capital_doctrine
 	}
 }
+
+# ==============================================================================
+# Blue-Water Command & Long-Range Station Modifications (Ship Design Depth)
+# ==============================================================================
+
+utility_mod_admiralty_flag_bridge = {
+	type = ship_mod_slot_utility_1
+	icon = "gfx/interface/icons/military_icons/navy_icons/readiness_gain.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_guns_medium"
+	unlocking_technologies = { ironclad_tech }
+	modifier = {
+		ship_power_projection_add = 20
+		ship_detection_add = 12
+		ship_readiness_gain_add = 4
+		ship_visibility_add = 5
+		ship_supply_capacity_add = -4
+	}
+	construction_goods = {
+		goods_input_steel_add = 65
+		goods_input_tools_add = 45
+	}
+	ai_weight = {
+		value = 1.22
+		multiply = ship_mod_market_multiplier
+		multiply = ship_mod_budget_mid_mult
+		multiply = ship_mod_power_projection_doctrine
+	}
+}
+
+utility_mod_long_range_boilers = {
+	type = ship_mod_slot_utility_4
+	icon = "gfx/interface/icons/military_icons/navy_icons/speed_navy.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_propulsion_medium"
+	unlocking_technologies = { sea_lane_strategies }
+	modifier = {
+		ship_power_projection_add = 8
+		ship_max_distance_to_port_add = 140
+		ship_supply_efficiency_mult = 0.14
+		ship_movement_speed_add = 1.0
+		ship_visibility_add = 3
+		ship_armor_add = -2
+	}
+	construction_goods = {
+		goods_input_engines_add = 65
+		goods_input_steel_add = 55
+	}
+	ai_weight = {
+		value = 1.25
+		multiply = ship_mod_market_multiplier
+		multiply = ship_mod_budget_mid_mult
+		multiply = ship_mod_merchant_navy_doctrine
+	}
+}

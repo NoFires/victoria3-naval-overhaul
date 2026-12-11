@@ -114,5 +114,30 @@
 				desc = "naval_arms_race_progress_debt_desc"
 			}
 		}
+		# 3-Mod Soft-Compat Synergy (Mare Nostrum): Primary Sea-Lane Dominance vs Contested Waters
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				owner = {
+					has_variable = msv_has_primary_artery
+					var:msv_has_primary_artery >= 1
+					NOT = { has_variable = msv_fonop_alert_flag }
+				}
+			}
+			add = {
+				value = 1
+				desc = "naval_arms_race_progress_msv_artery_desc"
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_variable = msv_active
+				owner = { has_variable = msv_fonop_alert_flag }
+			}
+			add = {
+				value = -1
+				desc = "naval_arms_race_progress_msv_contested_desc"
+			}
+		}
 	}
 }

@@ -1,0 +1,65 @@
+﻿# =============================================================================
+# Iron & Steam: Naval Overhaul - Supply Ship Capacity Tech Progression
+# -----------------------------------------------------------------------------
+# Non-destructive TRY_INJECT overlays across Era 2-5 maritime/logistics techs.
+# Raises per-supply-ship carry capacity from 1.0x (500) up to 2.8x (1,400) by
+# Era 5 (vanilla total is only 1.2x), significantly cutting late-game supply
+# ship count, queue churn, and tick/UI overhead without overwriting vanilla
+# technology files.
+#
+# Vanilla baseline already includes:
+#   - gantry_cranes (Era 3): +10%
+#   - concrete_dockyards (Era 4): +10%
+# =============================================================================
+
+### ERA 2 (+30% cumulative -> 1.30x)
+TRY_INJECT:logistics = {
+	modifier = {
+		ship_ship_type_supply_ship_supply_capacity_mult = 0.15
+	}
+}
+
+TRY_INJECT:hydraulic_cranes = {
+	modifier = {
+		ship_ship_type_supply_ship_supply_capacity_mult = 0.15
+	}
+}
+
+### ERA 3 (+35% injected, +45% with vanilla gantry_cranes -> 1.75x)
+TRY_INJECT:gantry_cranes = {
+	modifier = {
+		ship_ship_type_supply_ship_supply_capacity_mult = 0.15
+	}
+}
+
+TRY_INJECT:floating_harbor = {
+	modifier = {
+		ship_ship_type_supply_ship_supply_capacity_mult = 0.20
+	}
+}
+
+### ERA 4 (+45% injected, +55% with vanilla concrete_dockyards -> 2.30x)
+TRY_INJECT:concrete_dockyards = {
+	modifier = {
+		ship_ship_type_supply_ship_supply_capacity_mult = 0.20
+	}
+}
+
+TRY_INJECT:sea_lane_strategies = {
+	modifier = {
+		ship_ship_type_supply_ship_supply_capacity_mult = 0.25
+	}
+}
+
+### ERA 5 (+50% injected -> 2.80x)
+TRY_INJECT:arc_welding = {
+	modifier = {
+		ship_ship_type_supply_ship_supply_capacity_mult = 0.25
+	}
+}
+
+TRY_INJECT:battlefleet_tactics = {
+	modifier = {
+		ship_ship_type_supply_ship_supply_capacity_mult = 0.25
+	}
+}

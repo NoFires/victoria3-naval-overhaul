@@ -1,0 +1,262 @@
+﻿# ==============================================================================
+# Iron & Steam Naval Overhaul - Ship Design & Maritime Dockyard Flavor Events
+# ==============================================================================
+
+namespace = naval_overhaul
+
+# Event 11: The Admiralty Design Board Debate (Armor & Firepower vs Fast Long-Range Cruisers)
+naval_overhaul.11 = {
+	type = country_event
+	placement = root
+	title = naval_overhaul.11.t
+	desc = naval_overhaul.11.d
+	flavor = naval_overhaul.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_gears_pistons"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		has_port_country = yes
+		navy_size >= 20
+		has_technology_researched = ironclad_tech
+		NOT = { has_variable = naval_overhaul_design_board_cd }
+	}
+
+	immediate = {
+		set_variable = {
+			name = naval_overhaul_design_board_cd
+			days = 3285
+		}
+	}
+
+	option = {
+		name = naval_overhaul.11.a # Heavy Battle-Line Design School
+		default_option = yes
+		add_modifier = {
+			name = modifier_naval_design_heavy_line
+			days = 1095
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_support
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = naval_overhaul.11.b # Blue-Water Station Cruiser School
+		add_modifier = {
+			name = modifier_naval_design_cruiser_school
+			days = 1095
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_support
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						has_law_or_variant = law_type:law_jeune_ecole
+						has_law_or_variant = law_type:law_diplomatic_navy
+					}
+				}
+				add = 30
+			}
+		}
+	}
+}
+
+# Event 12: Commissioning Trials of the Modern Flagship
+naval_overhaul.12 = {
+	type = country_event
+	placement = root
+	title = naval_overhaul.12.t
+	desc = naval_overhaul.12.d
+	flavor = naval_overhaul.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_steam_ship"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		navy_size >= 25
+		any_scope_ship = {
+			is_flagship = yes
+			ship_group = ship_group:ship_group_capital_ships
+			armor >= 40
+		}
+		NOT = { has_variable = naval_overhaul_flagship_trials_cd }
+	}
+
+	immediate = {
+		set_variable = {
+			name = naval_overhaul_flagship_trials_cd
+			days = 3650
+		}
+	}
+
+	option = {
+		name = naval_overhaul.12.a # Conduct full-caliber live gunnery & speed trials
+		default_option = yes
+		add_modifier = {
+			name = modifier_naval_flagship_trials_prestige
+			days = 1095
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = naval_overhaul.12.b # Invite commercial shipbuilders to inspect modular fittings
+		add_modifier = {
+			name = modifier_naval_dockyard_standardization
+			days = 1095
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# Event 13: Dockyard Standardization & Maritime Commercial Spillover
+naval_overhaul.13 = {
+	type = country_event
+	placement = root
+	title = naval_overhaul.13.t
+	desc = naval_overhaul.13.d
+	flavor = naval_overhaul.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	trigger = {
+		has_port_country = yes
+		navy_size >= 15
+		any_scope_state = {
+			has_building = building_port
+			has_building = building_shipyard
+		}
+		NOT = { has_variable = naval_overhaul_dockyard_std_cd }
+	}
+
+	immediate = {
+		set_variable = {
+			name = naval_overhaul_dockyard_std_cd
+			days = 3285
+		}
+	}
+
+	option = {
+		name = naval_overhaul.13.a # Standardize naval and merchant shipyard tooling
+		default_option = yes
+		add_modifier = {
+			name = modifier_naval_dockyard_standardization
+			days = 1095
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_support
+				days = 730
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = naval_overhaul.13.b # Keep Admiralty armor and propulsion patents strictly classified
+		add_modifier = {
+			name = modifier_naval_design_heavy_line
+			days = 1095
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# Event 14: Overseas Station Endurance Crisis (Highlights Ship Range & Replenishment Mods)
+naval_overhaul.14 = {
+	type = country_event
+	placement = root
+	title = naval_overhaul.14.t
+	desc = naval_overhaul.14.d
+	flavor = naval_overhaul.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_steam_ship"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		has_port_country = yes
+		navy_size >= 15
+		has_technology_researched = paddle_steamer
+		OR = {
+			any_scope_fleet = {
+				is_fleet = yes
+				has_ship_outside_max_port_distance = yes
+			}
+			AND = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 2
+			}
+		}
+		NOT = { has_variable = naval_overhaul_endurance_crisis_cd }
+	}
+
+	immediate = {
+		set_variable = {
+			name = naval_overhaul_endurance_crisis_cd
+			days = 2920
+		}
+	}
+
+	option = {
+		name = naval_overhaul.14.a # Charter overseas colliers and fund cruising-range refits
+		default_option = yes
+		add_modifier = {
+			name = modifier_naval_overseas_coaling_charter
+			days = 1095
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = naval_overhaul.14.b # Order squadrons to economize fuel and patrol closer to home
+		add_modifier = {
+			name = modifier_naval_home_waters_focus
+			days = 1095
+		}
+		ai_chance = { base = 35 }
+	}
+}
