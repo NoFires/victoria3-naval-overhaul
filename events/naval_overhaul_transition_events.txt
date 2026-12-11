@@ -137,7 +137,7 @@ naval_overhaul.9 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_steam_ship"
+		texture = "gfx/interface/illustrations/event_images/overhaul_coaling_arteries_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
