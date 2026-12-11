@@ -346,15 +346,18 @@ widget = {
 				margin = { 8 2 }
 				spacing = 1
 
-				hbox = {
+				flowcontainer = {
+					direction = horizontal
 					spacing = 5
 					parentanchor = hcenter
 
 					tiny_flag = {
+						parentanchor = vcenter
 						datacontext = "[JournalEntry.GetCountry]"
 					}
 
 					textbox = {
+						parentanchor = vcenter
 						autoresize = yes
 						max_width = 150
 						elide = right
@@ -453,15 +456,18 @@ widget = {
 				margin = { 8 2 }
 				spacing = 1
 
-				hbox = {
+				flowcontainer = {
+					direction = horizontal
 					spacing = 5
 					parentanchor = hcenter
 
 					tiny_flag = {
+						parentanchor = vcenter
 						datacontext = "[JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry]"
 					}
 
 					textbox = {
+						parentanchor = vcenter
 						autoresize = yes
 						max_width = 150
 						elide = right
