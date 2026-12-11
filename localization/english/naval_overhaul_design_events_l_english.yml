@@ -22,3 +22,13 @@
  naval_overhaul.14.f: "\"The finest dreadnought afloat is merely an expensive floating fort if her bunkers run dry three hundred miles short of the station.\""
  naval_overhaul.14.a: "Charter overseas colliers and subsidize long-range cruising refits."
  naval_overhaul.14.b: "Conserve fuel and pull heavy squadrons back toward home waters."
+
+ naval_overhaul.15.t: "Imperial Coaling Arteries & Blue-Water Refits"
+ naval_overhaul.15.d: "As steam battlefleets and treaty-era cruisers reach across distant oceans, our coaling stations have become the lifeblood of naval projection. Dockyard engineers, Admiralty strategists, and commercial shipping magnates now vie to define how our overseas fueling hubs and long-range cruiser refits are organized."
+ naval_overhaul.15.f: "\"From the coaling crane to the wireless mast, command of the sea belongs to the navy that never runs dry.\""
+ naval_overhaul.15.a: "Standardize wireless hydrography and expand imperial coaling piers."
+ naval_overhaul.15.b: "Fortify overseas Admiralty fueling bastions for wartime fleet readiness."
+ naval_overhaul.15.c: "Open naval coaling quays to merchant steamship syndicates."
+ modifier_overhaul_coaling_artery_network: "Imperial Coaling & Hydrography Network"
+ modifier_overhaul_fortified_coaling_bastions: "Fortified Admiralty Coaling Bastions"
+ modifier_overhaul_mercantile_coaling_charter: "Mercantile Coaling Wharf Charter"

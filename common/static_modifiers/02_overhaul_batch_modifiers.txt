@@ -196,3 +196,25 @@ modifier_naval_overseas_coaling_charter = {
 	country_navy_goods_cost_mult = 0.05
 	state_trade_capacity_mult = 0.04
 }
+
+modifier_overhaul_coaling_artery_network = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	ship_supply_efficiency_mult = 0.10
+	ship_detection_add = 6
+	building_port_throughput_add = 0.10
+	country_navy_goods_cost_mult = 0.04
+}
+
+modifier_overhaul_fortified_coaling_bastions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	ship_readiness_gain_mult = 0.10
+	country_prestige_from_navy_power_projection_mult = 0.10
+	building_shipyard_throughput_add = -0.05
+}
+
+modifier_overhaul_mercantile_coaling_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.08
+	country_navy_goods_cost_mult = -0.06
+	ship_readiness_gain_mult = -0.05
+}

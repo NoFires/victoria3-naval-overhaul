@@ -458,7 +458,7 @@ utility_mod_long_range_boilers = {
 
 utility_mod_wireless_hydrography = {
 	type = ship_mod_slot_utility_1
-	icon = "gfx/interface/icons/military_icons/navy_icons/detection_navy.dds"
+	icon = "gfx/interface/icons/ship_modifications/mod_wireless_hydrography.png"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_range_medium"
 	unlocking_technologies = { sea_lane_strategies }
 	modifier = {
@@ -490,7 +490,7 @@ utility_mod_wireless_hydrography = {
 
 utility_mod_treaty_light_scantlings = {
 	type = ship_mod_slot_utility_2
-	icon = "gfx/interface/icons/military_icons/navy_icons/speed_navy.dds"
+	icon = "gfx/interface/icons/ship_modifications/mod_treaty_light_scantlings.png"
 	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_light"
 	unlocking_technologies = { pre_dreadnought_tech }
 	modifier = {

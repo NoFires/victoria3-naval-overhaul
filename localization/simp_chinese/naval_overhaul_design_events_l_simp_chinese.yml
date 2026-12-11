@@ -22,3 +22,13 @@
  naval_overhaul.14.f: "“再威武的无畏舰，若在距离驻地三百海里处烧干了煤舱，也不过是一座昂贵的海上浮台。”"
  naval_overhaul.14.a: "特许海外运煤补给线并资助远洋续航改装。"
  naval_overhaul.14.b: "厉行燃料节流，将重型编队收拢至近海水域。"
+
+ naval_overhaul.15.t: "帝国加煤航道与远洋改装规制"
+ naval_overhaul.15.d: "随着蒸汽主力舰与远洋巡洋舰将航迹延伸至万里大洋，星罗棋布的海外加煤站已成为帝国海权投射的命脉。船坞工程师、海军部参谋与航运大亨正围绕海外补给枢纽及远洋改装标准展开激烈博弈。"
+ naval_overhaul.15.f: "“从码头吊煤机到无线电桅杆，制海权永远属于那支永不枯竭的舰队。”"
+ naval_overhaul.15.a: "统一推广无线电水文测绘与帝国加煤码头网络。"
+ naval_overhaul.15.b: "将海外加煤站要塞化，优先保障舰队战备与威慑。"
+ naval_overhaul.15.c: "向商船轮船公司开放海军加煤码头，藏富于商。"
+ modifier_overhaul_coaling_artery_network: "帝国加煤与水文测绘网"
+ modifier_overhaul_fortified_coaling_bastions: "要塞化海军加煤堡垒"
+ modifier_overhaul_mercantile_coaling_charter: "商船共用加煤码头特许"

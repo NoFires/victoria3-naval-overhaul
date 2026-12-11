@@ -96,7 +96,7 @@ naval_overhaul.12 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_steam_ship"
+		texture = "gfx/interface/illustrations/event_images/overhaul_coaling_arteries_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -210,7 +210,7 @@ naval_overhaul.14 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_steam_ship"
+		texture = "gfx/interface/illustrations/event_images/overhaul_coaling_arteries_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -258,5 +258,119 @@ naval_overhaul.14 = {
 			days = 1095
 		}
 		ai_chance = { base = 35 }
+	}
+}
+
+# Event 15: Imperial Coaling Arteries & Blue-Water Refit Standard (3-Mod Convergence Event)
+naval_overhaul.15 = {
+	type = country_event
+	placement = root
+	title = naval_overhaul.15.t
+	desc = naval_overhaul.15.d
+	flavor = naval_overhaul.15.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/overhaul_coaling_arteries_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		has_port_country = yes
+		has_technology_researched = sea_lane_strategies
+		navy_size >= 30
+		OR = {
+			navy_size >= 50
+			AND = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			has_variable = gnl_participating_country
+		}
+		NOT = { has_variable = naval_overhaul_coaling_artery_cd }
+	}
+
+	immediate = {
+		set_variable = {
+			name = naval_overhaul_coaling_artery_cd
+			days = 5475
+		}
+	}
+
+	option = {
+		name = naval_overhaul.15.a # Standardize Wireless Hydrography & imperial coaling piers
+		default_option = yes
+		add_modifier = {
+			name = modifier_overhaul_coaling_artery_network
+			days = 1460
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = modifier_ig_naval_modernization_support
+				days = 1095
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 2
+				}
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = naval_overhaul.15.b # Fortify Admiralty coaling bastions for decisive fleet readiness
+		add_modifier = {
+			name = modifier_overhaul_fortified_coaling_bastions
+			days = 1460
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = modifier_ig_arms_race_victory_proud
+				days = 1095
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = naval_arms_race_rival
+					}
+				}
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = naval_overhaul.15.c # Open naval coaling docks to commercial steamship syndicates
+		add_modifier = {
+			name = modifier_overhaul_mercantile_coaling_charter
+			days = 1460
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						has_law_or_variant = law_type:law_free_trade
+						scaled_debt > 0.20
+					}
+				}
+				add = 30
+			}
+		}
 	}
 }
