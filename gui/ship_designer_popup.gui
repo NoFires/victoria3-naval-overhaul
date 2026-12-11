@@ -571,6 +571,301 @@ types ship_designer_popup_types
 		}
 	}
 
+	# Live single-ship Blue-Water Sea-Control rating inline value (standalone Overhaul helper; only shown when Mare Nostrum is loaded)
+	type overhaul_ship_template_msv_power_inline = flowcontainer {
+		ignoreinvisible = yes
+
+		# Exempt / Non-Sovereignty hulls (coastal defense, monitor, submarine, supply, troopships)
+		textbox = {
+			visible = "[Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_supply_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self), ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self))))))]"
+			autoresize = yes
+			align = nobaseline
+			text = "overhaul_msv_pwr_inline_exempt"
+		}
+
+		# Blue-Water Capital Ships
+		textbox = {
+			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self))))]"
+			autoresize = yes
+			align = nobaseline
+			text = "overhaul_msv_pwr_inline_capital"
+		}
+
+		# Blue-Water Combat Cruisers & Carriers
+		textbox = {
+			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self))))]"
+			autoresize = yes
+			align = nobaseline
+			text = "overhaul_msv_pwr_inline_cruiser"
+		}
+
+		# Screening Escorts (Destroyers & Torpedo Boats)
+		textbox = {
+			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self)))]"
+			autoresize = yes
+			align = nobaseline
+			text = "overhaul_msv_pwr_inline_screen"
+		}
+	}
+
+	type overhaul_fancy_tooltip_msv_ref = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.22 0.44 0.56 1 }
+		}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/military_icons/navy_icons/flagship.dds"
+		}
+
+		blockoverride "name" {
+			text = "overhaul_msv_ref_title"
+		}
+
+		blockoverride "type" {
+			text = "overhaul_msv_ref_type"
+		}
+
+		blockoverride "tooltip_content_after" {
+			# Header row with live design blue-water sea control rating
+			widget = {
+				size = { 496 24 }
+				hbox = {
+					spacing = 6
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 22 }
+						align = left|nobaseline
+						elide = right
+						using = tooltip_font
+						text = "overhaul_msv_ref_header"
+					}
+					overhaul_ship_template_msv_power_inline = {}
+				}
+			}
+
+			# Exempt / non-sovereignty hull notice
+			custom_tooltip_textbox_fixed_width = {
+				visible = "[Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_supply_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self), ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self))))))]"
+				text = "overhaul_msv_ref_exempt_notice"
+			}
+
+			# Capital Ship breakdown
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 2
+				ignoreinvisible = yes
+				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self))))]"
+
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "overhaul_msv_ref_proj_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "overhaul_msv_ref_proj_cap_r"
+						}
+					}
+				}
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "overhaul_msv_ref_armor_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "overhaul_msv_ref_armor_cap_r"
+						}
+					}
+				}
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "overhaul_msv_ref_hp_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "overhaul_msv_ref_hp_cap_r"
+						}
+					}
+				}
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "overhaul_msv_ref_refit_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "overhaul_msv_ref_refit_cap_r"
+						}
+					}
+				}
+			}
+
+			# Combat Cruiser breakdown
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 2
+				ignoreinvisible = yes
+				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self))))]"
+
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "overhaul_msv_ref_proj_cru_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "overhaul_msv_ref_proj_cru_r"
+						}
+					}
+				}
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "overhaul_msv_ref_speed_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "overhaul_msv_ref_speed_cru_r"
+						}
+					}
+				}
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "overhaul_msv_ref_armor_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "overhaul_msv_ref_armor_cru_r"
+						}
+					}
+				}
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "overhaul_msv_ref_refit_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "overhaul_msv_ref_refit_cru_r"
+						}
+					}
+				}
+			}
+
+			# Screening Escort notice
+			custom_tooltip_textbox_fixed_width = {
+				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self)))]"
+				text = "overhaul_msv_ref_screen_notice"
+			}
+
+			# Fleet-Level Reconnaissance, Screening & Flagship Multipliers
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 3
+				margin_top = 4
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "overhaul_msv_ref_sec_fleet"
+				}
+				custom_tooltip_textbox_fixed_width = {
+					text = "overhaul_msv_ref_recon_screen"
+				}
+				custom_tooltip_textbox_fixed_width = {
+					text = "overhaul_msv_ref_fleet_rules"
+				}
+			}
+
+			custom_tooltip_textbox_fixed_width = {
+				margin_top = 8
+				default_format = "#lore"
+				text = "overhaul_msv_ref_footer"
+			}
+		}
+	}
+
 	type ship_designer_popup_type = default_popup_two_lines
 	{
 		blockoverride "window_header_name"
@@ -1496,6 +1791,47 @@ types ship_designer_popup_types
 					align = nobaseline
 					using = elide_fontsize_min
 					text = "overhaul_nte_treaty_ref_label"
+				}
+			}
+
+			divider_clean = {
+				parentanchor = bottom
+			}
+		}
+
+		### Blue-Water Sea-Control Rating Reference (only visible when Mare Nostrum: Maritime Sovereignty is loaded)
+		widget = {
+			parentanchor = left
+			size = { 300 36 }
+			datacontext = "[ShipDesignerPopup.GetTemplate]"
+			visible = "[GetGlobalVariable('msv_active').IsSet]"
+			using = tooltip_se
+			tooltipwidget = {
+				overhaul_fancy_tooltip_msv_ref = {}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 10 5 }
+				spacing = 5
+
+				hbox = {
+					spacing = 5
+
+					icon = {
+						size = { 24 24 }
+						texture = "gfx/interface/icons/military_icons/navy_icons/flagship.dds"
+					}
+
+					overhaul_ship_template_msv_power_inline = {}
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					align = nobaseline
+					using = elide_fontsize_min
+					text = "overhaul_msv_ref_label"
 				}
 			}
 
