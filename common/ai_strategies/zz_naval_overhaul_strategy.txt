@@ -64,6 +64,13 @@ INJECT:ai_strategy_default = {
 			}
 			add = 2
 		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_fonop_alert_flag
+			}
+			add = 1
+		}
 
 		if = {
 			limit = { in_default = yes }

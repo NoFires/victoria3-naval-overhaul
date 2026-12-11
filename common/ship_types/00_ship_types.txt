@@ -362,6 +362,7 @@ ship_type_early_ironclad = {
 			utility_mod_range_finder
 			utility_mod_fire_control_system
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
@@ -637,6 +638,7 @@ ship_type_modern_ironclad = {
 			utility_mod_fire_control_system
 			utility_mod_searchlights
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
@@ -774,11 +776,13 @@ ship_type_pre_dreadnought = {
 			utility_mod_scouting_seaplane
 			utility_mod_fire_control_radar
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_torpedo_nets
 			utility_mod_damage_control
+			utility_mod_treaty_light_scantlings
 			utility_mod_reinforced_magazine
 			utility_mod_camouflage
 		}
@@ -910,11 +914,13 @@ ship_type_dreadnought = {
 			utility_mod_scouting_seaplane
 			utility_mod_fire_control_radar
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_torpedo_nets
 			utility_mod_damage_control
+			utility_mod_treaty_light_scantlings
 			utility_mod_reinforced_magazine
 			utility_mod_camouflage
 		}
@@ -1045,11 +1051,13 @@ ship_type_super_dreadnought = {
 			utility_mod_scouting_seaplane
 			utility_mod_fire_control_radar
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_torpedo_nets
 			utility_mod_damage_control
+			utility_mod_treaty_light_scantlings
 			utility_mod_reinforced_magazine
 			utility_mod_camouflage
 		}
@@ -1298,6 +1306,7 @@ ship_type_iron_frigate = {
 			utility_mod_patrol_boats
 			utility_mod_range_finder
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
@@ -1641,10 +1650,12 @@ ship_type_protected_cruiser = {
 			utility_mod_scouting_seaplane
 			utility_mod_fire_control_radar
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_damage_control
+			utility_mod_treaty_light_scantlings
 			utility_mod_dazzle_camo
 			utility_mod_camouflage
 		}
@@ -1770,10 +1781,12 @@ ship_type_armored_cruiser = {
 			utility_mod_scouting_seaplane
 			utility_mod_fire_control_radar
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_damage_control
+			utility_mod_treaty_light_scantlings
 			utility_mod_dazzle_camo
 			utility_mod_camouflage
 		}
@@ -1898,10 +1911,12 @@ ship_type_light_cruiser = {
 			utility_mod_scouting_seaplane
 			utility_mod_fire_control_radar
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_damage_control
+			utility_mod_treaty_light_scantlings
 			utility_mod_dazzle_camo
 			utility_mod_camouflage
 		}

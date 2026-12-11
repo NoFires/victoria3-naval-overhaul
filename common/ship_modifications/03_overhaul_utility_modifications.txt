@@ -451,3 +451,72 @@ utility_mod_long_range_boilers = {
 		multiply = ship_mod_merchant_navy_doctrine
 	}
 }
+
+# ==============================================================================
+# Tri-Mod Synergy Modifications (Treaty Cruisers & Blue-Water Station Projection)
+# ==============================================================================
+
+utility_mod_wireless_hydrography = {
+	type = ship_mod_slot_utility_1
+	icon = "gfx/interface/icons/military_icons/navy_icons/detection_navy.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_range_medium"
+	unlocking_technologies = { sea_lane_strategies }
+	modifier = {
+		ship_power_projection_add = 14
+		ship_detection_add = 14
+		ship_max_distance_to_port_add = 70
+		ship_visibility_add = 4
+		ship_supply_capacity_add = -3
+	}
+	construction_goods = {
+		goods_input_tools_add = 45
+		goods_input_engines_add = 30
+	}
+	ai_weight = {
+		value = 1.18
+		multiply = ship_mod_market_multiplier
+		multiply = ship_mod_budget_mid_mult
+		multiply = ship_mod_power_projection_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.35
+		}
+	}
+}
+
+utility_mod_treaty_light_scantlings = {
+	type = ship_mod_slot_utility_2
+	icon = "gfx/interface/icons/military_icons/navy_icons/speed_navy.dds"
+	clicksound = "event:/SFX/UI/ShipDesigner/shipdesigner_modification_armor_light"
+	unlocking_technologies = { pre_dreadnought_tech }
+	modifier = {
+		ship_movement_speed_add = 1.5
+		ship_max_distance_to_port_add = 90
+		ship_armor_add = -6
+		ship_vulnerability_add = 5
+	}
+	construction_goods = {
+		goods_input_steel_add = 35
+		goods_input_tools_add = 25
+	}
+	ai_weight = {
+		value = 1.08
+		multiply = ship_mod_market_multiplier
+		multiply = ship_mod_budget_low_mult
+		multiply = ship_mod_jeune_ecole_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.55
+		}
+	}
+}
