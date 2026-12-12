@@ -162,6 +162,38 @@ naval_overhaul.4 = {
 			name = modifier_naval_convoy_doctrine_reform
 			days = 1095
 		}
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = naval_overhaul.4.a.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 2
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = nte_mod_loaded
+					has_variable = nte_submarine_protocol_active
+				}
+				add = 40
+			}
+		}
 	}
 
 	option = {
@@ -169,6 +201,20 @@ naval_overhaul.4 = {
 		add_modifier = {
 			name = modifier_naval_submarine_crisis_mobilization
 			days = 1095
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_jeune_ecole }
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = nte_mod_loaded
+					has_variable = nte_submarine_protocol_active
+				}
+				add = -35
+			}
 		}
 	}
 }
