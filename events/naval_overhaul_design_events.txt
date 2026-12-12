@@ -15,7 +15,7 @@ naval_overhaul.11 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_gears_pistons"
+		texture = "gfx/interface/illustrations/event_images/overhaul_ironclad_dockyard_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -169,7 +169,7 @@ naval_overhaul.13 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_world_fair"
+		texture = "gfx/interface/illustrations/event_images/overhaul_ironclad_dockyard_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

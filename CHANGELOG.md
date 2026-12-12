@@ -2,6 +2,17 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.6] - 2026-12-12
+
+### Added
+- Full 3-mod soft-compatibility synergy with Mare Nostrum: Maritime Sovereignty and Naval Treaty Expanded (zero hard dependencies, arbitrary load order): added Treaty-Light Scantlings and Wireless Hydrography utility modules (also unlocked for Coastal Defense Ships, Seaplane Tenders, and Aircraft Carriers), unified Global Thalassocracy hegemony tiers with sovereign trade arteries while blocking mothballed/sanctioned pariahs from Tier 2-3 hegemony, and linked naval battle conditions to the Submarine Protocol and secured primary sea lanes.
+- Added a non-spammy top-bar alert when trailing an active Naval Arms Race rival and an Escalator Safeguard status pill on the Naval Arms Race banner.
+- Completed 100% bespoke Victorian oil painting event art coverage across all naval doctrine, transition, and design events (including Dreadnought Sea Trials, Victorian Royal Naval Drydock, Imperial Coaling Arteries, and Submarine Convoy Periscope), plus bespoke utility module icons and Arms Race rivalry banner artwork.
+
+### Changed
+- Upgraded AI hull, secondary, and 6 core utility ship-modification weights (Sonar, Hydrophone, Damage Control, Dazzle Camo, Snorkel, Reinforced Magazine) as well as all doctrine/transition events and Arms Race journal directives to react dynamically to treaty ceilings, submarine protocols, and maritime sovereignty corridors.
+- Added a 90-day cooldown on Naval Arms Race battle-won progress surges to prevent skirmish snowballing, added hegemony tier descriptions, and polished player-facing localization prose across English and Simplified Chinese.
+
 ## [v0.2.5] - 2026-12-06
 
 ### Changed
