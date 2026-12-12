@@ -223,3 +223,8 @@
  alert_naval_overhaul_arms_race_trailing_alert_hint: "对手的作战舰队实力已领先我国。点击打开日志面板，可动用「紧急海军特别预算」、加紧换装主力舰，或发起外交质询争取体面缓和。"
  alert_naval_overhaul_arms_race_trailing_alert_action: "打开日志"
  naval_overhaul_arms_race_trailing_alert_setting_name: "海军军备竞赛落后提醒"
+ overhaul_slot_selected_locked_tech: "#r [ShipModificationType.GetNameNoFormatting]（需前置科技）#!"
+ overhaul_utility_slot_empty: "#weak 未装配 — 点击下方图标即可加装#!"
+ overhaul_utility_click_to_remove: "#i 再次点击此图标或点右上角 × 可卸除#!"
+ overhaul_mod_locked_tech_banner: "#r 尚未解锁 — 须先研究前置科技方可装配与建造#!"
+ overhaul_mod_blocked_conflict_banner: "#n 无法装配 — 与当前模板已装插件存在冲突#!"

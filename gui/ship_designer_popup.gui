@@ -1013,33 +1013,11 @@ types ship_designer_popup_types
 												margin = { 0 5 }
 												direction = vertical
 												parentanchor = hcenter
-												spacing = 5
+												spacing = 6
 												datamodel = "[ShipDesignerPopup.GetUtilityModificationSlots]"
 
 												item = {
-													flowcontainer = {
-														direction = vertical
-
-														utility_modification_slot_button = {
-															visible = "[ShipDesignerModSlot.HasSelection]"
-															datacontext = "[ShipDesignerModSlot.GetSelectedModification]"
-															using = tooltip_ne
-
-															tooltipwidget = {
-																FancyTooltip_ShipModificationType = {
-																	blockoverride "tooltip_content_before" {
-																		custom_tooltip_textbox_with_empty_line = {
-																			text = "CURRENTLY_SELECTED"
-																		}
-																	}
-																}
-															}
-														}
-
-														utility_modification_slot_button = {
-															visible = "[Not(ShipDesignerModSlot.HasSelection)]"
-														}
-													}
+													utility_modification_slot_card = {}
 												}
 											}
 										}
@@ -2002,20 +1980,44 @@ types ship_designer_popup_types
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				margin = { 15 2 }
-				spacing = 2
+				spacing = 4
 				datacontext = "[ShipDesignerModSlot.GetSelectedModification]"
 
 				tooltipwidget = {
-					FancyTooltip_ShipModificationType = {}
+					FancyTooltip_ShipModificationType = {
+						blockoverride "tooltip_content_before" {
+							custom_tooltip_textbox_with_empty_line = {
+								visible = "[Not(ShipModificationType.HasRequiredTech)]"
+								text = "overhaul_mod_locked_tech_banner"
+							}
+						}
+					}
+				}
+
+				icon = {
+					visible = "[Not(ShipModificationType.HasRequiredTech)]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
 				}
 
 				textbox = {
+					visible = "[ShipModificationType.HasRequiredTech]"
 					layoutpolicy_horizontal = expanding
 					size = { 0 20 }
 					elide = right
 					align = nobaseline
 					using = fontsize_medium
 					text = "[ShipModificationType.GetNameNoFormatting]"
+				}
+
+				textbox = {
+					visible = "[Not(ShipModificationType.HasRequiredTech)]"
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					elide = right
+					align = nobaseline
+					using = fontsize_medium
+					text = "overhaul_slot_selected_locked_tech"
 				}
 
 				expand = {}
@@ -2039,53 +2041,69 @@ types ship_designer_popup_types
 							widget = {
 								parentanchor = center
 								size = { 94 35 }
-							using = tooltip_se
+								using = tooltip_se
 
-							tooltipwidget = {
-								FancyTooltip_ShipModificationType = {
-									blockoverride "tooltip_content_before" {
-										custom_tooltip_textbox_with_empty_line = {
-											visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
-											text = "CURRENTLY_SELECTED"
+								tooltipwidget = {
+									FancyTooltip_ShipModificationType = {
+										blockoverride "tooltip_content_before" {
+											custom_tooltip_textbox_with_empty_line = {
+												visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
+												text = "CURRENTLY_SELECTED"
+											}
+											custom_tooltip_textbox_with_empty_line = {
+												visible = "[Not(ShipModificationType.HasRequiredTech)]"
+												text = "overhaul_mod_locked_tech_banner"
+											}
+											custom_tooltip_textbox_with_empty_line = {
+												visible = "[And(ShipModificationType.HasRequiredTech, ShipDesignerModSlot.IsModificationBlocked(ShipModificationType.Self))]"
+												text = "overhaul_mod_blocked_conflict_banner"
+											}
 										}
 									}
 								}
-							}
 
-							button = {
-								visible = "[Not(ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self))]"
-								size = { 100% 100% }
-								using = default_button
-								enabled = "[ShipModificationType.HasRequiredTech]"
-								onclick = "[ShipDesignerModSlot.OnSelectModificationForSlot( ShipModificationType.Self )]"
-								clicksound = "[ShipModificationType.GetClickSound]"
-							}
+								button = {
+									visible = "[Not(ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self))]"
+									size = { 100% 100% }
+									using = default_button
+									enabled = "[And(ShipModificationType.HasRequiredTech, Not(ShipDesignerModSlot.IsModificationBlocked(ShipModificationType.Self)))]"
+									onclick = "[ShipDesignerModSlot.OnSelectModificationForSlot( ShipModificationType.Self )]"
+									clicksound = "[ShipModificationType.GetClickSound]"
+								}
 
-							background = {
-								visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
-								using = paper_bg
-							}
+								background = {
+									visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
+									using = paper_bg
+								}
 
-							icon = {
-								visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
-								using = highlighted_square_selection
-							}
+								icon = {
+									visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
+									using = highlighted_square_selection
+								}
 
-							icon = {
-								size = { 28 28 }
-								parentanchor = center
-								alpha = "[TransparentIfFalse(ShipModificationType.HasRequiredTech)]"
-								texture = "[ShipModificationType.GetIcon]"
-							}
+								icon = {
+									size = { 28 28 }
+									parentanchor = center
+									alpha = "[TransparentIfFalse(And(ShipModificationType.HasRequiredTech, Not(ShipDesignerModSlot.IsModificationBlocked(ShipModificationType.Self))))]"
+									texture = "[ShipModificationType.GetIcon]"
+								}
 
-							icon = {
-								visible = "[Not(ShipModificationType.HasRequiredTech)]"
-								size = { 16 16 }
-								parentanchor = bottom|right
-								position = { -3 -2 }
-								texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+								icon = {
+									visible = "[Not(ShipModificationType.HasRequiredTech)]"
+									size = { 16 16 }
+									parentanchor = bottom|right
+									position = { -3 -2 }
+									texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+								}
+
+								icon = {
+									visible = "[And(ShipModificationType.HasRequiredTech, ShipDesignerModSlot.IsModificationBlocked(ShipModificationType.Self))]"
+									size = { 15 15 }
+									parentanchor = bottom|right
+									position = { -3 -2 }
+									texture = "gfx/interface/icons/generic_icons/red_cross.dds"
+								}
 							}
-						}
 						}
 					}
 				}
@@ -2154,6 +2172,240 @@ types ship_designer_popup_types
 				}
 			}
 
+		}
+	}
+
+	# Inline tech-gated utility modification card (replaces vanilla right_click_menu dropdown which omits HasRequiredTech; zero right_click_menu.gui conflict)
+	type utility_modification_slot_card = flowcontainer {
+		direction = vertical
+		spacing = 2
+		margin_bottom = 4
+
+		background = {
+			using = entry_bg_fancy_dark
+			alpha = 0.7
+		}
+
+		# Header: Slot icon + slot name + 1-click remove button when fitted
+		widget = {
+			size = { 296 34 }
+
+			background = {
+				using = default_header_bg
+				using = entry_bg_mask_top
+				margin = { 0 0 }
+				margin_top = -2
+			}
+
+			hbox = {
+				size = { 100% 100% }
+				margin = { 10 4 }
+				spacing = 6
+
+				icon = {
+					size = { 18 18 }
+					texture = "[ShipDesignerModSlot.GetSlot.GetIcon]"
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = nobaseline
+					elide = right
+					fontsize_min = 12
+					using = fontsize_medium
+					text = "[ShipDesignerModSlot.GetSlot.GetName]"
+				}
+
+				button = {
+					visible = "[ShipDesignerModSlot.HasSelection]"
+					size = { 24 24 }
+					using = default_button
+					using = ui_item_remove
+					onclick = "[ShipDesignerModSlot.OnDeselectModification]"
+					tooltip = "SHIP_DESIGNER_REMOVE_UTILITY_MOD"
+					using = tooltip_ne
+
+					icon = {
+						parentanchor = center
+						size = { 14 14 }
+						texture = "gfx/interface/buttons/button_icons/close.dds"
+					}
+				}
+			}
+		}
+
+		# Selected module subtitle (with red tech-lock warning if a legacy saved template holds an unresearched module)
+		widget = {
+			visible = "[ShipDesignerModSlot.HasSelection]"
+			datacontext = "[ShipDesignerModSlot.GetSelectedModification]"
+			size = { 296 22 }
+			using = tooltip_se
+
+			tooltipwidget = {
+				FancyTooltip_ShipModificationType = {
+					blockoverride "tooltip_content_before" {
+						custom_tooltip_textbox_with_empty_line = {
+							text = "CURRENTLY_SELECTED"
+						}
+						custom_tooltip_textbox_with_empty_line = {
+							visible = "[Not(ShipModificationType.HasRequiredTech)]"
+							text = "overhaul_mod_locked_tech_banner"
+						}
+					}
+				}
+			}
+
+			hbox = {
+				size = { 100% 100% }
+				margin = { 12 0 }
+				spacing = 4
+
+				icon = {
+					visible = "[Not(ShipModificationType.HasRequiredTech)]"
+					size = { 15 15 }
+					texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+				}
+
+				textbox = {
+					visible = "[ShipModificationType.HasRequiredTech]"
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					elide = right
+					align = nobaseline
+					using = fontsize_medium
+					text = "[ShipModificationType.GetNameNoFormatting]"
+				}
+
+				textbox = {
+					visible = "[Not(ShipModificationType.HasRequiredTech)]"
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					elide = right
+					align = nobaseline
+					using = fontsize_medium
+					text = "overhaul_slot_selected_locked_tech"
+				}
+			}
+		}
+
+		widget = {
+			visible = "[Not(ShipDesignerModSlot.HasSelection)]"
+			size = { 296 20 }
+
+			hbox = {
+				size = { 100% 100% }
+				margin = { 12 0 }
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 18 }
+					elide = right
+					align = nobaseline
+					fontsize = 13
+					text = "overhaul_utility_slot_empty"
+				}
+			}
+		}
+
+		# Inline 4-column module icon grid with strict HasRequiredTech + IsModificationBlocked guards
+		flowcontainer = {
+			parentanchor = hcenter
+			margin = { 6 2 }
+			margin_bottom = 4
+
+			dynamicgridbox = {
+				datamodel_wrap = 4
+				flipdirection = yes
+				datamodel = "[ShipDesignerModSlot.GetModifications]"
+
+				item = {
+					widget = {
+						visible = "[Or(ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self), Not(ShipDesignerModSlot.IsModificationSelectedInOtherSlot(ShipModificationType.Self)))]"
+						size = { 70 40 }
+
+						widget = {
+							parentanchor = center
+							size = { 66 36 }
+							using = tooltip_se
+
+							tooltipwidget = {
+								FancyTooltip_ShipModificationType = {
+									blockoverride "tooltip_content_before" {
+										custom_tooltip_textbox_with_empty_line = {
+											visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
+											text = "CURRENTLY_SELECTED"
+										}
+										custom_tooltip_textbox_with_empty_line = {
+											visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
+											text = "overhaul_utility_click_to_remove"
+										}
+										custom_tooltip_textbox_with_empty_line = {
+											visible = "[Not(ShipModificationType.HasRequiredTech)]"
+											text = "overhaul_mod_locked_tech_banner"
+										}
+										custom_tooltip_textbox_with_empty_line = {
+											visible = "[And(ShipModificationType.HasRequiredTech, ShipDesignerModSlot.IsModificationBlocked(ShipModificationType.Self))]"
+											text = "overhaul_mod_blocked_conflict_banner"
+										}
+									}
+								}
+							}
+
+							button = {
+								visible = "[Not(ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self))]"
+								size = { 100% 100% }
+								using = default_button
+								using = ship_designer_modification_wildcard
+								enabled = "[And(ShipModificationType.HasRequiredTech, Not(ShipDesignerModSlot.IsModificationBlocked(ShipModificationType.Self)))]"
+								onclick = "[ShipDesignerModSlot.OnSelectModificationForSlot(ShipModificationType.Self)]"
+								clicksound = "[ShipModificationType.GetClickSound]"
+							}
+
+							button = {
+								visible = "[ShipDesignerModSlot.IsModificationSelectedInSlot(ShipModificationType.Self)]"
+								size = { 100% 100% }
+								using = ui_item_remove
+								onclick = "[ShipDesignerModSlot.OnDeselectModification]"
+
+								background = {
+									using = paper_bg
+								}
+
+								icon = {
+									using = highlighted_square_selection
+								}
+							}
+
+							icon = {
+								size = { 28 28 }
+								parentanchor = center
+								alwaystransparent = yes
+								alpha = "[TransparentIfFalse(And(ShipModificationType.HasRequiredTech, Not(ShipDesignerModSlot.IsModificationBlocked(ShipModificationType.Self))))]"
+								texture = "[ShipModificationType.GetIcon]"
+							}
+
+							icon = {
+								visible = "[Not(ShipModificationType.HasRequiredTech)]"
+								size = { 16 16 }
+								parentanchor = bottom|right
+								position = { -2 -2 }
+								alwaystransparent = yes
+								texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+							}
+
+							icon = {
+								visible = "[And(ShipModificationType.HasRequiredTech, ShipDesignerModSlot.IsModificationBlocked(ShipModificationType.Self))]"
+								size = { 15 15 }
+								parentanchor = bottom|right
+								position = { -2 -2 }
+								alwaystransparent = yes
+								texture = "gfx/interface/icons/generic_icons/red_cross.dds"
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }

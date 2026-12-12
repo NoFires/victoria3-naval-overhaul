@@ -223,3 +223,8 @@
  alert_naval_overhaul_arms_race_trailing_alert_hint: "Our rival's combat fleet power surpasses ours in the active Naval Arms Race. Open the Journal to authorize Emergency Naval Estimates, refit modern hulls, or seek Honorable Naval Détente."
  alert_naval_overhaul_arms_race_trailing_alert_action: "Open Journal"
  naval_overhaul_arms_race_trailing_alert_setting_name: "Naval Arms Race Trailing Warning"
+ overhaul_slot_selected_locked_tech: "#r [ShipModificationType.GetNameNoFormatting] (Tech Required)#!"
+ overhaul_utility_slot_empty: "#weak Empty — click a module below to fit#!"
+ overhaul_utility_click_to_remove: "#i Click again or press × to remove this module#!"
+ overhaul_mod_locked_tech_banner: "#r Locked — Research the prerequisite technology before fitting or building#!"
+ overhaul_mod_blocked_conflict_banner: "#n Unavailable — Incompatible with another fitted module on this template#!"
