@@ -9,6 +9,7 @@
  naval_overhaul.12.d: "Fresh from the fitting-out basin, our armored flagship has completed full-speed runs and live-fire gunnery calibration off the coast, proving the worth of our modern modular naval architecture."
  naval_overhaul.12.f: "When the main turrets fired their first full salvo in unison, the shockwave rattled windowpanes five miles ashore."
  naval_overhaul.12.a: "Publish the gunnery records to awe rival admiralties."
+ naval_overhaul.12.a.race_tt: "Advances our #b Naval Arms Race#! momentum by #p +6#!."
  naval_overhaul.12.b: "Invite domestic merchant shipyards to adopt the new hull standards."
 
  naval_overhaul.13.t: "Dockyard Standardization & Modular Refits"

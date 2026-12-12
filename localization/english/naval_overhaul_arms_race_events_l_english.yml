@@ -36,6 +36,7 @@
  je_naval_arms_race_need_rival_tt: "Must have at least one coastal rival or unfriendly peer Great Power with a standing [concept_fleet]"
  naval_arms_race_progress_mnms_artery_desc: "Uncontested Primary Trade Artery Dominance"
  naval_arms_race_progress_mnms_contested_desc: "Sovereign Sea Lanes Contested by Rival Fleet"
+ naval_arms_race_progress_rival_isolated_desc: "Rival Isolated by Naval Treaty Sanctions"
  overhaul_race_mnms_artery_pill: "#g ★ Primary Sea Artery Held: +1.0 / mo#!"
  overhaul_race_mnms_contested_pill: "#n ▲ Sovereign Waters Contested: -1.0 / mo#!"
  overhaul_race_nte_escalator_pill: "#b ◆ Escalator Safeguard Active · +20% Treaty Ceiling#!"

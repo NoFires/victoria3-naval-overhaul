@@ -637,6 +637,17 @@ utility_mod_treaty_light_scantlings = {
 				}
 			}
 			multiply = 1.55
+			if = {
+				limit = {
+					OR = {
+						has_variable = nte_global_near_limit_flag
+						has_variable = nte_global_over_limit_flag
+						has_variable = nte_bilateral_over_limit_flag
+						has_variable = nte_isolated_sanction_flag
+					}
+				}
+				multiply = 1.25
+			}
 		}
 	}
 }

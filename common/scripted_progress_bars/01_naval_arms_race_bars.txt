@@ -139,5 +139,21 @@
 				desc = "naval_arms_race_progress_mnms_contested_desc"
 			}
 		}
+		# 3-Mod Soft-Compat Synergy (NTE): Diplomatically isolated & embargoed rivals lose naval procurement momentum
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				owner = {
+					exists = var:naval_arms_race_rival
+					var:naval_arms_race_rival = {
+						has_variable = nte_isolated_sanction_flag
+					}
+				}
+			}
+			add = {
+				value = 1.5
+				desc = "naval_arms_race_progress_rival_isolated_desc"
+			}
+		}
 	}
 }

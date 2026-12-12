@@ -145,7 +145,32 @@ naval_overhaul.12 = {
 			name = modifier_naval_flagship_trials_prestige
 			days = 1095
 		}
-		ai_chance = { base = 60 }
+		if = {
+			limit = { has_journal_entry = je_naval_arms_race }
+			custom_tooltip = naval_overhaul.12.a.race_tt
+			hidden_effect = {
+				je:je_naval_arms_race ?= {
+					add_progress = { value = 6 name = naval_arms_race_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = naval_arms_race_rival
+						AND = {
+							has_global_variable = mnms_active
+							has_variable = mnms_fonop_alert_flag
+						}
+					}
+				}
+				add = 30
+			}
+		}
 	}
 
 	option = {
@@ -154,7 +179,22 @@ naval_overhaul.12 = {
 			name = modifier_naval_dockyard_standardization
 			days = 1095
 		}
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						scaled_debt >= 0.15
+						AND = {
+							has_global_variable = nte_mod_loaded
+							has_variable = gnl_participating_country
+						}
+					}
+				}
+				add = 30
+			}
+		}
 	}
 }
 
@@ -205,7 +245,23 @@ naval_overhaul.13 = {
 				days = 730
 			}
 		}
-		ai_chance = { base = 65 }
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						has_law_or_variant = law_type:law_free_trade
+						scaled_debt >= 0.15
+						AND = {
+							has_global_variable = nte_mod_loaded
+							has_variable = gnl_participating_country
+						}
+					}
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -214,7 +270,19 @@ naval_overhaul.13 = {
 			name = modifier_naval_design_heavy_line
 			days = 1095
 		}
-		ai_chance = { base = 35 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = naval_arms_race_rival
+					}
+				}
+				add = 30
+			}
+		}
 	}
 }
 
@@ -267,7 +335,23 @@ naval_overhaul.14 = {
 			name = modifier_naval_overseas_coaling_charter
 			days = 1095
 		}
-		ai_chance = { base = 65 }
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_strategy = ai_strategy_colonial_expansion
+						has_strategy = ai_strategy_economic_imperialism
+						AND = {
+							has_global_variable = mnms_active
+							has_variable = mnms_owned_zone_count
+							var:mnms_owned_zone_count >= 2
+						}
+					}
+				}
+				add = 35
+			}
+		}
 	}
 
 	option = {
@@ -276,7 +360,22 @@ naval_overhaul.14 = {
 			name = modifier_naval_home_waters_focus
 			days = 1095
 		}
-		ai_chance = { base = 35 }
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						has_strategy = ai_strategy_armed_isolationism
+						scaled_debt >= 0.20
+						AND = {
+							has_global_variable = nte_mod_loaded
+							has_variable = nte_isolated_sanction_flag
+						}
+					}
+				}
+				add = 35
+			}
+		}
 	}
 }
 
