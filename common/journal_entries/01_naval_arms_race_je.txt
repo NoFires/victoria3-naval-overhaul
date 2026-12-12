@@ -321,6 +321,17 @@
 	on_monthly_pulse = {
 		effect = {
 			set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
+			# 3-Mod Synergy (Mare Nostrum): consume Show of Force surge flag for decisive Arms Race momentum
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					has_variable = msv_show_of_force_surge_flag
+				}
+				remove_variable = msv_show_of_force_surge_flag
+				je:je_naval_arms_race ?= {
+					add_progress = { value = 8 name = naval_arms_race_progress_bar }
+				}
+			}
 			# Re-acquire rival if locked opponent collapsed, lost coast, or allied with us
 			if = {
 				limit = {
