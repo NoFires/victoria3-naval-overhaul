@@ -71,8 +71,16 @@ INJECT:ai_strategy_default = {
 			}
 			add = 1
 		}
-		# 3-Mod Synergy (NTE): Treaty-capped powers invest in higher-spec qualitative refits per hull
+		# 3-Mod Synergy (NTE): Treaty-capped powers invest in higher-spec qualitative refits per hull,
+		# while isolated pariahs cut off from global maritime credit & contractors lose refit complexity
 		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_variable = nte_isolated_sanction_flag
+			}
+			subtract = 2
+		}
+		else_if = {
 			limit = {
 				has_global_variable = nte_mod_loaded
 				has_variable = gnl_participating_country
@@ -158,6 +166,38 @@ INJECT:ai_strategy_default = {
 				limit = { has_variable = naval_arms_race_rival }
 				add = 10
 			}
+
+			# 3-Mod Soft-Compat (NTE): Preserve treaty capital-ship compliance regardless of mod load order
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					is_at_war = no
+				}
+				if = {
+					limit = {
+						OR = {
+							has_variable = nte_global_over_limit_flag
+							has_variable = nte_bilateral_over_limit_flag
+							has_variable = nte_country_holiday_accepted
+							has_variable = nte_isolated_sanction_flag
+						}
+					}
+					multiply = 0.15
+					min = 0
+				}
+				else_if = {
+					limit = {
+						NOT = { has_variable = nte_escalator_clause_active }
+						OR = {
+							has_variable = nte_global_near_limit_flag
+							has_variable = nte_bilateral_near_limit_flag
+							has_variable = nte_bilateral_restricted_flag
+						}
+					}
+					multiply = 0.50
+					min = 0
+				}
+			}
 		}
 		ai_ship_category_coastal_defense = {
 			value = 0
@@ -223,6 +263,44 @@ INJECT:ai_strategy_default = {
 					var:mnms_owned_zone_count >= 1
 				}
 				add = 8
+				if = {
+					limit = {
+						has_global_variable = nte_mod_loaded
+						OR = {
+							has_variable = gnl_participating_country
+							has_variable = nte_bilateral_restricted_flag
+						}
+					}
+					add = 6
+				}
+			}
+
+			# 3-Mod Soft-Compat (NTE): Screen tonnage throttling & Naval Holiday cruiser pivot
+			if = {
+				limit = { has_global_variable = nte_mod_loaded }
+				if = {
+					limit = {
+						is_at_war = no
+						OR = {
+							has_variable = nte_global_over_limit_flag
+							has_variable = nte_bilateral_over_limit_flag
+							has_variable = nte_isolated_sanction_flag
+						}
+					}
+					multiply = 0.65
+					min = 0
+				}
+				else_if = {
+					limit = {
+						has_variable = nte_country_holiday_accepted
+						NOR = {
+							has_variable = nte_global_over_limit_flag
+							has_variable = nte_bilateral_over_limit_flag
+							has_variable = nte_isolated_sanction_flag
+						}
+					}
+					add = 8
+				}
 			}
 		}
 		ai_ship_category_torpedo_craft = {
@@ -252,6 +330,22 @@ INJECT:ai_strategy_default = {
 				limit = { has_technology_researched = destroyer }
 				add = 8
 			}
+
+			# 3-Mod Soft-Compat (NTE): Treaty-exempt escort & destroyer pivot (0 treaty tonnage)
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					OR = {
+						has_variable = nte_global_near_limit_flag
+						has_variable = nte_global_over_limit_flag
+						has_variable = nte_country_holiday_accepted
+						has_variable = nte_isolated_sanction_flag
+						has_variable = nte_bilateral_near_limit_flag
+						has_variable = nte_bilateral_over_limit_flag
+					}
+				}
+				add = 18
+			}
 		}
 		ai_ship_category_submarines = {
 			value = 0
@@ -273,11 +367,35 @@ INJECT:ai_strategy_default = {
 						has_law_or_variant = law_type:law_jeune_ecole
 						has_law_or_variant = law_type:law_merchant_navy
 					}
+					NOT = { has_variable = nte_submarine_protocol_active }
 				}
 				add = 8
 				if = {
 					limit = { is_at_war = yes }
 					add = 4
+				}
+			}
+
+			# 3-Mod Soft-Compat (NTE): Submarine Protocol restraint vs asymmetric treaty-exempt pivot
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					has_technology_researched = submarine
+				}
+				if = {
+					limit = { has_variable = nte_submarine_protocol_active }
+					multiply = 0.35
+					min = 0
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_variable = nte_global_near_limit_flag
+							has_variable = nte_global_over_limit_flag
+							has_variable = nte_bilateral_restricted_flag
+						}
+					}
+					add = 12
 				}
 			}
 		}
@@ -319,6 +437,38 @@ INJECT:ai_strategy_default = {
 				else_if = {
 					limit = { has_law_or_variant = law_type:law_merchant_navy }
 					add = 6
+				}
+			}
+
+			# 3-Mod Soft-Compat (NTE): Carriers count as heavy treaty tonnage; throttle when near/over limit or isolated
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					is_at_war = no
+				}
+				if = {
+					limit = {
+						OR = {
+							has_variable = nte_global_over_limit_flag
+							has_variable = nte_bilateral_over_limit_flag
+							has_variable = nte_country_holiday_accepted
+							has_variable = nte_isolated_sanction_flag
+						}
+					}
+					multiply = 0.15
+					min = 0
+				}
+				else_if = {
+					limit = {
+						NOT = { has_variable = nte_escalator_clause_active }
+						OR = {
+							has_variable = nte_global_near_limit_flag
+							has_variable = nte_bilateral_near_limit_flag
+							has_variable = nte_bilateral_restricted_flag
+						}
+					}
+					multiply = 0.50
+					min = 0
 				}
 			}
 		}

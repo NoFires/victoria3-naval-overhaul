@@ -196,6 +196,7 @@
 		NOT = { has_variable = naval_arms_race_frozen_cd }
 		NOT = { has_variable = overhaul_arms_race_paused_by_treaty }
 		NOR = {
+			has_variable = nte_isolated_sanction_flag
 			AND = {
 				has_variable = gnl_participating_country
 				NOT = { has_variable = nte_escalator_clause_active }
@@ -545,6 +546,7 @@
 		trigger = {
 			OR = {
 				has_variable = overhaul_arms_race_paused_by_treaty
+				has_variable = nte_isolated_sanction_flag
 				AND = {
 					has_variable = gnl_participating_country
 					NOT = { has_variable = nte_escalator_clause_active }
