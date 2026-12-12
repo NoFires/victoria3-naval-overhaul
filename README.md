@@ -1,66 +1,65 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# Iron & Steam: Naval Overhaul `[Early Demo v0.2.5]`
+# Iron & Steam: Naval Overhaul `[Early Demo v0.2.6]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3726415174-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
 
-> **⚠️ Early Demo Notice (`v0.2.5`):** This mod is currently in an **early playable demo** stage. Core naval combat mechanics, the 10-slot ship designer, live Naval Treaty Expanded tonnage synergy, and offline numerical regression checks are up and running, while long-campaign AI fleet composition, late-game pacing, and additional flavor events are still being actively tuned. Bug reports, balance feedback, and direct collaboration are very welcome!
+> **⚠️ Early Demo (`v0.2.6`):** Active playable demo. Core naval combat, the 10-slot ship designer, 100% bespoke Victorian event art, tri-mod synergy with Naval Treaty Expanded & Mare Nostrum: Maritime Sovereignty, and automated numerical regression checks are live. Feedback and PRs welcome!
 
-**Iron & Steam: Naval Overhaul** is a comprehensive naval warfare overhaul for **Victoria 3 (`1.15.*`)**. It overhauls naval detection, engagement battle size, ship customization, convoy raiding, blockades, and maritime power projection—giving sea control, commerce warfare, and decisive fleet engagements genuine strategic and economic weight.
+**Iron & Steam: Naval Overhaul** overhauls naval warfare for **Victoria 3 (`1.15.*`)**—reworking detection, battle size, ship design, convoy raiding, blockades, and maritime power projection so sea control carries genuine strategic weight.
 
-**Load Order:** Recommended after foundational framework mods (such as Community Mod Framework) and before major total-conversion mods. Fully compatible with **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)** in any load order.
+**Load Order:** After framework mods (e.g. Community Mod Framework) and before total conversions. Compatible with **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)** and **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** in any order.
 
 ---
 
-## Open-Source Collaboration — Join Us on GitHub!
+## Open-Source Collaboration
 
-This project is open source on GitHub, and **players and fellow modders are warmly invited to collaborate**! Whether you want to help with balance tuning, 1836–1936 observer-mode stress tests, flavor events and journal entries, UI polish, AI behavior tuning, or compatibility patches for other mods, your help is welcome:
+Open source on GitHub—contributions on balance, 1836–1936 observer runs, flavor/UI, AI tuning, and compatibility patches are welcome:
 
-- **GitHub Repository**: <https://github.com/NoFires/victoria3-naval-overhaul>
-- Includes an offline simulator & regression verification script (`sim_overhaul.py --assert-mode`) so contributors can verify structure, tech-tree prerequisites, and naval combat counter matrices in one command before opening a PR.
-- Feel free to open an **Issue**, balance discussion, or **Pull Request**!
+- **GitHub**: <https://github.com/NoFires/victoria3-naval-overhaul> (includes `sim_overhaul.py --assert-mode` for one-command structure, tech-tree, and counter-matrix checks).
 
 ---
 
 ## Compatibility Notes
 
-This mod uses additive injection (`INJECT:` / `TRY_INJECT:`) and targeted replacement (`REPLACE:`) for naval laws, naval missions, AI strategies, and the naval battle size formula to minimize conflicts with other mods.
+Uses additive injection (`INJECT:` / `TRY_INJECT:`) and targeted `REPLACE:` for naval laws, missions, AI strategies, and the battle-size formula.
 
-- **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)** — Official companion mod, fully compatible and specifically integrated around treaty tonnage mechanics (see below).
-- Because this mod implements a 10-slot ship designer and expanded ship stat balancing, it modifies base ship type definitions, modification slots, veterancy levels, and the Ship Designer popup UI (`gui/ship_designer_popup.gui`). It will conflict with other mods that rework the Ship Designer UI or wholesale replace all vanilla ship types.
+- **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)** & **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** — Official companion mods with zero-dependency soft integration.
+- Modifies base ship types, modification slots, veterancy, and `gui/ship_designer_popup.gui`; incompatible with mods that rework the Ship Designer UI or wholesale replace vanilla ship types.
 
 ---
 
-## Current Features (`v0.2.5 Demo`)
+## Current Features (`v0.2.6 Demo`)
 
 ### Naval Detection & Battle Size Overhaul
-- Dynamically scales **Naval Battle Size** based on the ratio of fleet **Detection** to enemy **Visibility** (clamped between `0.35x` and `2.5x`), preventing massive main battle fleets from being endlessly stalled by tiny dispersed detachments.
-- Rebalances detection and visibility modifiers across naval missions: escort, patrol, and interception reward reconnaissance, while convoy raiding rewards stealth and strike efficiency.
-- Overhauls ship veterancy progression so battle-hardened fleets earn tangible rewards in sustained combat resilience, readiness recovery, and reconnaissance.
+- Scales **Naval Battle Size** by fleet **Detection / enemy Visibility** (`0.35x`–`2.5x`), stopping tiny detachments from stalling main battle fleets.
+- Rebalances naval mission modifiers: escort, patrol, and interception reward reconnaissance; convoy raiding rewards stealth and strike power.
+- Overhauls ship veterancy so veteran fleets gain meaningful resilience, readiness recovery, and reconnaissance.
 
 ### 10-Slot Ship Designer & 4-Pole Counter Loop
-- Expands the Ship Designer to **6 core slots** (Hull Structure, Armor, Main Guns, Secondary Armament, Propulsion, Range) + **4 functional tactical slots** (Fire Control & Recon, Survivability & Damage Control, Special Armament / AA / ASW, Endurance & Operations), with live template counter-stat previews and tech-lock padlock badges for unresearched core modules.
-- Adds early-to-late hull and secondary modules (`Shell-Gun Broadsides`, `Rifled Secondary Batteries`, etc.) plus **17 distinctive tactical utility modules**: Copper Sheathing, Armored Ram Bow, Armored Conning Tower, Underway Replenishment, Fire Control Radar, Scouting Seaplane, Sonar Suite, AA Director, Damage Control, Torpedo Tubes, Autoloaders, Dazzle Camo, Submarine Snorkel, Hydrophone Array, Reinforced Magazine, Extra Bunkers, and Minesweeping Gear.
-- High-tier modules carry tradeoffs in higher visibility, supply consumption, or strategic goods (`radios`, `oil`, `rubber`), preventing mindless max-stat stacking.
-- Establishes a clear **4-pole counter loop** (**Capital Ships ↔ Submarines / Torpedo Craft ↔ Screening Destroyers ↔ Rapid-Fire Light Cruisers**), with `1.15.3`-validated out-of-the-box **default blueprints** for all 22 ship types to cut down late-game and multiplayer micro.
+- Expands the Ship Designer to **6 core slots** (Hull, Armor, Main Guns, Secondary Armament, Propulsion, Range) + **4 tactical slots** (Fire Control & Recon, Survivability & Damage Control, Special Armament / AA / ASW, Endurance & Operations), with live counter previews and tech-lock padlock badges.
+- Adds early-to-late hull/secondary modules plus **19 tactical utility modules**: Copper Sheathing, Armored Ram Bow, Armored Conning Tower, Underway Replenishment, Fire Control Radar, Scouting Seaplane, Sonar Suite, AA Director, Damage Control, Torpedo Tubes, Autoloaders, Dazzle Camo, Submarine Snorkel, Hydrophone Array, Reinforced Magazine, Extra Bunkers, Minesweeping Gear, Treaty-Light Scantlings, and Wireless Hydrography.
+- Top-tier modules trade visibility, supply, or strategic goods (`radios`, `oil`, `rubber`), preventing mindless max-stat stacking.
+- Delivers a **4-pole counter loop** (**Capital Ships ↔ Submarines / Torpedo Craft ↔ Screening Destroyers ↔ Rapid-Fire Light Cruisers**) with `1.15.3`-validated **default blueprints** for all 22 ship types.
 
 ### Strategic Naval Warfare & AI Adaptation
-- Strengthens the strategic and economic impact of naval blockades, coastal bombardment, and convoy raiding, tying sustained operations closely to sea presence and supply network integrity.
-- Updates naval laws (`Merchant Navy`, `Jeune École`, `Professional Navy`, `Diplomatic Navy`), adds custom naval battle conditions, and features a coastal-rival Naval Arms Race journal (combat fleet power tracking, Victorian rivalry banner & paper decree cards, and victory/defeat/détente outcomes) alongside expanded 1836–1936 naval events.
-- Raises AI ship-design complexity limits and introduces budget-, fiscal-stress-, military-wage-, and market-aware modification weights with wider design variance so AI nations build viable, mixed, economically sustainable fleets.
+- Strengthens naval blockades, coastal bombardment, and convoy raiding so sustained operations depend on sea presence and supply integrity.
+- Reworks naval laws (`Merchant Navy`, `Jeune École`, `Professional Navy`, `Diplomatic Navy`), custom battle conditions, a coastal-rival Naval Arms Race journal (Victorian rivalry banner, paper decrees, victory/defeat/détente endings), and 1836–1936 naval events with bespoke artwork.
+- Expands AI design complexity with budget-, fiscal-stress-, wage-, and market-aware weights so AI builds mixed, economically viable fleets.
 
-### Strategic Synergy with Naval Treaty Expanded
-- Purpose-built to pair with **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)**.
-- Treaty tonnage caps on capital ships and cruisers turn every 10-slot modernization into a real strategic tradeoff between **quality vs. quantity**.
-- Treaty-exempt escort destroyers and submarines (paired with snorkels, hydrophones, and Jeune École doctrine) become dangerous asymmetric trump cards for treaty-restricted powers and minor maritime nations.
+### Synergy with Naval Treaty Expanded & Mare Nostrum
+- Built to pair with **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)** and **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** in any load order with zero hard dependencies.
+- Treaty tonnage caps turn 10-slot refits into a real **quality vs. quantity** choice, backed by **Treaty-Light Scantlings** and **Wireless Hydrography** (including Coastal Defense Ships, Seaplane Tenders, and Carriers).
+- Sovereign primary trade lanes sustain wartime fleet morale and unlock Oceanic/Thalassocracy hegemony tiers (blocked if mothballed or under Council Isolation Sanctions), while Submarine Protocols and sea corridors shape battle conditions.
+- Treaty-exempt destroyers and submarines (with snorkels, hydrophones, and Jeune École) serve as potent asymmetric counters for restricted or minor powers.
 
 ---
 
 ## Version Info
 
-- **Current Version**: `v0.2.5` (Early Demo)
+- **Current Version**: `v0.2.6` (Early Demo)
 - **Supported Languages**: English, 简体中文 (Full bilingual localization)
 - **Multiplayer**: Fully `multiplayer_synchronized = true`
 - **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)
