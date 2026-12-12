@@ -47,6 +47,27 @@ ship_mod_hull_light_reinforced = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				NOT = { has_variable = nte_escalator_clause_active }
+				OR = {
+					has_variable = nte_global_near_limit_flag
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 0.72
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = naval_arms_race_rival
+					has_variable = nte_escalator_clause_active
+				}
+			}
+			multiply = 1.20
+		}
 	}
 }
 
@@ -69,6 +90,24 @@ ship_mod_hull_light_lightweight = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_jeune_ecole_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.28
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.15
+		}
 	}
 }
 
@@ -93,6 +132,16 @@ ship_mod_hull_light_subdivided = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.25
+		}
 	}
 }
 
@@ -139,6 +188,27 @@ ship_mod_hull_medium_reinforced = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				NOT = { has_variable = nte_escalator_clause_active }
+				OR = {
+					has_variable = nte_global_near_limit_flag
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 0.72
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = naval_arms_race_rival
+					has_variable = nte_escalator_clause_active
+				}
+			}
+			multiply = 1.20
+		}
 	}
 }
 
@@ -161,6 +231,24 @@ ship_mod_hull_medium_lightweight = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_jeune_ecole_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.28
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.15
+		}
 	}
 }
 
@@ -185,6 +273,16 @@ ship_mod_hull_medium_subdivided = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.25
+		}
 	}
 }
 
@@ -232,6 +330,27 @@ ship_mod_hull_heavy_reinforced = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				NOT = { has_variable = nte_escalator_clause_active }
+				OR = {
+					has_variable = nte_global_near_limit_flag
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 0.72
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = naval_arms_race_rival
+					has_variable = nte_escalator_clause_active
+				}
+			}
+			multiply = 1.20
+		}
 	}
 }
 
@@ -254,6 +373,24 @@ ship_mod_hull_heavy_lightweight = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_jeune_ecole_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.28
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.15
+		}
 	}
 }
 
@@ -278,6 +415,16 @@ ship_mod_hull_heavy_subdivided = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.25
+		}
 	}
 }
 
@@ -324,6 +471,27 @@ ship_mod_hull_capital_reinforced = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				NOT = { has_variable = nte_escalator_clause_active }
+				OR = {
+					has_variable = nte_global_near_limit_flag
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 0.72
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = naval_arms_race_rival
+					has_variable = nte_escalator_clause_active
+				}
+			}
+			multiply = 1.20
+		}
 	}
 }
 
@@ -346,6 +514,24 @@ ship_mod_hull_capital_lightweight = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_jeune_ecole_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.28
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.15
+		}
 	}
 }
 
@@ -370,6 +556,16 @@ ship_mod_hull_capital_subdivided = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.25
+		}
 	}
 }
 

@@ -119,6 +119,24 @@ ship_mod_secondary_heavy_aa = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_power_projection_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				NOT = { has_variable = nte_escalator_clause_active }
+				OR = {
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 0.85
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_fonop_alert_flag
+			}
+			multiply = 1.18
+		}
 	}
 }
 
@@ -142,6 +160,19 @@ ship_mod_secondary_asw_depth_charges = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_coastal_defence_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				OR = {
+					AND = {
+						has_variable = msv_owned_zone_count
+						var:msv_owned_zone_count >= 2
+					}
+					has_variable = msv_fonop_alert_flag
+				}
+			}
+			multiply = 1.30
+		}
 	}
 }
 
@@ -168,6 +199,24 @@ ship_mod_secondary_dual_purpose = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_power_projection_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				NOT = { has_variable = nte_escalator_clause_active }
+				OR = {
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 0.85
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_fonop_alert_flag
+			}
+			multiply = 1.18
+		}
 	}
 }
 
