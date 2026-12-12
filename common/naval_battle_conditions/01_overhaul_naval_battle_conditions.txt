@@ -271,3 +271,136 @@ naval_condition_clear_horizon = {
 		ship_readiness_gain_mult = 0.10
 	}
 }
+
+naval_condition_smoke_screen = {
+	icon = "gfx/interface/icons/sea_condition_icons/fog.dds"
+
+	possible = {
+		OR = {
+			scope:attacker = {
+				any_scope_ship = {
+					count >= 3
+					OR = {
+						is_ship_type = ship_type:ship_type_torpedo_boat
+						is_ship_type = ship_type:ship_type_torpedo_boat_destroyer
+						is_ship_type = ship_type:ship_type_destroyer
+					}
+				}
+			}
+			scope:defender = {
+				any_scope_ship = {
+					count >= 3
+					OR = {
+						is_ship_type = ship_type:ship_type_torpedo_boat
+						is_ship_type = ship_type:ship_type_torpedo_boat_destroyer
+						is_ship_type = ship_type:ship_type_destroyer
+					}
+				}
+			}
+		}
+	}
+
+	weight = {
+		value = 1.5
+		if = {
+			limit = {
+				scope:region = {
+					has_harvest_condition = calm_waters
+				}
+			}
+			multiply = 1.5
+		}
+		if = {
+			limit = {
+				scope:region = {
+					OR = {
+						has_harvest_condition = strong_winds
+						has_harvest_condition = cyclone
+					}
+				}
+			}
+			multiply = 0.35
+		}
+	}
+
+	period = {
+		value = 0
+	}
+
+	modifier = {
+		ship_accuracy_mult = -0.25
+		ship_screening_mult = 0.20
+		ship_readiness_gain_mult = -0.10
+	}
+}
+
+naval_condition_gunnery_duel = {
+	icon = "gfx/interface/icons/sea_condition_icons/calm_waters.dds"
+
+	possible = {
+		scope:attacker = {
+			has_technology_researched = ironclad_tech
+			any_scope_ship = {
+				count >= 3
+				ship_group = ship_group:ship_group_capital_ships
+			}
+		}
+		scope:defender = {
+			has_technology_researched = ironclad_tech
+			any_scope_ship = {
+				count >= 3
+				ship_group = ship_group:ship_group_capital_ships
+			}
+		}
+	}
+
+	weight = {
+		value = 1.5
+		if = {
+			limit = {
+				scope:region = {
+					has_harvest_condition = calm_waters
+				}
+			}
+			multiply = 2.5
+		}
+		if = {
+			limit = {
+				scope:region = {
+					OR = {
+						has_harvest_condition = fog
+						has_harvest_condition = tropical_storm
+						has_harvest_condition = cyclone
+					}
+				}
+			}
+			multiply = 0.25
+		}
+		if = {
+			limit = {
+				OR = {
+					scope:attacker = { has_variable = naval_arms_race_rival }
+					scope:defender = { has_variable = naval_arms_race_rival }
+				}
+			}
+			multiply = 1.35
+		}
+		if = {
+			limit = {
+				has_global_variable = mnms_active
+				scope:region = { has_variable = mnms_owner }
+			}
+			multiply = 1.25
+		}
+	}
+
+	period = {
+		value = 0
+	}
+
+	modifier = {
+		ship_accuracy_mult = 0.15
+		ship_readiness_gain_mult = 0.15
+		ship_screening_mult = -0.15
+	}
+}
