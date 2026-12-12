@@ -54,6 +54,10 @@ naval_overhaul.11 = {
 				trigger = { has_law_or_variant = law_type:law_professional_navy }
 				add = 30
 			}
+			modifier = {
+				trigger = { has_variable = naval_arms_race_rival }
+				add = 25
+			}
 		}
 	}
 
@@ -80,6 +84,21 @@ naval_overhaul.11 = {
 					}
 				}
 				add = 30
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 2
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = nte_mod_loaded
+					has_variable = gnl_participating_country
+				}
+				add = 20
 			}
 		}
 	}
