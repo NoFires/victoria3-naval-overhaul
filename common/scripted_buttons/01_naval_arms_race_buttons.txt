@@ -20,6 +20,32 @@
 			limit = { is_at_war = yes }
 			add = 20
 		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				OR = {
+					has_variable = msv_fonop_alert_flag
+					AND = {
+						has_variable = msv_contested_count
+						var:msv_contested_count >= 1
+					}
+				}
+			}
+			add = 15
+		}
+		if = {
+			limit = {
+				OR = {
+					scaled_debt >= 0.25
+					AND = {
+						has_global_variable = nte_mod_loaded
+						has_variable = nte_global_over_limit_flag
+						NOT = { has_variable = nte_escalator_clause_active }
+					}
+				}
+			}
+			add = -10
+		}
 	}
 
 	effect = {
@@ -96,6 +122,27 @@ naval_arms_race_diplomatic_inquiry_btn = {
 		}
 		if = {
 			limit = { scaled_debt >= 0.25 }
+			add = 15
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+			add = 10
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_overextension
+				var:msv_overextension >= 2
+			}
+			add = 15
+		}
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_global_variable = gnl_treaty_stability
+				global_var:gnl_treaty_stability < 55
+				has_variable = gnl_participating_country
+			}
 			add = 15
 		}
 	}
