@@ -2,6 +2,20 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.7] - 2026-12-12
+
+### Added
+- Two new naval battle conditions: Destroyer Smoke Screen and Decisive Line-of-Battle Duel, both affected by Naval Treaty Expanded and Mare Nostrum when loaded.
+
+### Changed
+- Naval Arms Race progress is frozen while a country is under Naval Treaty isolation sanctions; the rival's bar gains a bonus while the opponent is isolated, and flagships now add arms race momentum.
+- Design events use dynamic AI weights, and treaty-capped navies favor Treaty-Light Scantlings more.
+- Naval Treaty Expanded compliance and carrier AI weights are mirrored in this mod, so AI behavior no longer depends on load order.
+- AI module budgets shrink under isolation sanctions and grow during an arms race; AI builds more supply ships when holding two or more Mare Nostrum sea zones.
+
+### Fixed
+- Unresearched utility modules could still be selected in the Ship Designer. They now appear as locked cards.
+
 ## [v0.2.6] - 2026-12-12
 
 ### Added

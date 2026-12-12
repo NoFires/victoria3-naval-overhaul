@@ -214,6 +214,20 @@ ship_mod_budget_high_mult = {
 		}
 		multiply = 1.15
 	}
+	if = {
+		limit = {
+			has_global_variable = nte_mod_loaded
+			has_variable = nte_isolated_sanction_flag
+		}
+		multiply = 0.55
+	}
+	else_if = {
+		limit = {
+			has_variable = naval_arms_race_rival
+			in_default = no
+		}
+		multiply = 1.20
+	}
 	min = 0.35
 }
 
@@ -298,6 +312,13 @@ ship_mod_budget_low_mult = {
 	if = {
 		limit = { is_at_war = no }
 		multiply = 1.15
+	}
+	if = {
+		limit = {
+			has_global_variable = nte_mod_loaded
+			has_variable = nte_isolated_sanction_flag
+		}
+		multiply = 1.35
 	}
 }
 
@@ -454,6 +475,18 @@ overhaul_ai_wanted_supply_ships = {
 		add = overhaul_ai_fleet_supply_demand
 		add = overhaul_ai_army_supply_demand
 		add = overhaul_ai_trade_supply_demand
+		if = {
+			limit = {
+				has_global_variable = mnms_active
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 2
+			}
+			add = {
+				value = var:mnms_owned_zone_count
+				multiply = 40
+				max = 200
+			}
+		}
 		divide = overhaul_ai_supply_ship_capacity_mult
 		min = overhaul_ai_assigned_supply_demand
 		multiply = 1.5

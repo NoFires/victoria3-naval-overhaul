@@ -1,12 +1,12 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# 铁与蒸汽：海军大修 Iron & Steam: Naval Overhaul `[早期测试版 v0.2.6]`
+# 铁与蒸汽：海军大修 Iron & Steam: Naval Overhaul `[早期测试版 v0.2.7]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3726415174-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174&l=schinese)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#版本信息)
 
-> **⚠ 早期测试版说明（v0.2.6）：**当前仍处于早期测试阶段，核心海战改动、10 槽舰船设计器、相关事件与模组联动已实装，长线平衡仍在持续调整，欢迎反馈 Bug 或平衡建议。
+> **⚠ 早期测试版说明（v0.2.7）：**当前仍处于早期测试阶段，核心海战改动、10 槽舰船设计器、相关事件与模组联动已实装，长线平衡仍在持续调整，欢迎反馈 Bug 或平衡建议。
 
 **《铁与蒸汽：海军大修》**是面向 **Victoria 3（`1.15.*`）** 的海军系统大修 Mod，调整了海上探测、接敌规模、舰船改装、破交封锁与海军 AI。
 
@@ -29,7 +29,7 @@
 
 ---
 
-## 当前版本内容（`v0.2.6`）
+## 当前版本内容（`v0.2.7`）
 
 ### 海上探测与海战接敌规模
 - 根据舰队**探测（Detection）**与敌方**可见度（Visibility）**之比动态缩放**海战接敌规模**（范围 `0.35x` 至 `2.5x`），避免大型主力舰队长期被少量分散舰船牵制。
@@ -55,7 +55,7 @@
 
 ## 版本信息
 
-- **当前版本**：`v0.2.6`（早期测试版）
+- **当前版本**：`v0.2.7`（早期测试版）
 - **支持语言**：简体中文、English
 - **联机支持**：支持多人联机同步
 - **游戏版本**：Victoria 3 **`1.15.*`**（已适配 `1.15.3`）
