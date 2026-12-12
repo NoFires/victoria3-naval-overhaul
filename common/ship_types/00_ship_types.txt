@@ -501,12 +501,14 @@ ship_type_coastal_defense_ship = {
 			utility_mod_range_finder
 			utility_mod_fire_control_system
 			utility_mod_searchlights
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_armored_conning_tower
 			utility_mod_torpedo_nets
 			utility_mod_damage_control
+			utility_mod_treaty_light_scantlings
 		}
         ship_mod_slot_utility_3 = {
 			utility_mod_large_carronades
@@ -2044,12 +2046,14 @@ ship_type_seaplane_tender = {
 			utility_mod_scouting_seaplane
 			utility_mod_fire_control_radar
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_damage_control
 			utility_mod_reinforced_magazine
 			utility_mod_camouflage
+			utility_mod_treaty_light_scantlings
 		}
         ship_mod_slot_utility_3 = {
 			utility_mod_advanced_explosives
@@ -2175,12 +2179,14 @@ ship_type_aircraft_carrier = {
 			utility_mod_scouting_seaplane
 			utility_mod_fire_control_radar
 			utility_mod_admiralty_flag_bridge
+			utility_mod_wireless_hydrography
 		}
         ship_mod_slot_utility_2 = {
 			utility_mod_fire_suppression
 			utility_mod_damage_control
 			utility_mod_reinforced_magazine
 			utility_mod_camouflage
+			utility_mod_treaty_light_scantlings
 		}
         ship_mod_slot_utility_3 = {
 			utility_mod_advanced_explosives
