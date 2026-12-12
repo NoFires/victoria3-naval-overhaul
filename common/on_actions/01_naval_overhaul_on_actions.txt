@@ -99,9 +99,13 @@ naval_overhaul_on_naval_battle_won = {
 			}
 		}
 		if = {
-			limit = { has_journal_entry = je_naval_arms_race }
+			limit = {
+				has_journal_entry = je_naval_arms_race
+				NOT = { has_variable = naval_overhaul_battle_race_cd }
+			}
+			set_variable = { name = naval_overhaul_battle_race_cd days = 90 }
 			je:je_naval_arms_race ?= {
-				add_progress = { value = 12 name = naval_arms_race_progress_bar }
+				add_progress = { value = 6 name = naval_arms_race_progress_bar }
 			}
 		}
 	}
