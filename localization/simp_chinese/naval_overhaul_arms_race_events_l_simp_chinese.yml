@@ -38,6 +38,7 @@
  naval_arms_race_progress_msv_contested_desc: "主权航道正遭对手巡航挑战"
  overhaul_race_msv_artery_pill: "#g ★ 主航道优势：每月推进 +1.0#!"
  overhaul_race_msv_contested_pill: "#n ▲ 主权航道遭挑衅：每月受阻 -1.0#!"
+ overhaul_race_nte_escalator_pill: "#b ◆ 安全升级条款生效 · 合法吨位上限 +20%#!"
  je_naval_arms_race_win_bar_tt: "大洋造舰争锋推进至 #v 100#!"
  je_naval_arms_race_lose_bar_tt: "大洋造舰争锋跌落至 #v 0#!"
  je_naval_arms_race_defeat_header: "大洋争锋受挫"

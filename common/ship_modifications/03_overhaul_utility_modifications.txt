@@ -46,6 +46,19 @@ utility_mod_sonar_suite = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_coastal_defence_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				OR = {
+					AND = {
+						has_variable = msv_owned_zone_count
+						var:msv_owned_zone_count >= 2
+					}
+					has_variable = msv_fonop_alert_flag
+				}
+			}
+			multiply = 1.28
+		}
 	}
 }
 
@@ -69,6 +82,16 @@ utility_mod_damage_control = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.25
+		}
 	}
 }
 
@@ -161,6 +184,16 @@ utility_mod_dazzle_camo = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_jeune_ecole_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 1.20
+		}
 	}
 }
 
@@ -183,6 +216,20 @@ utility_mod_snorkel = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_jeune_ecole_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_variable = nte_submarine_protocol_active
+			}
+			multiply = 0.60
+		}
+		else_if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_fonop_alert_flag
+			}
+			multiply = 1.25
+		}
 	}
 }
 
@@ -205,6 +252,19 @@ utility_mod_hydrophone_array = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_jeune_ecole_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				OR = {
+					AND = {
+						has_variable = msv_owned_zone_count
+						var:msv_owned_zone_count >= 2
+					}
+					has_variable = msv_fonop_alert_flag
+				}
+			}
+			multiply = 1.28
+		}
 	}
 }
 
@@ -259,6 +319,27 @@ utility_mod_reinforced_magazine = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_high_mult
 		multiply = ship_mod_capital_doctrine
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				NOT = { has_variable = nte_escalator_clause_active }
+				OR = {
+					has_variable = nte_global_near_limit_flag
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_bilateral_restricted_flag
+				}
+			}
+			multiply = 0.78
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = naval_arms_race_rival
+					has_variable = nte_escalator_clause_active
+				}
+			}
+			multiply = 1.20
+		}
 	}
 }
 

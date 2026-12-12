@@ -38,6 +38,7 @@
  naval_arms_race_progress_msv_contested_desc: "Sovereign Sea Lanes Contested by Rival Fleet"
  overhaul_race_msv_artery_pill: "#g ★ Primary Sea Artery Held: +1.0 / mo#!"
  overhaul_race_msv_contested_pill: "#n ▲ Sovereign Waters Contested: -1.0 / mo#!"
+ overhaul_race_nte_escalator_pill: "#b ◆ Escalator Safeguard Active · +20% Treaty Ceiling#!"
  je_naval_arms_race_win_bar_tt: "Maritime Race Balance reaches #v 100#!"
  je_naval_arms_race_lose_bar_tt: "Maritime Race Balance drops to #v 0#!"
  je_naval_arms_race_defeat_header: "Naval Arms Race Lost"
