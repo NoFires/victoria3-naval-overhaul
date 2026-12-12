@@ -2,6 +2,15 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.9] - 2026-12-13
+
+### Changed
+- With an admiral and at least 30 available ships per side, professional navies gain a deployment bonus based on the smaller share of line ships or screens. The bonus starts above 10% and reaches +20% of base deployment when each group makes up at least 30% of available ships.
+- Destroyers and torpedo boat destroyers now count as screens. Pure battleship fleets receive no coordination bonus.
+
+### Fixed
+- Squall lines and heavy swells now have consistent intensity in battle.
+
 ## [v0.2.8] - 2026-12-13
 
 ### Changed

@@ -579,9 +579,9 @@ def calc_naval_battle_size(
     bonus = 0.0
     if context.doctrine == "professional_navy" and min(len(own), len(enemy)) >= 30:
         capitals = sum(s.ai_category == "ai_ship_category_battle_line" for s in own)
-        screens = sum(s.ai_category == "ai_ship_category_screens" for s in own)
-        if min(capitals, screens) * 5 >= len(own):
-            bonus = 0.20
+        screens = sum(s.ai_category == "ai_ship_category_screens" or
+                      s.ship_id in ("ship_type_torpedo_boat_destroyer", "ship_type_destroyer") for s in own)
+        bonus = min(0.20, max(0.0, min(capitals, screens) / len(own) - 0.10))
     elif context.doctrine == "jeune_ecole" and context.waters == "home":
         bonus = 0.16
     elif context.doctrine == "diplomatic_navy" and context.waters == "offshore" and context.in_range:
@@ -1340,15 +1340,16 @@ def main() -> int:
             if calc_naval_battle_size(fleet, fleet, context=context) != 75:
                 failures.append(f"Unexpected deployment bonus for {context}")
         line = BattleContext("professional_navy")
-        for capitals in (0, 1, 19, 20, 60, 80, 81, 99, 100):
-            formation = [reference] * capitals + [cruiser] * (100 - capitals)
-            expected = 85 if 20 <= capitals <= 80 else 75
-            if calc_naval_battle_size(formation, formation, context=line) != expected:
-                failures.append(f"Incorrect battle line deployment with {capitals}% capital ships")
-        for substitute in ("ship_type_troop_ship", "ship_type_aircraft_carrier", "ship_type_destroyer"):
+        for escort in (cruiser, specs_default["ship_type_destroyer"], specs_default["ship_type_torpedo_boat_destroyer"]):
+            for count, expected in ((0, 75), (1, 75), (10, 75), (16, 78), (19, 80), (20, 80), (21, 81),
+                                    (30, 85), (40, 85), (70, 85), (80, 80), (90, 75), (99, 75), (100, 75)):
+                formation = [reference] * (100 - count) + [escort] * count
+                if calc_naval_battle_size(formation, formation, context=line) != expected:
+                    failures.append(f"Incorrect battle line deployment with {count}% {escort.ship_id}")
+        for substitute in ("ship_type_troop_ship", "ship_type_aircraft_carrier", "ship_type_torpedo_boat", "ship_type_submarine"):
             formation = [reference] * 60 + [specs_default[substitute]] * 40
             if calc_naval_battle_size(formation, formation, context=line) != 75:
-                failures.append(f"{substitute} incorrectly counted as cruiser screens")
+                failures.append(f"{substitute} incorrectly counted as screens")
         if calc_naval_battle_size(fleet, fleet[:20], context=line) != 67:
             failures.append("Battle line bonus applied against a small squadron")
         # Swap sides to check that the mixed fleet's advantage survives the attack order.
@@ -1358,6 +1359,27 @@ def main() -> int:
         print(f"[Capital Fleet] 60 DN + 40 CL vs 100 DN, command 100: n=({mixed_first['n_a']},{mixed_first['n_b']})")
         if not mixed_first["avg_exchange_a_to_b"] > 1 > pure_first["avg_exchange_a_to_b"]:
             failures.append("Mixed capital fleet lost its exchange advantage after swapping sides")
+        # Compare the same number of ships, then the same construction-goods budget.
+        # Interleave ships so the deployed prefix retains the intended 3:2 balance.
+        for capital_id, escort_id in (
+            ("ship_of_the_line", "frigate"),
+            ("early_ironclad", "iron_frigate"),
+            ("pre_dreadnought", "armored_cruiser"),
+            ("dreadnought", "light_cruiser"),
+            ("dreadnought", "destroyer"),
+            ("super_dreadnought", "light_cruiser"),
+        ):
+            capital = specs_default["ship_type_" + capital_id]
+            escort = specs_default["ship_type_" + escort_id]
+            squadron = [capital] * 3 + [escort] * 2
+            pure = [capital] * 40
+            budget = 40 * ship_ic_cost(capital, goods_prices)
+            affordable = int(budget / sum(ship_ic_cost(s, goods_prices) for s in squadron))
+            for case, mixed in (("equal count", squadron * 8), ("equal budget", squadron * affordable)):
+                first = simulate_battle_avg(mixed, pure, defines, 4, (40, 40), (line, line))
+                second = simulate_battle_avg(pure, mixed, defines, 4, (40, 40), (line, line))
+                if not first["avg_exchange_a_to_b"] > 1 > second["avg_exchange_a_to_b"]:
+                    failures.append(f"Mixed fleet lost its exchange advantage: {capital_id}/{escort_id}, {case}")
         custom = {"MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER": 12}
         if battle_sizes([ship] * 40, [ship] * 40, custom, (0, 40)) != (12, 30):
             failures.append("Battle size ignored the formation fallback or side-specific command limit")

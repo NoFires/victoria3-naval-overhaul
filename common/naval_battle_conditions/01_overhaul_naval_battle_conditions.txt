@@ -90,10 +90,7 @@ naval_condition_squall_line = {
 	}
 
 	intensity = {
-		fixed_range = {
-			min = 0.03
-			max = 0.07
-		}
+		value = 0.05
 	}
 
 	modifier = {
@@ -206,10 +203,7 @@ naval_condition_heavy_swell = {
 	}
 
 	intensity = {
-		fixed_range = {
-			min = 0.04
-			max = 0.09
-		}
+		value = 0.065
 	}
 
 	modifier = {

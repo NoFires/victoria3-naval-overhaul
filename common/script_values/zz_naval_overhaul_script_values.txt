@@ -115,22 +115,42 @@ REPLACE:naval_battle_size = {
 			if = {
 				limit = {
 					has_law_or_variant = law_type:law_professional_navy
-					scope:military_formation = {
-						num_ships_not_in_battle >= 30
-						any_scope_ship = {
-							percent >= 0.20
-							is_ai_ship_category = ai_ship_category_battle_line
-						}
-						any_scope_ship = {
-							percent >= 0.20
-							is_ai_ship_category = ai_ship_category_screens
-						}
-					}
+					scope:military_formation = { num_ships_not_in_battle >= 30 }
 					scope:enemy_military_formation = { num_ships_not_in_battle >= 30 }
 				}
 				add = {
-					value = scope:post_command_limit_base_amount_cap
-					multiply = 0.20
+					# The smaller available contingent limits coordination, from 10% to 30%.
+					value = 0
+					scope:military_formation = {
+						every_scope_ship = {
+							limit = {
+								is_in_battle = no
+								is_ai_ship_category = ai_ship_category_battle_line
+							}
+							add = 1
+						}
+					}
+					max = {
+						value = 0
+						scope:military_formation = {
+							every_scope_ship = {
+								limit = {
+									is_in_battle = no
+									OR = {
+										is_ai_ship_category = ai_ship_category_screens
+										is_ship_type = ship_type:ship_type_torpedo_boat_destroyer
+										is_ship_type = ship_type:ship_type_destroyer
+									}
+								}
+								add = 1
+							}
+						}
+					}
+					divide = scope:military_formation.num_ships_not_in_battle
+					subtract = 0.10
+					min = 0
+					max = 0.20
+					multiply = scope:post_command_limit_base_amount_cap
 					desc = "NAVAL_BATTLE_SIZE_OVERHAUL_LINE"
 				}
 			}

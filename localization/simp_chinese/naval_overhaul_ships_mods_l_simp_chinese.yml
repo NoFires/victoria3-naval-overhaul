@@ -4,7 +4,7 @@
  ship_mod_slot_secondary: "副炮与防空"
  ship_mod_slot_utility_4: "远洋与补给"
  NAVAL_BATTLE_SIZE_RECON_ADVANTAGE: "双方舰队规模与侦察态势"
- NAVAL_BATTLE_SIZE_OVERHAUL_LINE: "主力舰队协同决战（双方各至少 30 艘，己方战列舰与巡洋屏卫舰各占至少 20%，基础参战数 +20%）"
+ NAVAL_BATTLE_SIZE_OVERHAUL_LINE: "主力舰队协同决战（双方各有至少 30 艘可参战舰艇）\n战列舰与屏卫舰（护卫舰、巡洋舰、驱逐舰）占比均超过 10% 后，基础参战数逐步增加。两类各占至少 30% 时达到 +20%。"
  NAVAL_BATTLE_SIZE_OVERHAUL_COAST: "绿水学派本土近海应战（基础参战数 +16%）"
  NAVAL_BATTLE_SIZE_OVERHAUL_OVERSEAS: "外交舰队远洋增援（基础参战数 +10%）"
  NAVAL_BATTLE_SIZE_OVERHAUL_ESCORT: "商业海军补给护航（基础参战数 +20%）"

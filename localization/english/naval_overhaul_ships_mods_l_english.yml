@@ -4,7 +4,7 @@
  ship_mod_slot_secondary: "Secondary & AA"
  ship_mod_slot_utility_4: "Endurance & Supply"
  NAVAL_BATTLE_SIZE_RECON_ADVANTAGE: "Fleet Sizes and Reconnaissance"
- NAVAL_BATTLE_SIZE_OVERHAUL_LINE: "Capital Fleet coordination (30+ ships per side, at least 20% each in battle line and screens, +20% of base deployment)"
+ NAVAL_BATTLE_SIZE_OVERHAUL_LINE: "Capital Fleet coordination (30+ available ships per side)\nAs the battle line and screens (frigates, cruisers and destroyers) each rise from 10% to 30% of available ships, base deployment increases by up to 20%."
  NAVAL_BATTLE_SIZE_OVERHAUL_COAST: "Jeune École Home Waters (+16% of base deployment)"
  NAVAL_BATTLE_SIZE_OVERHAUL_OVERSEAS: "Diplomatic Fleet Overseas Reinforcements (+10% of base deployment)"
  NAVAL_BATTLE_SIZE_OVERHAUL_ESCORT: "Merchant Navy Supply Escort (+20% of base deployment)"
