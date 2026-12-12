@@ -228,6 +228,14 @@ utility_mod_extra_bunkers = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_low_mult
 		multiply = ship_mod_merchant_navy_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.25
+		}
 	}
 }
 
@@ -320,6 +328,14 @@ utility_mod_underway_replenishment = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_power_projection_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.25
+		}
 	}
 }
 
@@ -347,6 +363,14 @@ utility_mod_copper_sheathing = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_low_mult
 		multiply = ship_mod_merchant_navy_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.22
+		}
 	}
 }
 
@@ -424,6 +448,13 @@ utility_mod_admiralty_flag_bridge = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_power_projection_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_fonop_alert_flag
+			}
+			multiply = 1.20
+		}
 	}
 }
 
@@ -449,6 +480,14 @@ utility_mod_long_range_boilers = {
 		multiply = ship_mod_market_multiplier
 		multiply = ship_mod_budget_mid_mult
 		multiply = ship_mod_merchant_navy_doctrine
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			multiply = 1.28
+		}
 	}
 }
 

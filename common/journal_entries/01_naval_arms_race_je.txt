@@ -405,6 +405,18 @@
 				name = naval_arms_race_cooldown_var
 				months = 60
 			}
+			set_variable = {
+				name = overhaul_arms_race_victor_flag
+				days = 1095
+			}
+			if = {
+				limit = { has_global_variable = msv_active }
+				custom_tooltip = je_naval_arms_race_win_msv_tt
+			}
+			if = {
+				limit = { has_global_variable = nte_mod_loaded }
+				custom_tooltip = je_naval_arms_race_win_nte_tt
+			}
 			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_COMPLETED|country=[THIS.GetCountry.GetNameNoFormatting]"
 			trigger_event = {
 				id = naval_overhaul.1
@@ -425,9 +437,51 @@
 			"relations(var:naval_arms_race_rival)" >= 20
 		}
 		effect = {
+			save_temporary_scope_as = overhaul_detente_self
+			var:naval_arms_race_rival = { save_temporary_scope_as = overhaul_detente_rival }
 			change_relations = {
 				country = var:naval_arms_race_rival
 				value = 10
+			}
+			if = {
+				limit = { has_global_variable = msv_active }
+				custom_tooltip = je_naval_arms_race_detente_msv_tt
+				hidden_effect = {
+					every_state_region = {
+						limit = {
+							is_state_region_land = no
+							OR = {
+								AND = {
+									has_variable = msv_owner
+									var:msv_owner ?= scope:overhaul_detente_self
+									has_variable = msv_top_challenger
+									var:msv_top_challenger ?= scope:overhaul_detente_rival
+								}
+								AND = {
+									has_variable = msv_owner
+									var:msv_owner ?= scope:overhaul_detente_rival
+									has_variable = msv_top_challenger
+									var:msv_top_challenger ?= scope:overhaul_detente_self
+								}
+							}
+						}
+						set_variable = { name = msv_tension value = 0 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					has_global_variable = gnl_treaty_stability
+				}
+				custom_tooltip = je_naval_arms_race_detente_nte_tt
+				hidden_effect = {
+					change_global_variable = { name = gnl_treaty_stability add = 5 }
+					if = {
+						limit = { global_var:gnl_treaty_stability > 100 }
+						set_global_variable = { name = gnl_treaty_stability value = 100 }
+					}
+				}
 			}
 			remove_variable = naval_arms_race_rival
 			set_variable = {
@@ -460,6 +514,14 @@
 			set_variable = {
 				name = naval_arms_race_cooldown_var
 				months = 48
+			}
+			set_variable = {
+				name = overhaul_arms_race_defeated_flag
+				days = 1095
+			}
+			if = {
+				limit = { has_global_variable = msv_active }
+				custom_tooltip = je_naval_arms_race_lose_msv_tt
 			}
 			add_modifier = {
 				name = modifier_naval_arms_race_defeat
