@@ -49,6 +49,19 @@ naval_overhaul_on_game_started = {
 	effect = {
 		set_global_variable = naval_overhaul_active
 		set_global_variable = nte_naval_overhaul_detected
+		every_country = {
+			limit = {
+				is_player = yes
+				NOT = { has_variable = overhaul_supply_cap_initialized }
+			}
+			set_variable = overhaul_supply_cap_initialized
+			set_variable = overhaul_supply_cap_enabled
+			set_variable = overhaul_supply_cap_auto
+			set_variable = {
+				name = overhaul_supply_cap_target
+				value = overhaul_ai_wanted_supply_ships
+			}
+		}
 	}
 }
 
@@ -216,6 +229,30 @@ naval_overhaul_on_monthly_pulse_country = {
 			add_modifier = {
 				name = modifier_naval_victory_morale
 				days = 90
+			}
+		}
+		# Player default smart 1.5x supply ship cap auto-initialization & monthly dynamic refresh
+		if = {
+			limit = { is_player = yes }
+			if = {
+				limit = { NOT = { has_variable = overhaul_supply_cap_initialized } }
+				set_variable = overhaul_supply_cap_initialized
+				set_variable = overhaul_supply_cap_enabled
+				set_variable = overhaul_supply_cap_auto
+				set_variable = {
+					name = overhaul_supply_cap_target
+					value = overhaul_ai_wanted_supply_ships
+				}
+			}
+			else_if = {
+				limit = {
+					has_variable = overhaul_supply_cap_enabled
+					has_variable = overhaul_supply_cap_auto
+				}
+				set_variable = {
+					name = overhaul_supply_cap_target
+					value = overhaul_ai_wanted_supply_ships
+				}
 			}
 		}
 		# Safety cleanup: if an AI takes over a former player country (MP drop / tag switch),

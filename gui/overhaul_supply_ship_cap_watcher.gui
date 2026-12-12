@@ -2,8 +2,9 @@
 # Iron & Steam: Naval Overhaul - Supply Ship Auto-Build Cap Watcher
 # -----------------------------------------------------------------------------
 # Bridges GUI-only Country.GetTotalSupplyShipCount into synchronized scripted
-# GUIs so supply ship construction automatically pauses at the player's target
-# and resumes if losses or decommissioning reduce the fleet below target.
+# GUIs so players start with the smart 1.5x auto cap enabled by default (even
+# on loaded saves), automatically pause new supply ship builds at target, and
+# resume when losses, decommissioning, or fleet/army expansion drop count below.
 # =============================================================================
 
 widget = {
@@ -13,6 +14,19 @@ widget = {
 	alpha = 0
 	max_update_rate = 8
 	visible = "[And(IsInGame, And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver)))]"
+
+	# One-time default initialization (handles both new games and existing saves immediately on Day 1)
+	widget = {
+		size = { 0 0 }
+		visible = "[Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_initialized').IsSet)]"
+
+		state = {
+			name = _show
+			alpha = 1
+			duration = 0
+			on_start = "[GetScriptedGui('overhaul_supply_cap_init_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+		}
+	}
 
 	# Trigger pause once total supply ships reach or exceed the configured cap
 	widget = {

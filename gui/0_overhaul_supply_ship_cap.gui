@@ -13,7 +13,7 @@
 types overhaul_construction_panel_ships
 {
 	type overhaul_supply_ship_cap_row = widget {
-		visible = "[And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver))]"
+		visible = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
 		parentanchor = hcenter
 		size = { @panel_width 58 }
 
@@ -22,7 +22,7 @@ types overhaul_construction_panel_ships
 		}
 
 		background = {
-			visible = "[GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet]"
+			visible = "[And(Not(GetMetaPlayer.IsObserver), GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet)]"
 			using = highlighted_square_selection
 			alpha = 0.35
 		}
@@ -30,13 +30,14 @@ types overhaul_construction_panel_ships
 		hbox = {
 			size = { 100% 100% }
 			margin = { 10 6 }
-			spacing = 8
+			spacing = 6
 
 			### Enable / Disable Cap Checkbox
 			checkbutton = {
 				using = check_button
-				size = { 28 28 }
-				checked = "[GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet]"
+				size = { 26 26 }
+				enabled = "[Not(GetMetaPlayer.IsObserver)]"
+				checked = "[Or(GetMetaPlayer.IsObserver, GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet)]"
 				onclick = "[GetScriptedGui('overhaul_supply_cap_toggle_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
 				tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
 			}
@@ -48,7 +49,7 @@ types overhaul_construction_panel_ships
 
 				textbox = {
 					layoutpolicy_horizontal = expanding
-					max_width = 248
+					max_width = 226
 					autoresize = yes
 					align = left|nobaseline
 					using = elide_fontsize_min
@@ -57,9 +58,22 @@ types overhaul_construction_panel_ships
 				}
 
 				textbox = {
-					visible = "[Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet)]"
+					visible = "[GetMetaPlayer.IsObserver]"
 					layoutpolicy_horizontal = expanding
-					max_width = 248
+					max_width = 226
+					autoresize = yes
+					align = left|nobaseline
+					default_format = "#low"
+					fontsize_min = 12
+					using = elide_fontsize_min
+					text = "OVERHAUL_SUPPLY_CAP_STATUS_OBSERVER"
+					tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
+				}
+
+				textbox = {
+					visible = "[And(Not(GetMetaPlayer.IsObserver), Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet))]"
+					layoutpolicy_horizontal = expanding
+					max_width = 226
 					autoresize = yes
 					align = left|nobaseline
 					default_format = "#low"
@@ -70,9 +84,33 @@ types overhaul_construction_panel_ships
 				}
 
 				textbox = {
-					visible = "[And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet))]"
+					visible = "[And(Not(GetMetaPlayer.IsObserver), And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, And(GetPlayer.MakeScope.Var('overhaul_supply_cap_auto').IsSet, Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet))))]"
 					layoutpolicy_horizontal = expanding
-					max_width = 248
+					max_width = 226
+					autoresize = yes
+					align = left|nobaseline
+					fontsize_min = 12
+					using = elide_fontsize_min
+					text = "OVERHAUL_SUPPLY_CAP_STATUS_AUTO_BUILDING"
+					tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
+				}
+
+				textbox = {
+					visible = "[And(Not(GetMetaPlayer.IsObserver), And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, And(GetPlayer.MakeScope.Var('overhaul_supply_cap_auto').IsSet, GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet)))]"
+					layoutpolicy_horizontal = expanding
+					max_width = 226
+					autoresize = yes
+					align = left|nobaseline
+					fontsize_min = 12
+					using = elide_fontsize_min
+					text = "OVERHAUL_SUPPLY_CAP_STATUS_AUTO_PAUSED"
+					tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
+				}
+
+				textbox = {
+					visible = "[And(Not(GetMetaPlayer.IsObserver), And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, And(Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_auto').IsSet), Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet))))]"
+					layoutpolicy_horizontal = expanding
+					max_width = 226
 					autoresize = yes
 					align = left|nobaseline
 					fontsize_min = 12
@@ -82,9 +120,9 @@ types overhaul_construction_panel_ships
 				}
 
 				textbox = {
-					visible = "[And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet)]"
+					visible = "[And(Not(GetMetaPlayer.IsObserver), And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, And(Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_auto').IsSet), GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet)))]"
 					layoutpolicy_horizontal = expanding
-					max_width = 248
+					max_width = 226
 					autoresize = yes
 					align = left|nobaseline
 					fontsize_min = 12
@@ -94,12 +132,13 @@ types overhaul_construction_panel_ships
 				}
 			}
 
-			### Target Cap Stepper & Quick-Lock Controls
+			### Target Cap Stepper, Auto Mode & Quick-Lock Controls
 			hbox = {
 				spacing = 4
 
 				button_icon_minus = {
-					size = { 28 28 }
+					size = { 26 26 }
+					enabled = "[Not(GetMetaPlayer.IsObserver)]"
 					tooltip = "OVERHAUL_SUPPLY_CAP_DEC_TT"
 
 					click_modifiers = {
@@ -111,7 +150,7 @@ types overhaul_construction_panel_ships
 				}
 
 				widget = {
-					size = { 104 30 }
+					size = { 92 28 }
 					tooltip = "OVERHAUL_SUPPLY_CAP_COUNT_TT"
 
 					background = {
@@ -119,9 +158,9 @@ types overhaul_construction_panel_ships
 					}
 
 					textbox = {
-						visible = "[GetPlayer.MakeScope.Var('overhaul_supply_cap_target').IsSet]"
+						visible = "[And(Not(GetMetaPlayer.IsObserver), GetPlayer.MakeScope.Var('overhaul_supply_cap_target').IsSet)]"
 						parentanchor = center
-						max_width = 96
+						max_width = 86
 						autoresize = yes
 						align = hcenter|nobaseline
 						using = elide_fontsize_min
@@ -129,9 +168,9 @@ types overhaul_construction_panel_ships
 					}
 
 					textbox = {
-						visible = "[Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_target').IsSet)]"
+						visible = "[Or(GetMetaPlayer.IsObserver, Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_target').IsSet))]"
 						parentanchor = center
-						max_width = 96
+						max_width = 86
 						autoresize = yes
 						align = hcenter|nobaseline
 						using = elide_fontsize_min
@@ -140,7 +179,8 @@ types overhaul_construction_panel_ships
 				}
 
 				button_icon_plus = {
-					size = { 28 28 }
+					size = { 26 26 }
+					enabled = "[Not(GetMetaPlayer.IsObserver)]"
 					tooltip = "OVERHAUL_SUPPLY_CAP_INC_TT"
 
 					click_modifiers = {
@@ -152,8 +192,25 @@ types overhaul_construction_panel_ships
 				}
 
 				button = {
-					size = { 54 28 }
+					size = { 46 28 }
 					using = default_button
+					enabled = "[Not(GetMetaPlayer.IsObserver)]"
+					text = "OVERHAUL_SUPPLY_CAP_AUTO_BTN"
+					tooltip = "OVERHAUL_SUPPLY_CAP_AUTO_TT"
+					onclick = "[GetScriptedGui('overhaul_supply_cap_set_auto_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
+
+					icon = {
+						visible = "[And(Not(GetMetaPlayer.IsObserver), And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, GetPlayer.MakeScope.Var('overhaul_supply_cap_auto').IsSet))]"
+						using = highlighted_square_selection
+						size = { 100% 100% }
+						alwaystransparent = yes
+					}
+				}
+
+				button = {
+					size = { 46 28 }
+					using = default_button
+					enabled = "[Not(GetMetaPlayer.IsObserver)]"
 					text = "OVERHAUL_SUPPLY_CAP_LOCK_CURRENT_BTN"
 					tooltip = "OVERHAUL_SUPPLY_CAP_LOCK_CURRENT_TT"
 					onclick = "[GetScriptedGui('overhaul_supply_cap_set_current_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
@@ -368,7 +425,7 @@ types overhaul_construction_panel_ships
 			overhaul_supply_ship_cap_row = {}
 
 			widget = {
-				visible = "[And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver))]"
+				visible = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
 				size = { 2 2 }
 			}
 
