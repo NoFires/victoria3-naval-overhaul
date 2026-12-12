@@ -35,6 +35,18 @@ naval_overhaul.1 = {
 				days = 1095
 			}
 		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						has_law_or_variant = law_type:law_professional_navy
+					}
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -53,6 +65,25 @@ naval_overhaul.1 = {
 				days = 1095
 			}
 		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt >= 0.15
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = nte_mod_loaded
+					has_variable = nte_global_over_limit_flag
+				}
+				add = -25
+			}
+		}
 	}
 
 	option = {
@@ -64,6 +95,24 @@ naval_overhaul.1 = {
 		add_modifier = {
 			name = modifier_naval_arms_race_fleet_professionalism
 			days = 1095
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 2
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = nte_mod_loaded
+					has_variable = gnl_participating_country
+				}
+				add = 20
+			}
 		}
 	}
 }
@@ -108,6 +157,30 @@ naval_overhaul.2 = {
 			name = modifier_naval_victory_morale
 			days = 730
 		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						has_law_or_variant = law_type:law_professional_navy
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_fonop_alert_flag
+						}
+						AND = {
+							has_global_variable = nte_mod_loaded
+							OR = {
+								has_variable = nte_global_over_limit_flag
+								has_variable = nte_global_near_limit_flag
+								has_variable = nte_bilateral_restricted_flag
+							}
+						}
+					}
+				}
+				add = 35
+			}
+		}
 	}
 
 	option = {
@@ -120,6 +193,22 @@ naval_overhaul.2 = {
 			add_modifier = {
 				name = modifier_ig_naval_modernization_support
 				days = 365
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					has_variable = naval_arms_race_rival
+				}
+				add = 30
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = nte_mod_loaded
+					has_variable = nte_global_over_limit_flag
+				}
+				add = -40
 			}
 		}
 	}
@@ -253,6 +342,25 @@ naval_overhaul.5 = {
 			name = modifier_naval_radar_breakthrough
 			days = 1825
 		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = {
+					OR = {
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_owned_zone_count
+							var:msv_owned_zone_count >= 2
+						}
+						AND = {
+							has_global_variable = nte_mod_loaded
+							has_variable = gnl_participating_country
+						}
+					}
+				}
+				add = 30
+			}
+		}
 	}
 
 	option = {
@@ -260,6 +368,18 @@ naval_overhaul.5 = {
 		add_modifier = {
 			name = modifier_naval_arms_race_focus
 			days = 1095
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						has_variable = naval_arms_race_rival
+					}
+				}
+				add = 30
+			}
 		}
 	}
 }
@@ -304,6 +424,22 @@ naval_overhaul.6 = {
 				days = 730
 			}
 		}
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = {
+					OR = {
+						country_rank >= rank_value:great_power
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_owned_zone_count
+							var:msv_owned_zone_count >= 2
+						}
+					}
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -311,6 +447,13 @@ naval_overhaul.6 = {
 		add_modifier = {
 			name = modifier_naval_victory_morale
 			days = 1095
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 30
+			}
 		}
 	}
 }
@@ -339,6 +482,13 @@ naval_overhaul.7 = {
 			name = modifier_naval_flagship_triumph
 			days = 1095
 		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 20
+			}
+		}
 	}
 
 	option = {
@@ -347,6 +497,17 @@ naval_overhaul.7 = {
 		add_modifier = {
 			name = modifier_naval_victory_morale
 			days = 730
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { infamy >= 20 }
+				add = 45
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 25
+			}
 		}
 	}
 }
