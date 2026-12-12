@@ -1,0 +1,6 @@
+﻿character_overhaul_supply_escort_add = {
+	script_only = yes
+	hidden = yes
+	decimals = 0
+	color = good
+}

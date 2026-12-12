@@ -32,6 +32,11 @@ NEconomy = {
 }
 
 NAI = {
+	# Prefer the home HQ modestly, but concentrate against actual blockades and invasions.
+	FLEET_SEA_PROVINCE_HOME_HQ_SCORE = 0.60				# Vanilla: 0.50
+	DEFEND_COAST_SCORE_MULT = 6							# Vanilla: 4
+	NODE_STACKING_PENALTY_MULT = 4						# Vanilla: 5
+
 	# Widen AI ship-modification score variance so navies build mixed/cost-effective designs instead of uniform max-tier
 	SHIP_DESIGN_MODIFICATION_RANDOM_FACTOR = 0.65		# Vanilla: 0.25
 	SHIP_DESIGN_UTILITY_MOD_MIN_SCORE = 1.125			# Lowered from 1.65 so non-GP/peacetime AI retains utility slots

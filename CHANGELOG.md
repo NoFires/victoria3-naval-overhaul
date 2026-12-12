@@ -2,6 +2,13 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.8] - 2026-12-13
+
+### Changed
+- Professional navies favor a mixed battle fleet. With an admiral and at least 30 ships per side, fleets with at least 20% line ships and 20% cruiser screens gain 20% of their base deployment.
+- Coastal defense, overseas operations and supply escort now have separate doctrine bonuses. Both fleet sizes now affect deployment.
+- Ship designs now draw from 128 names with a year and a suffix when needed.
+
 ## [v0.2.7] - 2026-12-12
 
 ### Added

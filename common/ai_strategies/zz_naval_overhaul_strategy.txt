@@ -162,8 +162,25 @@ INJECT:ai_strategy_default = {
 			}
 			min = 5
 
+			# A wartime capital fleet and an active arms race share one procurement boost.
 			if = {
-				limit = { has_variable = naval_arms_race_rival }
+				limit = {
+					OR = {
+						AND = {
+							has_variable = naval_arms_race_rival
+							NOR = {
+								has_variable = overhaul_arms_race_paused_by_treaty
+								has_variable = naval_arms_race_frozen_cd
+							}
+						}
+						AND = {
+							is_at_war = yes
+							has_law_or_variant = law_type:law_professional_navy
+							in_default = no
+							scaled_debt < 0.35
+						}
+					}
+				}
 				add = 10
 			}
 
@@ -187,11 +204,9 @@ INJECT:ai_strategy_default = {
 				}
 				else_if = {
 					limit = {
-						NOT = { has_variable = nte_escalator_clause_active }
 						OR = {
 							has_variable = nte_global_near_limit_flag
 							has_variable = nte_bilateral_near_limit_flag
-							has_variable = nte_bilateral_restricted_flag
 						}
 					}
 					multiply = 0.50
@@ -221,6 +236,7 @@ INJECT:ai_strategy_default = {
 					has_global_variable = mnms_active
 					has_variable = mnms_owned_zone_count
 					var:mnms_owned_zone_count >= 2
+					NOT = { has_law_or_variant = law_type:law_jeune_ecole }
 				}
 				subtract = 10
 				min = 0
@@ -228,6 +244,16 @@ INJECT:ai_strategy_default = {
 		}
 		ai_ship_category_screens = {
 			value = 30
+			# Replace screens alongside the battle line during a campaign.
+			if = {
+				limit = {
+					is_at_war = yes
+					has_law_or_variant = law_type:law_professional_navy
+					in_default = no
+					scaled_debt < 0.35
+				}
+				add = 8
+			}
 			if = {
 				limit = { has_technology_researched = self_propelled_torpedoes }
 				subtract = 10
@@ -273,6 +299,16 @@ INJECT:ai_strategy_default = {
 					}
 					add = 6
 				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_strategy = ai_strategy_colonial_expansion
+						has_strategy = ai_strategy_economic_imperialism
+					}
+				}
+				add = 8
 			}
 
 			# 3-Mod Soft-Compat (NTE): Screen tonnage throttling & Naval Holiday cruiser pivot
@@ -345,6 +381,13 @@ INJECT:ai_strategy_default = {
 					}
 				}
 				add = 18
+				if = {
+					limit = {
+						has_global_variable = mnms_active
+						has_variable = mnms_home_waters_threatened
+					}
+					add = 8
+				}
 			}
 		}
 		ai_ship_category_submarines = {
@@ -460,11 +503,9 @@ INJECT:ai_strategy_default = {
 				}
 				else_if = {
 					limit = {
-						NOT = { has_variable = nte_escalator_clause_active }
 						OR = {
 							has_variable = nte_global_near_limit_flag
 							has_variable = nte_bilateral_near_limit_flag
-							has_variable = nte_bilateral_restricted_flag
 						}
 					}
 					multiply = 0.50
@@ -477,8 +518,23 @@ INJECT:ai_strategy_default = {
 		}
 	}
 
-	# Target 1.5x combined army, maritime trade, and fleet/active supply demand
+	# Reduce only the AI's peacetime reserve under fiscal stress (1.5 x 0.85 > 1).
 	wanted_num_supply_ships = {
 		value = overhaul_ai_wanted_supply_ships
+		if = {
+			limit = {
+				is_at_war = no
+				OR = {
+					in_default = yes
+					scaled_debt >= 0.35
+				}
+				NAND = {
+					has_global_variable = mnms_active
+					has_variable = mnms_home_waters_threatened
+				}
+			}
+			multiply = 0.85
+			round = yes
+		}
 	}
 }

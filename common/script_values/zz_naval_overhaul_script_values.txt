@@ -60,7 +60,7 @@ REPLACE:naval_battle_size = {
 
 	save_temporary_value_as = post_command_limit_base_amount_cap
 
-	# Custom Formula: ((Own Detection * Enemy Visibility) / (Enemy Detection * Own Visibility)) * Enemy Ships * 0.25
+	# At equal reconnaissance the larger fleet should not yield more slots to its opponent.
 	if = {
 		limit = {
 			exists = scope:military_formation
@@ -92,13 +92,94 @@ REPLACE:naval_battle_size = {
 				}
 			}
 
-			min = 0.35
-			max = 2.5
+			# Halve the deviation from parity before bounding the recon advantage.
+			multiply = 0.5
+			add = 0.5
+			min = 0.65
+			max = 1.50
 
-			multiply = scope:enemy_military_formation.num_ships_not_in_battle
+			multiply = {
+				value = scope:military_formation.num_ships_not_in_battle
+				multiply = 0.60
+				add = {
+					value = scope:enemy_military_formation.num_ships_not_in_battle
+					multiply = 0.40
+				}
+			}
 			multiply = 0.25
 			desc = "NAVAL_BATTLE_SIZE_RECON_ADVANTAGE"
 		}
+		# Only one doctrine applies. It draws on the commanded base, not the recon bonus.
+		if = {
+			limit = { exists = scope:own_commander }
+			if = {
+				limit = {
+					has_law_or_variant = law_type:law_professional_navy
+					scope:military_formation = {
+						num_ships_not_in_battle >= 30
+						any_scope_ship = {
+							percent >= 0.20
+							is_ai_ship_category = ai_ship_category_battle_line
+						}
+						any_scope_ship = {
+							percent >= 0.20
+							is_ai_ship_category = ai_ship_category_screens
+						}
+					}
+					scope:enemy_military_formation = { num_ships_not_in_battle >= 30 }
+				}
+				add = {
+					value = scope:post_command_limit_base_amount_cap
+					multiply = 0.20
+					desc = "NAVAL_BATTLE_SIZE_OVERHAUL_LINE"
+				}
+			}
+			else_if = {
+				limit = {
+					has_law_or_variant = law_type:law_jeune_ecole
+					exists = scope:province.region
+					scope:province.region = {
+						any_neighbouring_state = {
+							owner ?= root
+							OR = {
+								is_capital = yes
+								AND = { is_incorporated = yes region ?= owner.capital.region }
+							}
+						}
+					}
+				}
+				add = {
+					value = scope:post_command_limit_base_amount_cap
+					multiply = 0.16
+					desc = "NAVAL_BATTLE_SIZE_OVERHAUL_COAST"
+				}
+			}
+			else_if = {
+				limit = {
+					has_law_or_variant = law_type:law_diplomatic_navy
+					exists = scope:province.region
+					scope:province.region = { NOT = { any_neighbouring_state = { owner ?= root } } }
+					scope:military_formation = { has_ship_outside_max_port_distance = no }
+				}
+				add = {
+					value = scope:post_command_limit_base_amount_cap
+					multiply = 0.10
+					desc = "NAVAL_BATTLE_SIZE_OVERHAUL_OVERSEAS"
+				}
+			}
+			else_if = {
+				limit = {
+					has_law_or_variant = law_type:law_merchant_navy
+					scope:own_commander = { modifier:character_overhaul_supply_escort_add > 0 }
+				}
+				add = {
+					value = scope:post_command_limit_base_amount_cap
+					multiply = 0.20
+					desc = "NAVAL_BATTLE_SIZE_OVERHAUL_ESCORT"
+				}
+			}
+		}
+		round = yes
 	}
 	else_if = {
 		limit = {

@@ -7,6 +7,8 @@ TRY_INJECT:naval_mission_type_intercept = {
 
 TRY_INJECT:naval_mission_type_protect_supply = {
 	command_modifier = {
+		# Expose the active order without resolving mission types in early script values.
+		character_overhaul_supply_escort_add = 1
 		ship_detection_mult = 0.15
 		ship_screening_mult = 0.15
 	}

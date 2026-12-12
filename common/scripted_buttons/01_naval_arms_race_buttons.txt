@@ -15,36 +15,47 @@
 	cooldown = { days = 365 }
 
 	ai_chance = {
-		value = 10
-		if = {
-			limit = { is_at_war = yes }
-			add = 20
-		}
+		value = 0
 		if = {
 			limit = {
-				has_global_variable = mnms_active
-				OR = {
-					has_variable = mnms_fonop_alert_flag
-					AND = {
-						has_variable = mnms_contested_count
-						var:mnms_contested_count >= 1
-					}
-				}
-			}
-			add = 15
-		}
-		if = {
-			limit = {
-				OR = {
-					scaled_debt >= 0.25
-					AND = {
-						has_global_variable = nte_mod_loaded
+				exists = var:naval_arms_race_rival
+				in_default = no
+				scaled_debt < 0.35
+				NAND = {
+					has_global_variable = nte_mod_loaded
+					OR = {
 						has_variable = nte_global_over_limit_flag
-						NOT = { has_variable = nte_escalator_clause_active }
+						has_variable = nte_bilateral_over_limit_flag
+						has_variable = nte_country_holiday_accepted
+						has_variable = nte_isolated_sanction_flag
 					}
 				}
 			}
-			add = -10
+			if = {
+				limit = { scaled_debt < 0.25 }
+				add = 10
+			}
+			if = {
+				limit = { has_war_with = var:naval_arms_race_rival }
+				add = 20
+			}
+			# The control bonus applies only to our own waters challenged by the locked rival.
+			if = {
+				limit = {
+					has_global_variable = mnms_active
+					has_variable_list = mnms_owned_seas_list
+					any_in_list = {
+						variable = mnms_owned_seas_list
+						has_variable = mnms_owner
+						var:mnms_owner = prev
+						has_variable = mnms_top_challenger
+						var:mnms_top_challenger = prev.var:naval_arms_race_rival
+						has_variable = mnms_fonop_streak
+						var:mnms_fonop_streak >= 2
+					}
+				}
+				add = 15
+			}
 		}
 	}
 
@@ -121,7 +132,12 @@ naval_arms_race_diplomatic_inquiry_btn = {
 			add = 15
 		}
 		if = {
-			limit = { scaled_debt >= 0.25 }
+			limit = {
+				OR = {
+					in_default = yes
+					scaled_debt >= 0.25
+				}
+			}
 			add = 15
 		}
 		if = {
@@ -144,6 +160,15 @@ naval_arms_race_diplomatic_inquiry_btn = {
 				has_variable = gnl_participating_country
 			}
 			add = 15
+		}
+		# The negotiated settlement cannot fire while at war with the locked rival.
+		if = {
+			limit = { NOT = { exists = var:naval_arms_race_rival } }
+			value = 0
+		}
+		else_if = {
+			limit = { has_war_with = var:naval_arms_race_rival }
+			value = 0
 		}
 	}
 

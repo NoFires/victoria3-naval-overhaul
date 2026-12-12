@@ -13,7 +13,7 @@ import os
 import random
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -35,9 +35,9 @@ DEFAULT_NTE_DIR = Path(
 
 TOKEN_RE = re.compile(
     r'"(?:\\.|[^"\\])*"'
-    r'|<=|>=|!=|==|<|>|='
+    r'|<=|>=|!=|==|\?=|<|>|='
     r'|\{|\}'
-    r'|[^\s\{\}=<>!]+'
+    r'|[^\s\{\}=<>!?]+'
 )
 
 
@@ -107,7 +107,7 @@ def parse_clausewitz(text: str, vars_map: Optional[Dict[str, Any]] = None) -> Di
                 pos += 1
                 bare_list.append(parse_block())
                 continue
-            if pos + 1 < n and tokens[pos + 1] in ("=", "<", ">", "<=", ">=", "!=", "=="):
+            if pos + 1 < n and tokens[pos + 1] in ("=", "<", ">", "<=", ">=", "!=", "==", "?="):
                 key = _unquote(tok)
                 op = tokens[pos + 1]
                 pos += 2
@@ -361,6 +361,7 @@ class ShipSpec:
     vs_type_acc_mult: Dict[str, float] = field(default_factory=dict)
     vs_type_hull_mult: Dict[str, float] = field(default_factory=dict)
     selected_mods: Dict[str, str] = field(default_factory=dict)
+    ai_category: str = ""
 
 
 def _as_list(val: Any) -> List[Any]:
@@ -482,6 +483,7 @@ def build_ship_spec(
     return ShipSpec(
         ship_id=ship_id,
         group=str(ship_def.get("ship_group", "")),
+        ai_category=str(ship_def.get("ai_ship_category", "")),
         cost_progress=float(stats.get("ship_construction_progress_max_add", 5000.0)) * level_mult,
         hp_max=hp_max,
         crew_max=crew_max,
@@ -539,24 +541,65 @@ class CombatUnit:
         return self.alive and (self.crew / max(self.spec.crew_max, 1.0)) > 0.10
 
 
+DEFAULT_NO_COMMANDER_LIMIT = 20
+
+
+@dataclass(frozen=True)
+class BattleContext:
+    doctrine: str = ""
+    waters: str = ""  # home, offshore, or neither
+    in_range: bool = True
+    escorting: bool = False
+
+
+NEUTRAL_SIDES = (BattleContext(), BattleContext())
+
+
 def calc_naval_battle_size(
     own: List[ShipSpec],
     enemy: List[ShipSpec],
-    commander_limit: int = 100,
-    no_commander_limit: int = 10,
+    commander_limit: Optional[int] = 100,
+    no_commander_limit: int = DEFAULT_NO_COMMANDER_LIMIT,
+    context: BattleContext = BattleContext(),
 ) -> int:
-    """Matches zz_naval_overhaul_script_values.txt REPLACE:naval_battle_size."""
+    """Fleet vs fleet before sea presence. A zero or missing admiral uses the formation fallback."""
     if not own or not enemy:
         return 0
-    base_cap = min(len(own), max(no_commander_limit, int(commander_limit * 0.5)))
-    own_det = sum(s.detection for s in own) / len(own)
-    own_vis = max(sum(s.visibility for s in own) / len(own), 1.0)
-    ene_det = max(sum(s.detection for s in enemy) / len(enemy), 1.0)
-    ene_vis = sum(s.visibility for s in enemy) / len(enemy)
-    ratio = max(0.35, min(2.5, (own_det * ene_vis) / (ene_det * own_vis)))
-    recon_add = ratio * len(enemy) * 0.25
-    raw_total = int(round(base_cap + recon_add))
-    return min(len(own), commander_limit, max(1, raw_total))
+    if not commander_limit:
+        return min(len(own), no_commander_limit)
+    limit = max(no_commander_limit, commander_limit)
+    base = max(no_commander_limit, commander_limit * 0.5)
+    own_det = sum(s.detection for s in own)
+    own_vis = max(sum(s.visibility for s in own), 1.0)
+    ene_det = max(sum(s.detection for s in enemy), 1.0)
+    ene_vis = sum(s.visibility for s in enemy)
+    ratio = (own_det * ene_vis) / (ene_det * own_vis)
+    recon = max(0.65, min(1.50, 0.5 * ratio + 0.5))
+    size = 0.60 * len(own) + 0.40 * len(enemy)
+    bonus = 0.0
+    if context.doctrine == "professional_navy" and min(len(own), len(enemy)) >= 30:
+        capitals = sum(s.ai_category == "ai_ship_category_battle_line" for s in own)
+        screens = sum(s.ai_category == "ai_ship_category_screens" for s in own)
+        if min(capitals, screens) * 5 >= len(own):
+            bonus = 0.20
+    elif context.doctrine == "jeune_ecole" and context.waters == "home":
+        bonus = 0.16
+    elif context.doctrine == "diplomatic_navy" and context.waters == "offshore" and context.in_range:
+        bonus = 0.10
+    elif context.doctrine == "merchant_navy" and context.escorting:
+        bonus = 0.20
+    return min(len(own), limit, math.floor(base + size * 0.25 * recon + base * bonus + 0.5))
+
+
+def battle_sizes(
+    side_a: List[ShipSpec], side_b: List[ShipSpec], mil_def: Dict[str, Any], command_limits: Tuple[int, int],
+    contexts: Tuple[BattleContext, BattleContext] = NEUTRAL_SIDES,
+) -> Tuple[int, int]:
+    fallback = int(mil_def.get("MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER", DEFAULT_NO_COMMANDER_LIMIT))
+    return (
+        calc_naval_battle_size(side_a, side_b, command_limits[0], fallback, contexts[0]),
+        calc_naval_battle_size(side_b, side_a, command_limits[1], fallback, contexts[1]),
+    )
 
 
 def simulate_battle(
@@ -564,12 +607,12 @@ def simulate_battle(
     side_b: List[ShipSpec],
     defines: Dict[str, Dict[str, Any]],
     seed: int = 42,
+    command_limits: Tuple[int, int] = (100, 100),
+    contexts: Tuple[BattleContext, BattleContext] = NEUTRAL_SIDES,
 ) -> Dict[str, Any]:
     rng = random.Random(seed)
     mil_def = defines.get("NMilitary", {})
-    no_cmd_limit = int(mil_def.get("MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER", 10) or 10)
-    n_a = calc_naval_battle_size(side_a, side_b, commander_limit=100, no_commander_limit=no_cmd_limit)
-    n_b = calc_naval_battle_size(side_b, side_a, commander_limit=100, no_commander_limit=no_cmd_limit)
+    n_a, n_b = battle_sizes(side_a, side_b, mil_def, command_limits, contexts)
 
     w_min = float(mil_def.get("TARGETING_SHIP_WEIGHT_RANDOM_MIN", 0.01) or 0.01)
     w_max = float(mil_def.get("TARGETING_SHIP_WEIGHT_RANDOM_MAX", 1.0) or 1.0)
@@ -689,8 +732,16 @@ def simulate_battle(
     }
 
 
-def simulate_battle_avg(side_a: List[ShipSpec], side_b: List[ShipSpec], defines: Dict[str, Dict[str, Any]], runs: int = 40) -> Dict[str, float]:
-    res = [simulate_battle(side_a, side_b, defines, seed=100 + i) for i in range(runs)]
+def simulate_battle_avg(
+    side_a: List[ShipSpec],
+    side_b: List[ShipSpec],
+    defines: Dict[str, Dict[str, Any]],
+    runs: int = 40,
+    command_limits: Tuple[int, int] = (100, 100),
+    contexts: Tuple[BattleContext, BattleContext] = NEUTRAL_SIDES,
+) -> Dict[str, float]:
+    res = [simulate_battle(side_a, side_b, defines, seed=100 + i, command_limits=command_limits,
+                           contexts=contexts) for i in range(runs)]
     return {
         "n_a": res[0]["n_a"],
         "n_b": res[0]["n_b"],
@@ -935,7 +986,12 @@ def main() -> int:
     parser.add_argument("--nte-dir", type=Path, default=DEFAULT_NTE_DIR, help="Path to Naval Treaty Expanded directory")
     parser.add_argument("--no-kuromi", action="store_true", help="Disable loading Kuromi AI companion mod")
     parser.add_argument("--assert-mode", action="store_true", help="Run regression assertions and exit non-zero on failure")
+    parser.add_argument("--command-limits", type=int, nargs=2, metavar=("A", "B"), default=(100, 100),
+                        help="Admiral command limits for sides A and B (default 100 100, 0 = no admiral)")
     args = parser.parse_args()
+    if min(args.command_limits) < 0:
+        parser.error("--command-limits must be non-negative")
+    limits = tuple(args.command_limits)
 
     roots = []
     if args.vanilla_dir.exists():
@@ -987,6 +1043,7 @@ def main() -> int:
 
     # Validate modifiers against Vanilla 1.15.1 modifier_type_definitions & ban buggy ship_*_max_mult / negative HP add
     vanilla_mod_defs = load_vanilla_modifier_definitions(args.vanilla_dir)
+    local_mod_defs = load_vanilla_modifier_definitions(MOD_DIR)
     unknown_modifiers: List[str] = []
     banned_engine_modifiers: List[str] = []
     negative_hp_adds: List[str] = []
@@ -1001,7 +1058,7 @@ def main() -> int:
         for mk, mv in re.findall(r"^\s*((?:ship|country|building|character)_[a-z0-9_]+)\s*=\s*([^\s#]+)", ftxt, re.M):
             if mk == "ship_group" or mk.startswith(("ship_type_", "ship_mod_", "ship_group_", "ship_veterancy_")):
                 continue
-            if vanilla_mod_defs and mk not in vanilla_mod_defs:
+            if vanilla_mod_defs and mk not in vanilla_mod_defs and mk not in local_mod_defs:
                 unknown_modifiers.append(f"{fp.name}:{mk}")
             if mk in banned_max_mults:
                 banned_engine_modifiers.append(f"{fp.name}:{mk}={mv}")
@@ -1083,6 +1140,7 @@ def main() -> int:
     for k in mod_custom_mods.keys():
         required_loc_keys.extend([k, f"{k}_desc"])
     required_loc_keys.extend(["ship_mod_slot_hull", "ship_mod_slot_secondary", "ship_mod_slot_utility_4", "NAVAL_BATTLE_SIZE_RECON_ADVANTAGE"])
+    required_loc_keys.extend(f"NAVAL_BATTLE_SIZE_OVERHAUL_{name}" for name in ("LINE", "COAST", "OVERSEAS", "ESCORT"))
     required_loc_keys.extend(mod_static_mods.keys())
     for je_key in mod_jes.keys():
         required_loc_keys.extend([je_key, f"{je_key}_reason"])
@@ -1152,20 +1210,34 @@ def main() -> int:
             mods_sel.update(override_mods)
         return build_ship_spec(sid, sdef, ship_mods, mods_sel, mod_cost_factor)
 
+    reference = specs_default["ship_type_dreadnought"]
+    n_a, n_b = battle_sizes([reference] * 200, [reference] * 100, mil_def, limits)
+    print(f"[Deployment] 200 vs 100, equal recon, limits={limits}: n=({n_a},{n_b})")
+    doctrine_cases = (
+        (BattleContext("professional_navy"), 85),
+        (BattleContext("jeune_ecole", "home"), 83),
+        (BattleContext("diplomatic_navy", "offshore"), 80),
+        (BattleContext("merchant_navy", escorting=True), 85),
+    )
+    cruiser = specs_default["ship_type_light_cruiser"]
+    fleet = ([reference] * 3 + [cruiser] * 2) * 20
+    deployment = {c.doctrine: calc_naval_battle_size(fleet, fleet, context=c) for c, _ in doctrine_cases}
+    print(f"[Doctrine] 60 capital + 40 screens per side, command 100, matching conditions: {deployment}")
+
     dn_unscreened = [make_ship("ship_type_dreadnought") for _ in range(4)]
     sub_wolfpack = [make_ship("ship_type_submarine") for _ in range(10)]
-    r1 = simulate_battle_avg(dn_unscreened, sub_wolfpack, defines)
+    r1 = simulate_battle_avg(dn_unscreened, sub_wolfpack, defines, command_limits=limits)
     print(f"[Match 1] 4 Dreadnoughts vs 10 Submarines: n=({r1['n_a']},{r1['n_b']}) | sunk=({r1['avg_sunk_a']:.2f},{r1['avg_sunk_b']:.2f}) | Exchange(A->B)={r1['avg_exchange_a_to_b']:.2f}")
 
     dn_screened = [make_ship("ship_type_dreadnought") for _ in range(3)] + [
         make_ship("ship_type_destroyer", {"ship_mod_slot_utility_1": "utility_mod_sonar_suite"}) for _ in range(6)
     ]
-    r2 = simulate_battle_avg(dn_screened, sub_wolfpack, defines)
+    r2 = simulate_battle_avg(dn_screened, sub_wolfpack, defines, command_limits=limits)
     print(f"[Match 2] 3 Dreadnoughts + 6 Sonar DD vs 10 Submarines: n=({r2['n_a']},{r2['n_b']}) | sunk=({r2['avg_sunk_a']:.2f},{r2['avg_sunk_b']:.2f}) | Exchange(A->B)={r2['avg_exchange_a_to_b']:.2f}")
 
     cl_fleet = [make_ship("ship_type_light_cruiser") for _ in range(6)]
     tb_fleet = [make_ship("ship_type_torpedo_boat") for _ in range(12)]
-    r3 = simulate_battle_avg(cl_fleet, tb_fleet, defines)
+    r3 = simulate_battle_avg(cl_fleet, tb_fleet, defines, command_limits=limits)
     print(f"[Match 3] 6 Light Cruisers vs 12 Torpedo Boats: n=({r3['n_a']},{r3['n_b']}) | sunk=({r3['avg_sunk_a']:.2f},{r3['avg_sunk_b']:.2f}) | Exchange(A->B)={r3['avg_exchange_a_to_b']:.2f}")
 
     print("\n=== 3. Economy, Bombardment & NTE Tonnage ===")
@@ -1198,6 +1270,9 @@ def main() -> int:
 
     if args.assert_mode:
         failures: List[str] = []
+        for condition in ("owner ?= root", "owner?=root"):
+            if parse_clausewitz(condition) != {"owner": {"_op": "?=", "_val": "root"}}:
+                failures.append(f"Incorrect optional scope comparison: {condition}")
         if active_conflicts:
             failures.append(f"Full-file conflicts remain: {active_conflicts}")
         if warnings:
@@ -1253,6 +1328,56 @@ def main() -> int:
         negative_t = sorted(sid for sid, t in tonnage_by_id.items() if t < 0)
         if negative_t:
             failures.append(f"NTE tonnage negative for: {negative_t}")
+        # Small combat matches never reach the command cap or expose size inversions.
+        ship = replace(reference, detection=10, visibility=25)
+        for context, expected in doctrine_cases:
+            if deployment[context.doctrine] != expected:
+                failures.append(f"Incorrect deployment for {context.doctrine}: expected {expected}")
+            if calc_naval_battle_size(fleet, fleet, 0, context=context) != DEFAULT_NO_COMMANDER_LIMIT:
+                failures.append(f"{context.doctrine} bypassed the no-admiral limit")
+        for context in (BattleContext("jeune_ecole", "offshore"), BattleContext("diplomatic_navy", "home"),
+                        BattleContext("diplomatic_navy", "offshore", in_range=False), BattleContext("merchant_navy")):
+            if calc_naval_battle_size(fleet, fleet, context=context) != 75:
+                failures.append(f"Unexpected deployment bonus for {context}")
+        line = BattleContext("professional_navy")
+        for capitals in (0, 1, 19, 20, 60, 80, 81, 99, 100):
+            formation = [reference] * capitals + [cruiser] * (100 - capitals)
+            expected = 85 if 20 <= capitals <= 80 else 75
+            if calc_naval_battle_size(formation, formation, context=line) != expected:
+                failures.append(f"Incorrect battle line deployment with {capitals}% capital ships")
+        for substitute in ("ship_type_troop_ship", "ship_type_aircraft_carrier", "ship_type_destroyer"):
+            formation = [reference] * 60 + [specs_default[substitute]] * 40
+            if calc_naval_battle_size(formation, formation, context=line) != 75:
+                failures.append(f"{substitute} incorrectly counted as cruiser screens")
+        if calc_naval_battle_size(fleet, fleet[:20], context=line) != 67:
+            failures.append("Battle line bonus applied against a small squadron")
+        # Swap sides to check that the mixed fleet's advantage survives the attack order.
+        pure = [reference] * 100
+        mixed_first = simulate_battle_avg(fleet, pure, defines, runs=8, contexts=(line, line))
+        pure_first = simulate_battle_avg(pure, fleet, defines, runs=8, contexts=(line, line))
+        print(f"[Capital Fleet] 60 DN + 40 CL vs 100 DN, command 100: n=({mixed_first['n_a']},{mixed_first['n_b']})")
+        if not mixed_first["avg_exchange_a_to_b"] > 1 > pure_first["avg_exchange_a_to_b"]:
+            failures.append("Mixed capital fleet lost its exchange advantage after swapping sides")
+        custom = {"MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER": 12}
+        if battle_sizes([ship] * 40, [ship] * 40, custom, (0, 40)) != (12, 30):
+            failures.append("Battle size ignored the formation fallback or side-specific command limit")
+        for own, enemy, command, detection, expected in (
+            (200, 100, 100, 10, 90),
+            (100, 200, 100, 10, 85),
+            (100, 60, 100, 10, 71),
+            (100, 100, 100, 10, 75),
+            (80, 80, 100, 0, 63),
+            (120, 120, 100, 100, 95),
+            (100, 100, 100, 15, 81),
+            (150, 100, 100, 10, 83),
+            (40, 40, 40, 10, 30),
+            (40, 40, 10, 10, 20),
+            (40, 40, 0, 10, 20),
+            (0, 100, 100, 10, 0),
+        ):
+            actual = calc_naval_battle_size([replace(ship, detection=detection)] * own, [ship] * enemy, command)
+            if actual != expected:
+                failures.append(f"Battle size {own} vs {enemy}, command={command}, detection={detection}: {actual} != {expected}")
         if r1["avg_exchange_a_to_b"] >= 0.90:
             failures.append(f"Match 1 failed: unscreened DN vs Subs exchange={r1['avg_exchange_a_to_b']:.2f} (expected < 0.90)")
         if r2["avg_exchange_a_to_b"] <= 1.35:
