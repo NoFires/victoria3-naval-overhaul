@@ -3,7 +3,7 @@
   "id" : "iron_and_steam_naval_overhaul",
   "version" : "0.2.6",
   "supported_game_version" : "1.15.*",
-  "short_description" : "[Early Demo] Reworks naval detection & battle size scaling, expands the ship designer into a 10-slot system with anti-stacking tradeoffs, strengthens blockades/bombardment, and preserves INJECT/REPLACE mod compatibility.",
+  "short_description" : "Overhauls naval warfare with detection-based battle size, a 10-slot ship designer with real tradeoffs, stronger blockades and convoy raiding, smarter AI fleets, and seamless synergy with Naval Treaty Expanded and Mare Nostrum.",
   "tags" : [
     "Balance",
     "Gameplay",
