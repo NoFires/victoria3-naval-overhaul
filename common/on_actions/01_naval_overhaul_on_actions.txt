@@ -153,6 +153,7 @@ naval_overhaul_on_monthly_pulse_country = {
 			limit = {
 				var:overhaul_fleet_power >= 32000
 				NOT = { has_variable = nte_mothballed_fleet_flag }
+				NOT = { has_variable = nte_isolated_sanction_flag }
 				OR = {
 					NOT = { has_global_variable = mnms_active }
 					AND = {
@@ -174,6 +175,7 @@ naval_overhaul_on_monthly_pulse_country = {
 			limit = {
 				var:overhaul_fleet_power >= 15000
 				NOT = { has_variable = nte_mothballed_fleet_flag }
+				NOT = { has_variable = nte_isolated_sanction_flag }
 				OR = {
 					NOT = { has_global_variable = mnms_active }
 					AND = {
