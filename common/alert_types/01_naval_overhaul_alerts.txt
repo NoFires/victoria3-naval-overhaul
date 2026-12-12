@@ -1,0 +1,22 @@
+﻿# ==============================================================================
+# Iron & Steam Naval Overhaul - Top-Bar Strategic Alerts
+# Non-spammy: surfaces ONLY when trailing behind a locked Naval Arms Race rival.
+# ==============================================================================
+
+naval_overhaul_arms_race_trailing_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	open_panel = journal
+	type = important_action
+
+	valid = {
+		has_journal_entry = je_naval_arms_race
+		exists = var:naval_arms_race_rival
+		has_variable = overhaul_fleet_power
+		var:naval_arms_race_rival = {
+			is_country_alive = yes
+			has_variable = overhaul_fleet_power
+		}
+		var:overhaul_fleet_power < var:naval_arms_race_rival.var:overhaul_fleet_power
+	}
+}
