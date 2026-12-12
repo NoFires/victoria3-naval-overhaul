@@ -22,12 +22,12 @@
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
+				has_global_variable = mnms_active
 				OR = {
-					has_variable = msv_fonop_alert_flag
+					has_variable = mnms_fonop_alert_flag
 					AND = {
-						has_variable = msv_contested_count
-						var:msv_contested_count >= 1
+						has_variable = mnms_contested_count
+						var:mnms_contested_count >= 1
 					}
 				}
 			}
@@ -72,25 +72,25 @@
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
+				has_global_variable = mnms_active
 				has_variable = naval_arms_race_rival
 			}
-			custom_tooltip = naval_arms_race_emergency_msv_tt
+			custom_tooltip = naval_arms_race_emergency_mnms_tt
 			hidden_effect = {
 				save_temporary_scope_as = overhaul_race_actor
 				var:naval_arms_race_rival = { save_temporary_scope_as = overhaul_race_rival }
 				every_state_region = {
 					limit = {
 						is_state_region_land = no
-						has_variable = msv_owner
-						var:msv_owner ?= scope:overhaul_race_actor
-						has_variable = msv_top_challenger
-						var:msv_top_challenger ?= scope:overhaul_race_rival
+						has_variable = mnms_owner
+						var:mnms_owner ?= scope:overhaul_race_actor
+						has_variable = mnms_top_challenger
+						var:mnms_top_challenger ?= scope:overhaul_race_rival
 					}
-					change_variable = { name = msv_control add = 8 }
+					change_variable = { name = mnms_control add = 8 }
 					if = {
-						limit = { var:msv_control > 100 }
-						set_variable = { name = msv_control value = 100 }
+						limit = { var:mnms_control > 100 }
+						set_variable = { name = mnms_control value = 100 }
 					}
 				}
 			}
@@ -130,9 +130,9 @@ naval_arms_race_diplomatic_inquiry_btn = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_overextension
-				var:msv_overextension >= 2
+				has_global_variable = mnms_active
+				has_variable = mnms_overextension
+				var:mnms_overextension >= 2
 			}
 			add = 15
 		}
@@ -170,10 +170,10 @@ naval_arms_race_diplomatic_inquiry_btn = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
+				has_global_variable = mnms_active
 				has_variable = naval_arms_race_rival
 			}
-			custom_tooltip = naval_arms_race_detente_msv_tt
+			custom_tooltip = naval_arms_race_detente_mnms_tt
 			hidden_effect = {
 				save_temporary_scope_as = overhaul_race_actor
 				var:naval_arms_race_rival = { save_temporary_scope_as = overhaul_race_rival }
@@ -182,20 +182,20 @@ naval_arms_race_diplomatic_inquiry_btn = {
 						is_state_region_land = no
 						OR = {
 							AND = {
-								has_variable = msv_owner
-								var:msv_owner ?= scope:overhaul_race_actor
-								has_variable = msv_top_challenger
-								var:msv_top_challenger ?= scope:overhaul_race_rival
+								has_variable = mnms_owner
+								var:mnms_owner ?= scope:overhaul_race_actor
+								has_variable = mnms_top_challenger
+								var:mnms_top_challenger ?= scope:overhaul_race_rival
 							}
 							AND = {
-								has_variable = msv_owner
-								var:msv_owner ?= scope:overhaul_race_rival
-								has_variable = msv_top_challenger
-								var:msv_top_challenger ?= scope:overhaul_race_actor
+								has_variable = mnms_owner
+								var:mnms_owner ?= scope:overhaul_race_rival
+								has_variable = mnms_top_challenger
+								var:mnms_top_challenger ?= scope:overhaul_race_actor
 							}
 						}
 					}
-					set_variable = { name = msv_tension value = 0 }
+					set_variable = { name = mnms_tension value = 0 }
 				}
 			}
 		}

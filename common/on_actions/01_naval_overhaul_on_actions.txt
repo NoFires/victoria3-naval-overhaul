@@ -150,7 +150,19 @@ naval_overhaul_on_monthly_pulse_country = {
 			}
 		}
 		if = {
-			limit = { var:overhaul_fleet_power >= 32000 }
+			limit = {
+				var:overhaul_fleet_power >= 32000
+				NOT = { has_variable = nte_mothballed_fleet_flag }
+				OR = {
+					NOT = { has_global_variable = mnms_active }
+					AND = {
+						has_variable = mnms_owned_zone_count
+						var:mnms_owned_zone_count >= 3
+						has_variable = mnms_has_primary_artery
+						var:mnms_has_primary_artery >= 1
+					}
+				}
+			}
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_1 } remove_modifier = modifier_naval_hegemony_tier_1 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_2 } remove_modifier = modifier_naval_hegemony_tier_2 }
 			if = {
@@ -159,7 +171,17 @@ naval_overhaul_on_monthly_pulse_country = {
 			}
 		}
 		else_if = {
-			limit = { var:overhaul_fleet_power >= 15000 }
+			limit = {
+				var:overhaul_fleet_power >= 15000
+				NOT = { has_variable = nte_mothballed_fleet_flag }
+				OR = {
+					NOT = { has_global_variable = mnms_active }
+					AND = {
+						has_variable = mnms_owned_zone_count
+						var:mnms_owned_zone_count >= 1
+					}
+				}
+			}
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_1 } remove_modifier = modifier_naval_hegemony_tier_1 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_3 } remove_modifier = modifier_naval_hegemony_tier_3 }
 			if = {
@@ -184,9 +206,9 @@ naval_overhaul_on_monthly_pulse_country = {
 		# 3-Mod Soft-Compat Synergy (Mare Nostrum): Wartime Secured Primary Artery sustains fleet morale & readiness
 		if = {
 			limit = {
-				has_global_variable = msv_active
+				has_global_variable = mnms_active
 				is_at_war = yes
-				has_variable = msv_wartime_artery_secured
+				has_variable = mnms_wartime_artery_secured
 				NOT = { has_modifier = modifier_naval_victory_morale }
 			}
 			add_modifier = {

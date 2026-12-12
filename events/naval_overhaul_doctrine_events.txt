@@ -100,9 +100,9 @@ naval_overhaul.1 = {
 			base = 30
 			modifier = {
 				trigger = {
-					has_global_variable = msv_active
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 2
+					has_global_variable = mnms_active
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 2
 				}
 				add = 35
 			}
@@ -165,8 +165,8 @@ naval_overhaul.2 = {
 						is_at_war = yes
 						has_law_or_variant = law_type:law_professional_navy
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_fonop_alert_flag
+							has_global_variable = mnms_active
+							has_variable = mnms_fonop_alert_flag
 						}
 						AND = {
 							has_global_variable = nte_mod_loaded
@@ -269,9 +269,9 @@ naval_overhaul.4 = {
 			base = 55
 			modifier = {
 				trigger = {
-					has_global_variable = msv_active
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 2
+					has_global_variable = mnms_active
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 2
 				}
 				add = 35
 			}
@@ -348,9 +348,9 @@ naval_overhaul.5 = {
 				trigger = {
 					OR = {
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_owned_zone_count
-							var:msv_owned_zone_count >= 2
+							has_global_variable = mnms_active
+							has_variable = mnms_owned_zone_count
+							var:mnms_owned_zone_count >= 2
 						}
 						AND = {
 							has_global_variable = nte_mod_loaded
@@ -431,9 +431,9 @@ naval_overhaul.6 = {
 					OR = {
 						country_rank >= rank_value:great_power
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_owned_zone_count
-							var:msv_owned_zone_count >= 2
+							has_global_variable = mnms_active
+							has_variable = mnms_owned_zone_count
+							var:mnms_owned_zone_count >= 2
 						}
 					}
 				}

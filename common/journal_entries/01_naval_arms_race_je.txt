@@ -183,12 +183,12 @@
 			}
 			# 3-Mod Soft-Compat Synergy (Mare Nostrum): Maritime Sovereignty flashpoints ignite early Ironclad/Pre-Dreadnought arms races!
 			AND = {
-				has_global_variable = msv_active
+				has_global_variable = mnms_active
 				has_technology_researched = ironclad_tech
 				navy_size >= 35
 				OR = {
-					has_variable = msv_fonop_alert_flag
-					has_variable = msv_lost_zone_cd
+					has_variable = mnms_fonop_alert_flag
+					has_variable = mnms_lost_zone_cd
 				}
 			}
 		}
@@ -230,9 +230,9 @@
 		set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_last_fonop_rival
-				var:msv_last_fonop_rival ?= {
+				has_global_variable = mnms_active
+				has_variable = mnms_last_fonop_rival
+				var:mnms_last_fonop_rival ?= {
 					NOT = { this = root }
 					is_country_alive = yes
 					any_scope_state = { is_coastal = yes }
@@ -243,7 +243,7 @@
 					}
 				}
 			}
-			var:msv_last_fonop_rival = {
+			var:mnms_last_fonop_rival = {
 				set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
 				save_scope_as = arms_race_locked_rival
 				root = {
@@ -324,10 +324,10 @@
 			# 3-Mod Synergy (Mare Nostrum): consume Show of Force surge flag for decisive Arms Race momentum
 			if = {
 				limit = {
-					has_global_variable = msv_active
-					has_variable = msv_show_of_force_surge_flag
+					has_global_variable = mnms_active
+					has_variable = mnms_show_of_force_surge_flag
 				}
-				remove_variable = msv_show_of_force_surge_flag
+				remove_variable = mnms_show_of_force_surge_flag
 				je:je_naval_arms_race ?= {
 					add_progress = { value = 8 name = naval_arms_race_progress_bar }
 				}
@@ -410,8 +410,8 @@
 				days = 1095
 			}
 			if = {
-				limit = { has_global_variable = msv_active }
-				custom_tooltip = je_naval_arms_race_win_msv_tt
+				limit = { has_global_variable = mnms_active }
+				custom_tooltip = je_naval_arms_race_win_mnms_tt
 			}
 			if = {
 				limit = { has_global_variable = nte_mod_loaded }
@@ -444,28 +444,28 @@
 				value = 10
 			}
 			if = {
-				limit = { has_global_variable = msv_active }
-				custom_tooltip = je_naval_arms_race_detente_msv_tt
+				limit = { has_global_variable = mnms_active }
+				custom_tooltip = je_naval_arms_race_detente_mnms_tt
 				hidden_effect = {
 					every_state_region = {
 						limit = {
 							is_state_region_land = no
 							OR = {
 								AND = {
-									has_variable = msv_owner
-									var:msv_owner ?= scope:overhaul_detente_self
-									has_variable = msv_top_challenger
-									var:msv_top_challenger ?= scope:overhaul_detente_rival
+									has_variable = mnms_owner
+									var:mnms_owner ?= scope:overhaul_detente_self
+									has_variable = mnms_top_challenger
+									var:mnms_top_challenger ?= scope:overhaul_detente_rival
 								}
 								AND = {
-									has_variable = msv_owner
-									var:msv_owner ?= scope:overhaul_detente_rival
-									has_variable = msv_top_challenger
-									var:msv_top_challenger ?= scope:overhaul_detente_self
+									has_variable = mnms_owner
+									var:mnms_owner ?= scope:overhaul_detente_rival
+									has_variable = mnms_top_challenger
+									var:mnms_top_challenger ?= scope:overhaul_detente_self
 								}
 							}
 						}
-						set_variable = { name = msv_tension value = 0 }
+						set_variable = { name = mnms_tension value = 0 }
 					}
 				}
 			}
@@ -520,8 +520,8 @@
 				days = 1095
 			}
 			if = {
-				limit = { has_global_variable = msv_active }
-				custom_tooltip = je_naval_arms_race_lose_msv_tt
+				limit = { has_global_variable = mnms_active }
+				custom_tooltip = je_naval_arms_race_lose_mnms_tt
 			}
 			add_modifier = {
 				name = modifier_naval_arms_race_defeat

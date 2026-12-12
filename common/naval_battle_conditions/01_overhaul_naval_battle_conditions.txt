@@ -245,15 +245,15 @@ naval_condition_clear_horizon = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
+				has_global_variable = mnms_active
 				OR = {
 					scope:attacker = {
-						has_variable = msv_has_primary_artery
-						var:msv_has_primary_artery >= 1
+						has_variable = mnms_has_primary_artery
+						var:mnms_has_primary_artery >= 1
 					}
 					scope:defender = {
-						has_variable = msv_has_primary_artery
-						var:msv_has_primary_artery >= 1
+						has_variable = mnms_has_primary_artery
+						var:mnms_has_primary_artery >= 1
 					}
 				}
 			}

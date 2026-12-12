@@ -132,8 +132,8 @@ ship_mod_secondary_heavy_aa = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_fonop_alert_flag
+				has_global_variable = mnms_active
+				has_variable = mnms_fonop_alert_flag
 			}
 			multiply = 1.18
 		}
@@ -162,13 +162,13 @@ ship_mod_secondary_asw_depth_charges = {
 		multiply = ship_mod_coastal_defence_doctrine
 		if = {
 			limit = {
-				has_global_variable = msv_active
+				has_global_variable = mnms_active
 				OR = {
 					AND = {
-						has_variable = msv_owned_zone_count
-						var:msv_owned_zone_count >= 2
+						has_variable = mnms_owned_zone_count
+						var:mnms_owned_zone_count >= 2
 					}
-					has_variable = msv_fonop_alert_flag
+					has_variable = mnms_fonop_alert_flag
 				}
 			}
 			multiply = 1.30
@@ -212,8 +212,8 @@ ship_mod_secondary_dual_purpose = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_fonop_alert_flag
+				has_global_variable = mnms_active
+				has_variable = mnms_fonop_alert_flag
 			}
 			multiply = 1.18
 		}

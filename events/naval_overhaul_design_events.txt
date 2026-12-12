@@ -87,9 +87,9 @@ naval_overhaul.11 = {
 			}
 			modifier = {
 				trigger = {
-					has_global_variable = msv_active
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 2
+					has_global_variable = mnms_active
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 2
 				}
 				add = 25
 			}
@@ -245,9 +245,9 @@ naval_overhaul.14 = {
 				has_ship_outside_max_port_distance = yes
 			}
 			AND = {
-				has_global_variable = msv_active
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 2
+				has_global_variable = mnms_active
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 2
 			}
 		}
 		NOT = { has_variable = naval_overhaul_endurance_crisis_cd }
@@ -304,9 +304,9 @@ naval_overhaul.15 = {
 		OR = {
 			navy_size >= 50
 			AND = {
-				has_global_variable = msv_active
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 1
+				has_global_variable = mnms_active
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 1
 			}
 			has_variable = gnl_participating_country
 		}
@@ -337,9 +337,9 @@ naval_overhaul.15 = {
 			base = 45
 			modifier = {
 				trigger = {
-					has_global_variable = msv_active
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 2
+					has_global_variable = mnms_active
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 2
 				}
 				add = 25
 			}

@@ -572,7 +572,7 @@ types ship_designer_popup_types
 	}
 
 	# Live single-ship Blue-Water Sea-Control rating inline value (standalone Overhaul helper; only shown when Mare Nostrum is loaded)
-	type overhaul_ship_template_msv_power_inline = flowcontainer {
+	type overhaul_ship_template_mnms_power_inline = flowcontainer {
 		ignoreinvisible = yes
 
 		# Exempt / Non-Sovereignty hulls (coastal defense, monitor, submarine, supply, troopships)
@@ -580,7 +580,7 @@ types ship_designer_popup_types
 			visible = "[Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_supply_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self), ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self))))))]"
 			autoresize = yes
 			align = nobaseline
-			text = "overhaul_msv_pwr_inline_exempt"
+			text = "overhaul_mnms_pwr_inline_exempt"
 		}
 
 		# Blue-Water Capital Ships
@@ -588,7 +588,7 @@ types ship_designer_popup_types
 			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self))))]"
 			autoresize = yes
 			align = nobaseline
-			text = "overhaul_msv_pwr_inline_capital"
+			text = "overhaul_mnms_pwr_inline_capital"
 		}
 
 		# Blue-Water Combat Cruisers & Carriers
@@ -596,7 +596,7 @@ types ship_designer_popup_types
 			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self))))]"
 			autoresize = yes
 			align = nobaseline
-			text = "overhaul_msv_pwr_inline_cruiser"
+			text = "overhaul_mnms_pwr_inline_cruiser"
 		}
 
 		# Screening Escorts (Destroyers & Torpedo Boats)
@@ -604,11 +604,11 @@ types ship_designer_popup_types
 			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self)))]"
 			autoresize = yes
 			align = nobaseline
-			text = "overhaul_msv_pwr_inline_screen"
+			text = "overhaul_mnms_pwr_inline_screen"
 		}
 	}
 
-	type overhaul_fancy_tooltip_msv_ref = FancyTooltipWidgetType {
+	type overhaul_fancy_tooltip_mnms_ref = FancyTooltipWidgetType {
 		blockoverride "text" {}
 
 		blockoverride "color" {
@@ -620,11 +620,11 @@ types ship_designer_popup_types
 		}
 
 		blockoverride "name" {
-			text = "overhaul_msv_ref_title"
+			text = "overhaul_mnms_ref_title"
 		}
 
 		blockoverride "type" {
-			text = "overhaul_msv_ref_type"
+			text = "overhaul_mnms_ref_type"
 		}
 
 		blockoverride "tooltip_content_after" {
@@ -639,16 +639,16 @@ types ship_designer_popup_types
 						align = left|nobaseline
 						elide = right
 						using = tooltip_font
-						text = "overhaul_msv_ref_header"
+						text = "overhaul_mnms_ref_header"
 					}
-					overhaul_ship_template_msv_power_inline = {}
+					overhaul_ship_template_mnms_power_inline = {}
 				}
 			}
 
 			# Exempt / non-sovereignty hull notice
 			custom_tooltip_textbox_fixed_width = {
 				visible = "[Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_supply_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self), ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self))))))]"
-				text = "overhaul_msv_ref_exempt_notice"
+				text = "overhaul_mnms_ref_exempt_notice"
 			}
 
 			# Capital Ship breakdown
@@ -670,13 +670,13 @@ types ship_designer_popup_types
 							align = left|nobaseline
 							elide = right
 							using = tooltip_font
-							text = "overhaul_msv_ref_proj_l"
+							text = "overhaul_mnms_ref_proj_l"
 						}
 						textbox = {
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
-							text = "overhaul_msv_ref_proj_cap_r"
+							text = "overhaul_mnms_ref_proj_cap_r"
 						}
 					}
 				}
@@ -690,13 +690,13 @@ types ship_designer_popup_types
 							align = left|nobaseline
 							elide = right
 							using = tooltip_font
-							text = "overhaul_msv_ref_armor_l"
+							text = "overhaul_mnms_ref_armor_l"
 						}
 						textbox = {
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
-							text = "overhaul_msv_ref_armor_cap_r"
+							text = "overhaul_mnms_ref_armor_cap_r"
 						}
 					}
 				}
@@ -710,13 +710,13 @@ types ship_designer_popup_types
 							align = left|nobaseline
 							elide = right
 							using = tooltip_font
-							text = "overhaul_msv_ref_hp_l"
+							text = "overhaul_mnms_ref_hp_l"
 						}
 						textbox = {
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
-							text = "overhaul_msv_ref_hp_cap_r"
+							text = "overhaul_mnms_ref_hp_cap_r"
 						}
 					}
 				}
@@ -730,13 +730,13 @@ types ship_designer_popup_types
 							align = left|nobaseline
 							elide = right
 							using = tooltip_font
-							text = "overhaul_msv_ref_refit_l"
+							text = "overhaul_mnms_ref_refit_l"
 						}
 						textbox = {
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
-							text = "overhaul_msv_ref_refit_cap_r"
+							text = "overhaul_mnms_ref_refit_cap_r"
 						}
 					}
 				}
@@ -761,13 +761,13 @@ types ship_designer_popup_types
 							align = left|nobaseline
 							elide = right
 							using = tooltip_font
-							text = "overhaul_msv_ref_proj_cru_l"
+							text = "overhaul_mnms_ref_proj_cru_l"
 						}
 						textbox = {
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
-							text = "overhaul_msv_ref_proj_cru_r"
+							text = "overhaul_mnms_ref_proj_cru_r"
 						}
 					}
 				}
@@ -781,13 +781,13 @@ types ship_designer_popup_types
 							align = left|nobaseline
 							elide = right
 							using = tooltip_font
-							text = "overhaul_msv_ref_speed_l"
+							text = "overhaul_mnms_ref_speed_l"
 						}
 						textbox = {
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
-							text = "overhaul_msv_ref_speed_cru_r"
+							text = "overhaul_mnms_ref_speed_cru_r"
 						}
 					}
 				}
@@ -801,13 +801,13 @@ types ship_designer_popup_types
 							align = left|nobaseline
 							elide = right
 							using = tooltip_font
-							text = "overhaul_msv_ref_armor_l"
+							text = "overhaul_mnms_ref_armor_l"
 						}
 						textbox = {
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
-							text = "overhaul_msv_ref_armor_cru_r"
+							text = "overhaul_mnms_ref_armor_cru_r"
 						}
 					}
 				}
@@ -821,13 +821,13 @@ types ship_designer_popup_types
 							align = left|nobaseline
 							elide = right
 							using = tooltip_font
-							text = "overhaul_msv_ref_refit_l"
+							text = "overhaul_mnms_ref_refit_l"
 						}
 						textbox = {
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
-							text = "overhaul_msv_ref_refit_cru_r"
+							text = "overhaul_mnms_ref_refit_cru_r"
 						}
 					}
 				}
@@ -836,7 +836,7 @@ types ship_designer_popup_types
 			# Screening Escort notice
 			custom_tooltip_textbox_fixed_width = {
 				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self)))]"
-				text = "overhaul_msv_ref_screen_notice"
+				text = "overhaul_mnms_ref_screen_notice"
 			}
 
 			# Fleet-Level Reconnaissance, Screening & Flagship Multipliers
@@ -848,20 +848,20 @@ types ship_designer_popup_types
 				margin_top = 4
 
 				custom_tooltip_textbox_fixed_width = {
-					text = "overhaul_msv_ref_sec_fleet"
+					text = "overhaul_mnms_ref_sec_fleet"
 				}
 				custom_tooltip_textbox_fixed_width = {
-					text = "overhaul_msv_ref_recon_screen"
+					text = "overhaul_mnms_ref_recon_screen"
 				}
 				custom_tooltip_textbox_fixed_width = {
-					text = "overhaul_msv_ref_fleet_rules"
+					text = "overhaul_mnms_ref_fleet_rules"
 				}
 			}
 
 			custom_tooltip_textbox_fixed_width = {
 				margin_top = 8
 				default_format = "#lore"
-				text = "overhaul_msv_ref_footer"
+				text = "overhaul_mnms_ref_footer"
 			}
 		}
 	}
@@ -1804,10 +1804,10 @@ types ship_designer_popup_types
 			parentanchor = left
 			size = { 300 36 }
 			datacontext = "[ShipDesignerPopup.GetTemplate]"
-			visible = "[GetGlobalVariable('msv_active').IsSet]"
+			visible = "[GetGlobalVariable('mnms_active').IsSet]"
 			using = tooltip_se
 			tooltipwidget = {
-				overhaul_fancy_tooltip_msv_ref = {}
+				overhaul_fancy_tooltip_mnms_ref = {}
 			}
 
 			hbox = {
@@ -1823,7 +1823,7 @@ types ship_designer_popup_types
 						texture = "gfx/interface/icons/military_icons/navy_icons/flagship.dds"
 					}
 
-					overhaul_ship_template_msv_power_inline = {}
+					overhaul_ship_template_mnms_power_inline = {}
 				}
 
 				textbox = {
@@ -1831,7 +1831,7 @@ types ship_designer_popup_types
 					layoutpolicy_vertical = expanding
 					align = nobaseline
 					using = elide_fontsize_min
-					text = "overhaul_msv_ref_label"
+					text = "overhaul_mnms_ref_label"
 				}
 			}
 

@@ -258,7 +258,7 @@ widget = {
 	size = { 0 0 }
 }
 
-# Naval Arms Race head-to-head rivalry banner (own ruler vs rival ruler with bespoke drydock art & MSV synergy pill)
+# Naval Arms Race head-to-head rivalry banner (own ruler vs rival ruler with bespoke drydock art & Mare Nostrum synergy pill)
 widget = {
 	name = "widget_overhaul_arms_race_rivalry"
 	size = { 510 236 }
@@ -285,7 +285,7 @@ widget = {
 
 	# Optional 3-Mod Synergy Pill (NTE Escalator Safeguard / Mare Nostrum Primary Artery / Contested Waters)
 	flowcontainer = {
-		visible = "[Or(And(GetGlobalVariable('nte_mod_loaded').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_escalator_clause_active').IsSet), And(GetGlobalVariable('msv_active').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_has_primary_artery').GetValue, '(CFixedPoint)1'), JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet)))]"
+		visible = "[Or(And(GetGlobalVariable('nte_mod_loaded').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_escalator_clause_active').IsSet), And(GetGlobalVariable('mnms_active').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_has_primary_artery').GetValue, '(CFixedPoint)1'), JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet)))]"
 		parentanchor = top|hcenter
 		position = { 0 6 }
 		spacing = 5
@@ -305,19 +305,19 @@ widget = {
 		}
 
 		textbox = {
-			visible = "[And(Not(And(GetGlobalVariable('nte_mod_loaded').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_escalator_clause_active').IsSet)), And(GetGlobalVariable('msv_active').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_has_primary_artery').GetValue, '(CFixedPoint)1'), Not(JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet))))]"
+			visible = "[And(Not(And(GetGlobalVariable('nte_mod_loaded').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_escalator_clause_active').IsSet)), And(GetGlobalVariable('mnms_active').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_has_primary_artery').GetValue, '(CFixedPoint)1'), Not(JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet))))]"
 			autoresize = yes
 			align = center|nobaseline
 			fontsize = 13
-			text = "overhaul_race_msv_artery_pill"
+			text = "overhaul_race_mnms_artery_pill"
 		}
 
 		textbox = {
-			visible = "[And(Not(And(GetGlobalVariable('nte_mod_loaded').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_escalator_clause_active').IsSet)), And(GetGlobalVariable('msv_active').IsSet, JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet))]"
+			visible = "[And(Not(And(GetGlobalVariable('nte_mod_loaded').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_escalator_clause_active').IsSet)), And(GetGlobalVariable('mnms_active').IsSet, JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet))]"
 			autoresize = yes
 			align = center|nobaseline
 			fontsize = 13
-			text = "overhaul_race_msv_contested_pill"
+			text = "overhaul_race_mnms_contested_pill"
 		}
 	}
 
