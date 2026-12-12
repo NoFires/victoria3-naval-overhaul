@@ -151,6 +151,14 @@ naval_condition_subsurface_ambush = {
 			}
 			multiply = 0.5
 		}
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				scope:attacker = { has_variable = nte_submarine_protocol_active }
+				scope:defender = { has_variable = nte_submarine_protocol_active }
+			}
+			multiply = 0.40
+		}
 	}
 
 	period = {
@@ -234,6 +242,22 @@ naval_condition_clear_horizon = {
 				}
 			}
 			multiply = 4
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				OR = {
+					scope:attacker = {
+						has_variable = msv_has_primary_artery
+						var:msv_has_primary_artery >= 1
+					}
+					scope:defender = {
+						has_variable = msv_has_primary_artery
+						var:msv_has_primary_artery >= 1
+					}
+				}
+			}
+			multiply = 1.25
 		}
 	}
 
