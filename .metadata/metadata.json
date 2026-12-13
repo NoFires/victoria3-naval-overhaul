@@ -1,7 +1,7 @@
 {
   "name" : "Iron & Steam: Naval Overhaul",
   "id" : "iron_and_steam_naval_overhaul",
-  "version" : "0.2.9",
+  "version" : "0.2.10",
   "supported_game_version" : "1.15.*",
   "short_description" : "Naval warfare overhaul for Victoria 3: detection-based battle size, a 10-slot ship designer with tradeoffs, stronger blockades and bombardment, updated naval AI, and optional integration with Naval Treaty Expanded and Mare Nostrum.",
   "tags" : [

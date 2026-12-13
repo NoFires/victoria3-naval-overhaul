@@ -2,6 +2,16 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.10] - 2026-12-13
+
+### Changed
+- Major naval powers now favor projecting their main battle fleets in home waters during peacetime while deploying lighter squadrons to overseas stations.
+- Over-limit or sanctioned AI navies now halt new treaty-counted capital ship, carrier, and cruiser construction in peacetime, synchronized with Naval Treaty Expanded in any load order, with carrier construction weights aligned across naval doctrines.
+- Polished English and Chinese naval terminology across events, ship modifications, and fleet supply tooltips, refined six Chinese ship class names, and refreshed the Victorian cover artwork.
+
+### Fixed
+- Fixed edge-case rival and sea-zone checks in Naval Arms Race journal directives when a rival or claim changes.
+
 ## [v0.2.9] - 2026-12-13
 
 ### Changed

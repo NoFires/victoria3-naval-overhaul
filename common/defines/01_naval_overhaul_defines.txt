@@ -32,8 +32,12 @@ NEconomy = {
 }
 
 NAI = {
-	# Prefer the home HQ modestly, but concentrate against actual blockades and invasions.
-	FLEET_SEA_PROVINCE_HOME_HQ_SCORE = 0.60				# Vanilla: 0.50
+	# Strongly anchor Home Fleets to home-adjacent sea nodes so main battle fleets project power
+	# and defend home waters (compensating for project_power's 0.25x ai_distance_penalty_multiplier)
+	# while NODE_STACKING_PENALTY_MULT fans secondary and light squadrons across overseas stations.
+	FLEET_SEA_PROVINCE_HOME_HQ_SCORE = 3.50				# Vanilla: 0.50
+	FLEET_SEA_PROVINCE_DISTANCE_SCORE = 5.00			# Vanilla: 1.00 (effective 1.25x on project_power after 0.25x mult)
+	FLEET_SEA_PROVINCE_DISTANCE_SCORE_MAX_DISTANCE = 3500	# Vanilla: 5000
 	DEFEND_COAST_SCORE_MULT = 6							# Vanilla: 4
 	NODE_STACKING_PENALTY_MULT = 4						# Vanilla: 5
 

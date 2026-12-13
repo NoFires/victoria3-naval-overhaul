@@ -47,9 +47,9 @@
 					any_in_list = {
 						variable = mnms_owned_seas_list
 						has_variable = mnms_owner
-						var:mnms_owner = prev
+						var:mnms_owner ?= prev
 						has_variable = mnms_top_challenger
-						var:mnms_top_challenger = prev.var:naval_arms_race_rival
+						var:mnms_top_challenger ?= prev.var:naval_arms_race_rival
 						has_variable = mnms_fonop_streak
 						var:mnms_fonop_streak >= 2
 					}

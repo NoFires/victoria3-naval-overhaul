@@ -195,10 +195,13 @@ INJECT:ai_strategy_default = {
 						OR = {
 							has_variable = nte_global_over_limit_flag
 							has_variable = nte_bilateral_over_limit_flag
-							has_variable = nte_country_holiday_accepted
 							has_variable = nte_isolated_sanction_flag
 						}
 					}
+					multiply = 0
+				}
+				else_if = {
+					limit = { has_variable = nte_country_holiday_accepted }
 					multiply = 0.15
 					min = 0
 				}
@@ -240,6 +243,19 @@ INJECT:ai_strategy_default = {
 				}
 				subtract = 10
 				min = 0
+			}
+			# 3-Mod Soft-Compat (NTE): Halt treaty-counted monitors & coastal defense ships when over cap or isolated at peace
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					is_at_war = no
+					OR = {
+						has_variable = nte_global_over_limit_flag
+						has_variable = nte_bilateral_over_limit_flag
+						has_variable = nte_isolated_sanction_flag
+					}
+				}
+				multiply = 0
 			}
 		}
 		ai_ship_category_screens = {
@@ -311,7 +327,7 @@ INJECT:ai_strategy_default = {
 				add = 8
 			}
 
-			# 3-Mod Soft-Compat (NTE): Screen tonnage throttling & Naval Holiday cruiser pivot
+			# 3-Mod Soft-Compat (NTE): Halt treaty-counted cruisers/frigates when over cap or isolated; preserve Naval Holiday cruiser pivot
 			if = {
 				limit = { has_global_variable = nte_mod_loaded }
 				if = {
@@ -323,8 +339,7 @@ INJECT:ai_strategy_default = {
 							has_variable = nte_isolated_sanction_flag
 						}
 					}
-					multiply = 0.65
-					min = 0
+					multiply = 0
 				}
 				else_if = {
 					limit = {
@@ -481,9 +496,12 @@ INJECT:ai_strategy_default = {
 					limit = { has_law_or_variant = law_type:law_merchant_navy }
 					add = 6
 				}
+				else = {
+					add = 5
+				}
 			}
 
-			# 3-Mod Soft-Compat (NTE): Carriers count as heavy treaty tonnage; throttle when near/over limit or isolated
+			# 3-Mod Soft-Compat (NTE): Carriers count as heavy treaty tonnage; halt when over cap or isolated, throttle under holidays/near-limit
 			if = {
 				limit = {
 					has_global_variable = nte_mod_loaded
@@ -494,10 +512,13 @@ INJECT:ai_strategy_default = {
 						OR = {
 							has_variable = nte_global_over_limit_flag
 							has_variable = nte_bilateral_over_limit_flag
-							has_variable = nte_country_holiday_accepted
 							has_variable = nte_isolated_sanction_flag
 						}
 					}
+					multiply = 0
+				}
+				else_if = {
+					limit = { has_variable = nte_country_holiday_accepted }
 					multiply = 0.15
 					min = 0
 				}
