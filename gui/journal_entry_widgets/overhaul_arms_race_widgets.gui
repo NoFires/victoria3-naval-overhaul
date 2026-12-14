@@ -166,7 +166,7 @@ types overhaul_arms_race_widget_types
 					fontsize = 15
 				}
 				blockoverride "text" {
-					raw_text = "#b [ScriptedButton.GetName]#!"
+					raw_text = "#bold [ScriptedButton.GetName]#!"
 				}
 			}
 
@@ -186,7 +186,7 @@ types overhaul_arms_race_widget_types
 						modify_texture = {
 							spriteType = Corneredstretched
 							spriteborder = { 0 0 }
-							color = { 0.42 0.42 0.42 1.0 }
+							color = { 0.36 0.36 0.36 1.0 }
 							blend_mode = multiply
 							texture = "gfx/interface/backgrounds/white.dds"
 						}
@@ -302,6 +302,7 @@ widget = {
 			align = center|nobaseline
 			fontsize = 13
 			text = "overhaul_race_nte_escalator_pill"
+			tooltip = "overhaul_race_nte_escalator_pill_tt"
 		}
 
 		textbox = {

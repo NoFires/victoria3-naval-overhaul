@@ -612,7 +612,7 @@ types ship_designer_popup_types
 		blockoverride "text" {}
 
 		blockoverride "color" {
-			color = { 0.22 0.44 0.56 1 }
+			color = { 0.28 0.44 0.58 1 }
 		}
 
 		blockoverride "icon_texture" {

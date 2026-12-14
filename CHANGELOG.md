@@ -2,6 +2,15 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.2.11] - 2026-12-15
+
+### Changed
+- Added an explicit hover tooltip to the Escalator Safeguard badge inside the Naval Arms Race widget showing the active +20% legal tonnage ceiling, and aligned Ship Designer and Arms Race UI styling.
+- Refined English and Chinese localization across supply-ship cap and arms-race tooltips.
+
+### Fixed
+- Hardened observer-mode state handling and numeric alignment on the Supply Ship Cap construction-panel control.
+
 ## [v0.2.10] - 2026-12-13
 
 ### Changed

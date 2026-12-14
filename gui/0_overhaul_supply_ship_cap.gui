@@ -37,7 +37,7 @@ types overhaul_construction_panel_ships
 				using = check_button
 				size = { 26 26 }
 				enabled = "[Not(GetMetaPlayer.IsObserver)]"
-				checked = "[Or(GetMetaPlayer.IsObserver, GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet)]"
+				checked = "[And(Not(GetMetaPlayer.IsObserver), Or(GetMetaPlayer.IsObserver, GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet))]"
 				onclick = "[GetScriptedGui('overhaul_supply_cap_toggle_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
 				tooltip = "OVERHAUL_SUPPLY_CAP_TOGGLE_TT"
 			}
@@ -162,7 +162,7 @@ types overhaul_construction_panel_ships
 						parentanchor = center
 						max_width = 86
 						autoresize = yes
-						align = hcenter|nobaseline
+						align = right|nobaseline
 						using = elide_fontsize_min
 						text = "OVERHAUL_SUPPLY_CAP_VALUE_SET"
 					}
@@ -172,7 +172,7 @@ types overhaul_construction_panel_ships
 						parentanchor = center
 						max_width = 86
 						autoresize = yes
-						align = hcenter|nobaseline
+						align = right|nobaseline
 						using = elide_fontsize_min
 						text = "OVERHAUL_SUPPLY_CAP_VALUE_UNSET"
 					}
@@ -259,7 +259,7 @@ types overhaul_construction_panel_ships
 					icon = {
 						texture = "[BuildingType.GetIcon]"
 						enabled = no
-						size = { 100 100 }
+						size = { 90 90 }
 						position = { 7 0 }
 						parentanchor = vcenter
 					}
