@@ -423,6 +423,15 @@ ship_mod_budget_low_mult = {
 	}
 }
 
+# The designer can evaluate laws on the owner before a ship exists.
+overhaul_design_cruiser_rate = {
+	value = 1
+	if = {
+		limit = { has_law_or_variant = law_type:law_jeune_ecole }
+		value = 0.72
+	}
+}
+
 # Combat fleet power projection excluding unarmed logistics/troop transports (country scope)
 overhaul_combat_fleet_power = {
 	value = 0
@@ -440,157 +449,157 @@ overhaul_combat_fleet_power = {
 }
 
 # =============================================================================
-# AI Supply Ship Logistics Model (1.5x combined Army + Trade + Fleet/Supply demand)
+# Supply planning. Estimates use equivalent base (500 capacity) hulls.
 # =============================================================================
 
-# Army overseas/amphibious logistics baseline (country scope)
-overhaul_ai_army_supply_demand = {
+# Do not use AI population/rank ambitions for player fleets or let support hulls
+# feed back into their own build target.
+overhaul_supply_combat_hulls = {
 	value = 0
-	if = {
+	every_scope_ship = {
 		limit = {
-			any_scope_state = { is_coastal = yes }
-		}
-		# Coastal/amphibious baseline scaled to standing army (capped so continental armies do not over-spam)
-		add = {
-			value = army_size
-			multiply = 2
-			max = 300
-		}
-		# Overseas expeditionary & colonial empire army projection demand
-		if = {
-			limit = {
-				OR = {
-					cached_ai_unincorporated_coastal_population >= 500000
-					cached_ai_overseas_subject_population >= 1000000
-					has_strategy = ai_strategy_colonial_expansion
-					has_strategy = ai_strategy_economic_imperialism
-				}
-			}
-			add = {
-				value = army_size
-				multiply = 3
-				max = 600
+			NOR = {
+				is_ship_type = ship_type:ship_type_supply_ship
+				is_ship_type = ship_type:ship_type_early_troop_ship
+				is_ship_type = ship_type:ship_type_troop_ship
 			}
 		}
-		if = {
-			limit = { cached_ai_overseas_subject_population > 0 }
-			add = {
-				value = cached_ai_overseas_subject_population
-				divide = 500000
-				max = 300
-			}
-		}
+		add = 1
 	}
 }
 
-# Country-owned maritime trade & port network escort/supply-line baseline (country scope)
+# Vanilla ai_strategy_default wants 20 per planned naval unit. Strip the reserve
+# here so the common 50% buffer below is applied only once.
+overhaul_ai_fleet_supply_demand = {
+	value = overhaul_supply_combat_hulls
+	if = {
+		limit = { is_player = no }
+		min = wanted_navy_size_script_value
+	}
+	multiply = 20
+	divide = 1.5
+}
+
+# Pre-position for marines or one tenth of an overseas power's standing army.
+# Actual deployments can exceed this budget, even for countries without colonies.
+overhaul_ai_army_supply_demand = {
+	value = total_marine_capacity
+	if = {
+		limit = {
+			OR = {
+				cached_ai_unincorporated_coastal_population >= 500000
+				cached_ai_overseas_subject_population >= 1000000
+			}
+		}
+		min = { value = army_size multiply = 0.10 }
+	}
+	max = { value = army_size max = 100 }
+	multiply = 2
+}
+
+# Trade is an escort contingency, not a direct consumer of supply ships.
+# Each coastal trade level needs a matching port level, up to 60 pairs.
 overhaul_ai_trade_supply_demand = {
 	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_trade_center state = { is_coastal = yes } }
+		add = this.level
+	}
+	max = {
+		value = 0
+		every_scope_building = {
+			limit = { is_building_type = building_port }
+			add = this.level
+		}
+		max = 60
+	}
+}
+
+# MNMS waters proxy patrol reach. The first region is already covered and
+# at most five additional regions are costed at the actual mission rate.
+overhaul_ai_patrol_supply_demand = {
+	value = 0
 	if = {
 		limit = {
-			any_scope_state = { is_coastal = yes }
+			has_global_variable = mnms_active
+			has_variable = mnms_owned_zone_count
+			var:mnms_owned_zone_count >= 2
 		}
-		add = {
-			value = 0
-			every_scope_building = {
-				limit = { is_building_type = building_port }
-				add = this.level
-			}
-			multiply = 6
-			max = 600
-		}
-		add = {
-			value = 0
-			every_scope_building = {
-				limit = { is_building_type = building_trade_center }
-				add = this.level
-			}
-			multiply = 3
-			max = 600
+		value = var:mnms_owned_zone_count
+		subtract = 1
+		max = 5
+		multiply = {
+			value = overhaul_ai_fleet_supply_demand
+			multiply = define:NMilitary|NAVAL_MISSION_SUPPLY_COST_FACTOR_SCALING
 		}
 	}
 }
 
-# Standing & planned naval fleet supply baseline (country scope)
-overhaul_ai_fleet_supply_demand = {
-	value = wanted_navy_size_script_value
-	min = navy_size
-	multiply = 12
-}
-
-# Live supply ships currently assigned across all active fleets & overseas armies (country scope)
 overhaul_ai_assigned_supply_demand = {
 	value = 0
-	every_military_formation = {
-		add = num_assigned_supply_ships
-	}
+	every_military_formation = { add = num_assigned_supply_ships }
 }
 
-# Mirrors per-supply-ship carry capacity multiplier from vanilla + Overhaul logistics techs
-# (1.00x base up to 2.80x at full Era 5) so AI builds correspondingly fewer hulls as tech advances.
+# Read the effective modifier, including vanilla and any active tech overlays.
 overhaul_ai_supply_ship_capacity_mult = {
-	value = 1.0
-	if = {
-		limit = { has_technology_researched = logistics }
-		add = 0.15
+	value = 1
+	add = modifier:ship_ship_type_supply_ship_supply_capacity_mult
+	min = 0.1
+}
+
+# GUI requirements are already counts of today's ships. Compare AFTER capacity
+# conversion, branch by branch, so idle fleet reserves cannot mask an expedition.
+overhaul_supply_fleet_plan = {
+	value = overhaul_ai_fleet_supply_demand
+	add = {
+		value = overhaul_ai_trade_supply_demand
+		add = overhaul_ai_patrol_supply_demand
 	}
+	divide = overhaul_ai_supply_ship_capacity_mult
 	if = {
-		limit = { has_technology_researched = hydraulic_cranes }
-		add = 0.15
-	}
-	if = {
-		limit = { has_technology_researched = gantry_cranes }
-		add = 0.25
-	}
-	if = {
-		limit = { has_technology_researched = floating_harbor }
-		add = 0.20
-	}
-	if = {
-		limit = { has_technology_researched = concrete_dockyards }
-		add = 0.30
-	}
-	if = {
-		limit = { has_technology_researched = sea_lane_strategies }
-		add = 0.25
-	}
-	if = {
-		limit = { has_technology_researched = arc_welding }
-		add = 0.25
-	}
-	if = {
-		limit = { has_technology_researched = battlefleet_tactics }
-		add = 0.25
+		limit = { is_player = yes has_variable = overhaul_fleet_required }
+		min = var:overhaul_fleet_required
 	}
 }
 
-# Target AI supply ship count = 1.5x combined (Army + Trade + Fleet/Supply) demand
-# scaled inversely by per-ship carry capacity, floored against live active formation consumption.
-# Paired with SUPPLY_SHIP_ALLOCATION_VERY_LOW_RATIO = 1.00.
-overhaul_ai_wanted_supply_ships = {
+overhaul_supply_army_plan = {
+	value = overhaul_ai_army_supply_demand
+	divide = overhaul_ai_supply_ship_capacity_mult
+	if = {
+		limit = { is_player = yes has_variable = overhaul_army_required }
+		min = var:overhaul_army_required
+	}
+}
+
+overhaul_supply_demand = {
 	value = 0
 	if = {
-		limit = {
-			any_scope_state = { is_coastal = yes }
-		}
-		add = overhaul_ai_fleet_supply_demand
-		add = overhaul_ai_army_supply_demand
-		add = overhaul_ai_trade_supply_demand
-		if = {
-			limit = {
-				has_global_variable = mnms_active
-				has_variable = mnms_owned_zone_count
-				var:mnms_owned_zone_count >= 2
-			}
-			add = {
-				value = var:mnms_owned_zone_count
-				multiply = 40
-				max = 200
-			}
-		}
-		divide = overhaul_ai_supply_ship_capacity_mult
-		min = overhaul_ai_assigned_supply_demand
-		multiply = 1.5
-		round = yes
+		limit = { any_scope_state = { is_coastal = yes } }
+		value = overhaul_supply_fleet_plan
+		add = overhaul_supply_army_plan
 	}
+	min = overhaul_ai_assigned_supply_demand
+}
+
+overhaul_ai_wanted_supply_ships = {
+	value = overhaul_supply_demand
+	multiply = 1.5
+	ceiling = yes
+}
+
+# Compare the two whole-hull targets, not a fractional estimate of the reserve.
+overhaul_supply_lean_target = {
+	value = var:overhaul_supply_plan
+	ceiling = yes
+}
+
+overhaul_supply_reserve_hulls = {
+	value = var:overhaul_supply_advice
+	subtract = overhaul_supply_lean_target
+	min = 0
+}
+
+overhaul_supply_reserve_upkeep = {
+	value = overhaul_supply_reserve_hulls
+	multiply = define:NMilitary|SUPPLY_SHIP_MAINTENANCE_COST_PER_SHIP
 }

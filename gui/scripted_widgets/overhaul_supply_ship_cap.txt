@@ -1,2 +1,1 @@
-﻿# Iron & Steam: Naval Overhaul - Always-on watcher for player supply ship build cap
-gui/overhaul_supply_ship_cap_watcher.gui = overhaul_supply_ship_cap_watcher
+﻿gui/overhaul_supply_ship_cap_watcher.gui = overhaul_supply_ship_cap_watcher

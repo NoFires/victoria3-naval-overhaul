@@ -25,19 +25,21 @@ naval_overhaul.11 = {
 		has_port_country = yes
 		navy_size >= 20
 		has_technology_researched = ironclad_tech
-		NOT = { has_variable = naval_overhaul_design_board_cd }
+		NOR = { has_variable = naval_overhaul_design_board_cd has_variable = overhaul_design_answer }
+		overhaul_design_pressure = yes
 	}
 
 	immediate = {
-		set_variable = {
-			name = naval_overhaul_design_board_cd
-			days = 3285
-		}
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = naval_overhaul_design_board_cd days = 1825 }
+		set_variable = overhaul_design_answer
 	}
 
 	option = {
 		name = naval_overhaul.11.a # Heavy Battle-Line Design School
 		default_option = yes
+		custom_tooltip = overhaul_story_11_a
+		hidden_effect = { set_variable = { name = overhaul_line_commission days = 1095 } }
 		add_modifier = {
 			name = modifier_naval_design_heavy_line
 			days = 1095
@@ -63,6 +65,8 @@ naval_overhaul.11 = {
 
 	option = {
 		name = naval_overhaul.11.b # Blue-Water Station Cruiser School
+		custom_tooltip = overhaul_story_11_b
+		hidden_effect = { set_variable = { name = overhaul_cruiser_commission days = 1095 } }
 		add_modifier = {
 			name = modifier_naval_design_cruiser_school
 			days = 1095
@@ -122,20 +126,19 @@ naval_overhaul.12 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
 	trigger = {
-		navy_size >= 25
-		any_scope_ship = {
-			is_flagship = yes
-			ship_group = ship_group:ship_group_capital_ships
-			armor >= 40
-		}
+		navy_size >= 20
+		has_variable = overhaul_line_delivery
 		NOT = { has_variable = naval_overhaul_flagship_trials_cd }
+		any_scope_ship = {
+			overhaul_modern_line_ship = yes
+			ship_group = ship_group:ship_group_capital_ships
+		}
 	}
 
 	immediate = {
-		set_variable = {
-			name = naval_overhaul_flagship_trials_cd
-			days = 3650
-		}
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = naval_overhaul_flagship_trials_cd days = 1825 }
+		remove_variable = overhaul_line_delivery
 	}
 
 	option = {
@@ -146,7 +149,11 @@ naval_overhaul.12 = {
 			days = 1095
 		}
 		if = {
-			limit = { has_journal_entry = je_naval_arms_race }
+			limit = {
+				has_journal_entry = je_naval_arms_race
+				exists = var:naval_arms_race_rival
+				overhaul_race_frozen = no
+			}
 			custom_tooltip = naval_overhaul.12.a.race_tt
 			hidden_effect = {
 				je:je_naval_arms_race ?= {
@@ -175,9 +182,11 @@ naval_overhaul.12 = {
 
 	option = {
 		name = naval_overhaul.12.b # Invite commercial shipbuilders to inspect modular fittings
+		custom_tooltip = overhaul_story_12_b
+		hidden_effect = { set_variable = { name = overhaul_civil_delivery days = 730 } }
 		add_modifier = {
 			name = modifier_naval_dockyard_standardization
-			days = 1095
+			days = 365
 		}
 		ai_chance = {
 			base = 45
@@ -218,23 +227,33 @@ naval_overhaul.13 = {
 	trigger = {
 		has_port_country = yes
 		navy_size >= 15
+		NOT = { has_variable = naval_overhaul_dockyard_std_cd }
+		OR = {
+			has_variable = overhaul_civil_delivery
+			AND = {
+				has_modifier = modifier_naval_arms_race_shipyard_contracts
+				ig:ig_industrialists ?= { is_powerful = yes }
+			}
+		}
 		any_scope_state = {
 			has_building = building_port
 			has_building = building_shipyard
 		}
-		NOT = { has_variable = naval_overhaul_dockyard_std_cd }
 	}
 
 	immediate = {
-		set_variable = {
-			name = naval_overhaul_dockyard_std_cd
-			days = 3285
-		}
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = naval_overhaul_dockyard_std_cd days = 1460 }
+		remove_variable = overhaul_civil_delivery
 	}
 
 	option = {
 		name = naval_overhaul.13.a # Standardize naval and merchant shipyard tooling
 		default_option = yes
+		if = {
+			limit = { has_modifier = modifier_naval_dockyard_standardization }
+			remove_modifier = modifier_naval_dockyard_standardization
+		}
 		add_modifier = {
 			name = modifier_naval_dockyard_standardization
 			days = 1095
@@ -266,6 +285,18 @@ naval_overhaul.13 = {
 
 	option = {
 		name = naval_overhaul.13.b # Keep Admiralty armor and propulsion patents strictly classified
+		if = {
+			limit = { has_modifier = modifier_naval_dockyard_standardization }
+			remove_modifier = modifier_naval_dockyard_standardization
+		}
+		if = {
+			limit = { has_modifier = modifier_naval_design_cruiser_school }
+			remove_modifier = modifier_naval_design_cruiser_school
+		}
+		if = {
+			limit = { has_modifier = modifier_naval_design_heavy_line }
+			remove_modifier = modifier_naval_design_heavy_line
+		}
 		add_modifier = {
 			name = modifier_naval_design_heavy_line
 			days = 1095
@@ -304,33 +335,33 @@ naval_overhaul.14 = {
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 
 	trigger = {
-		has_port_country = yes
-		navy_size >= 15
-		has_technology_researched = paddle_steamer
-		OR = {
-			any_scope_fleet = {
-				is_fleet = yes
-				has_ship_outside_max_port_distance = yes
-			}
-			AND = {
-				has_global_variable = mnms_active
-				has_variable = mnms_owned_zone_count
-				var:mnms_owned_zone_count >= 2
-			}
-		}
+		has_variable = overhaul_strain_months
+		var:overhaul_strain_months = 2
+		overhaul_station_strained = yes
 		NOT = { has_variable = naval_overhaul_endurance_crisis_cd }
 	}
 
 	immediate = {
-		set_variable = {
-			name = naval_overhaul_endurance_crisis_cd
-			days = 2920
-		}
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = naval_overhaul_endurance_crisis_cd days = 1095 }
+		set_variable = { name = overhaul_strain_months value = 3 }
+		set_variable = { name = overhaul_coaling_review_cd days = 1095 }
+		set_variable = naval_overhaul_coaling_done
 	}
 
 	option = {
 		name = naval_overhaul.14.a # Charter overseas colliers and fund cruising-range refits
 		default_option = yes
+		custom_tooltip = overhaul_story_14_a
+		if = {
+			limit = { has_modifier = modifier_naval_coaling_network }
+			remove_modifier = modifier_naval_coaling_network
+		}
+		if = {
+			limit = { has_modifier = modifier_naval_home_waters_focus }
+			remove_modifier = modifier_naval_home_waters_focus
+		}
+		hidden_effect = { set_variable = { name = overhaul_recovery_months value = 0 } }
 		add_modifier = {
 			name = modifier_naval_overseas_coaling_charter
 			days = 1095
@@ -356,6 +387,16 @@ naval_overhaul.14 = {
 
 	option = {
 		name = naval_overhaul.14.b # Order squadrons to economize fuel and patrol closer to home
+		custom_tooltip = overhaul_story_14_b
+		if = {
+			limit = { has_modifier = modifier_naval_coaling_network }
+			remove_modifier = modifier_naval_coaling_network
+		}
+		if = {
+			limit = { has_modifier = modifier_naval_home_waters_focus }
+			remove_modifier = modifier_naval_home_waters_focus
+		}
+		hidden_effect = { remove_variable = overhaul_recovery_months }
 		add_modifier = {
 			name = modifier_naval_home_waters_focus
 			days = 1095
@@ -397,31 +438,36 @@ naval_overhaul.15 = {
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 
 	trigger = {
-		has_port_country = yes
+		has_variable = overhaul_recovery_months
+		var:overhaul_recovery_months >= 3
 		has_technology_researched = sea_lane_strategies
 		navy_size >= 30
-		OR = {
-			navy_size >= 50
-			AND = {
-				has_global_variable = mnms_active
-				has_variable = mnms_owned_zone_count
-				var:mnms_owned_zone_count >= 1
-			}
-			has_variable = gnl_participating_country
-		}
 		NOT = { has_variable = naval_overhaul_coaling_artery_cd }
+		overhaul_overseas_service = yes
+		overhaul_station_strained = no
 	}
 
 	immediate = {
-		set_variable = {
-			name = naval_overhaul_coaling_artery_cd
-			days = 5475
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = naval_overhaul_coaling_artery_cd days = 1460 }
+		remove_variable = overhaul_recovery_months
+		if = {
+			limit = { has_global_variable = mnms_active has_variable_list = mnms_owned_seas_list }
+			ordered_in_list = {
+				variable = mnms_owned_seas_list
+				limit = { var:mnms_owner ?= root has_variable = mnms_patrolled }
+				order_by = { value = var:mnms_tension subtract = var:mnms_control }
+				max = 1
+				check_range_bounds = no
+				save_scope_as = overhaul_patrol
+			}
 		}
 	}
 
 	option = {
 		name = naval_overhaul.15.a # Standardize Wireless Hydrography & imperial coaling piers
 		default_option = yes
+		overhaul_retire_coal_subsidy = yes
 		add_modifier = {
 			name = modifier_overhaul_coaling_artery_network
 			days = 1460
@@ -447,6 +493,18 @@ naval_overhaul.15 = {
 
 	option = {
 		name = naval_overhaul.15.b # Fortify Admiralty coaling bastions for decisive fleet readiness
+		overhaul_retire_coal_subsidy = yes
+		if = {
+			limit = {
+				scope:overhaul_patrol ?= { var:mnms_owner ?= root has_variable = mnms_patrolled var:mnms_control < 100 }
+			}
+			custom_tooltip = overhaul_story_15_control
+			hidden_effect = {
+				scope:overhaul_patrol = {
+					set_variable = { name = mnms_control value = { value = var:mnms_control add = 5 max = 100 } }
+				}
+			}
+		}
 		add_modifier = {
 			name = modifier_overhaul_fortified_coaling_bastions
 			days = 1460
@@ -473,6 +531,18 @@ naval_overhaul.15 = {
 
 	option = {
 		name = naval_overhaul.15.c # Open naval coaling docks to commercial steamship syndicates
+		overhaul_retire_coal_subsidy = yes
+		if = {
+			limit = {
+				scope:overhaul_patrol ?= { var:mnms_owner ?= root has_variable = mnms_patrolled var:mnms_tension > 0 }
+			}
+			custom_tooltip = overhaul_story_15_tension
+			hidden_effect = {
+				scope:overhaul_patrol = {
+					set_variable = { name = mnms_tension value = { value = var:mnms_tension subtract = 10 min = 0 } }
+				}
+			}
+		}
 		add_modifier = {
 			name = modifier_overhaul_mercantile_coaling_charter
 			days = 1460

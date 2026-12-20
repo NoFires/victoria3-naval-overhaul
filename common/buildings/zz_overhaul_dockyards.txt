@@ -1,0 +1,7 @@
+﻿INJECT:building_port = {
+	production_method_groups = { pmg_overhaul_berths }
+}
+
+INJECT:building_shipyard = {
+	production_method_groups = { pmg_overhaul_slipways }
+}

@@ -1,0 +1,16 @@
+﻿overhaul_design_reason = {
+	type = country
+	text = { trigger = { has_variable = mnms_fonop_alert_flag } localization_key = overhaul_design_patrol }
+	text = { trigger = { OR = { has_variable = nte_global_near_limit_flag has_variable = nte_global_over_limit_flag } } localization_key = overhaul_design_ceiling }
+	text = { trigger = { has_variable = naval_arms_race_rival } localization_key = overhaul_design_arsenal }
+	text = { trigger = { always = yes } localization_key = overhaul_design_industry }
+}
+
+overhaul_station_reason = {
+	type = country
+	text = {
+		trigger = { has_global_variable = mnms_active has_variable = mnms_overextension var:mnms_overextension >= 1 }
+		localization_key = overhaul_station_overload
+	}
+	text = { trigger = { always = yes } localization_key = overhaul_station_range }
+}

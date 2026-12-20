@@ -1,0 +1,53 @@
+﻿# Ordered rivals are ranked on effective naval threat, not diplomatic rank alone.
+overhaul_rival_threat = {
+	value = overhaul_combat_fleet_power
+	if = { limit = { has_war_with = root } multiply = 1.50 }
+	if = { limit = { has_modifier = modifier_naval_arms_race_emergency_budget } multiply = 1.20 }
+	if = { limit = { has_technology_researched = dreadnought_tech } multiply = 1.10 }
+	if = { limit = { any_scope_ship = { count >= 4 overhaul_raider = yes } } multiply = 1.10 }
+	if = { limit = { OR = { in_default = yes scaled_debt >= 0.35 } } multiply = 0.75 }
+}
+
+overhaul_raid_gain = {
+	value = 2
+	if = {
+		limit = { has_technology_researched = submarine has_variable = overhaul_has_submarines }
+		add = 0.5
+	}
+}
+
+overhaul_screen_gain = {
+	value = 2
+	if = {
+		limit = { has_technology_researched = destroyer has_variable = overhaul_has_destroyers }
+		add = 0.5
+	}
+}
+
+# Advanced gunnery only counts once a matching generation is in service.
+overhaul_line_generation = {
+	value = 0
+	if = {
+		limit = {
+			has_technology_researched = battleship_tech
+			any_scope_ship = { is_ship_type = ship_type:ship_type_super_dreadnought }
+		}
+		value = 2
+	}
+	else_if = {
+		limit = {
+			has_technology_researched = dreadnought_tech
+			any_scope_ship = {
+				OR = {
+					is_ship_type = ship_type:ship_type_dreadnought
+					is_ship_type = ship_type:ship_type_super_dreadnought
+				}
+			}
+		}
+		value = 1
+	}
+}
+
+# Pulse logs run outside the UI. Script months start at zero.
+overhaul_log_year = { value = year }
+overhaul_log_month = { value = month add = 1 }

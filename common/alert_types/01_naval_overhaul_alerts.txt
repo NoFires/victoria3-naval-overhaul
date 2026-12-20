@@ -1,6 +1,6 @@
 ﻿# ==============================================================================
 # Iron & Steam Naval Overhaul - Top-Bar Strategic Alerts
-# Non-spammy: surfaces ONLY when trailing behind a locked Naval Arms Race rival.
+# Only one warning is shown. Deadline, then deadlock, then a losing position.
 # ==============================================================================
 
 naval_overhaul_arms_race_trailing_alert = {
@@ -17,6 +17,27 @@ naval_overhaul_arms_race_trailing_alert = {
 			is_country_alive = yes
 			has_variable = overhaul_fleet_power
 		}
-		var:overhaul_fleet_power < var:naval_arms_race_rival.var:overhaul_fleet_power
+		var:overhaul_fleet_power < { value = var:naval_arms_race_rival.var:overhaul_fleet_power multiply = 0.95 }
+		overhaul_race_deadline = no
+		overhaul_race_stalled = no
+		je:je_naval_arms_race ?= { "scripted_bar_progress(naval_arms_race_progress_bar)" < 50 }
 	}
+}
+
+overhaul_race_deadline_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	open_panel = journal
+	type = important_action
+
+	valid = { overhaul_race_deadline = yes }
+}
+
+overhaul_race_stalled_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	open_panel = journal
+	type = important_action
+
+	valid = { overhaul_race_deadline = no overhaul_race_stalled = yes }
 }

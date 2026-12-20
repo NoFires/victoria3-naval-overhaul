@@ -1,0 +1,182 @@
+﻿# Track ship_transfer buyers persistently across treaty expiry so AI sellers do not scrap shared designs (1.15.3 crash guard).
+
+overhaul_record_ship_export_buyer = {
+	scope:overhaul_export_seller = {
+		if = {
+			limit = {
+				NOT = {
+					is_target_in_variable_list = {
+						name = $LIST$
+						target = scope:overhaul_export_buyer
+					}
+				}
+			}
+			add_to_variable_list = {
+				name = $LIST$
+				target = scope:overhaul_export_buyer
+			}
+		}
+		set_variable = overhaul_has_exported_ship_buyers
+	}
+}
+
+overhaul_prune_exported_ship_buyer_list = {
+	if = {
+		limit = { has_variable_list = $LIST$ }
+		every_in_list = {
+			variable = $LIST$
+			limit = {
+				OR = {
+					is_country_alive = no
+					AND = {
+						NOT = { any_scope_ship = { is_ship_type = $HULL$ } }
+						NOT = { has_variable_list = $LIST$ }
+					}
+				}
+			}
+			save_temporary_scope_as = overhaul_export_prune_target
+			scope:overhaul_export_seller = {
+				remove_list_variable = {
+					name = $LIST$
+					target = scope:overhaul_export_prune_target
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_in_list = {
+						variable = $LIST$
+						always = yes
+					}
+				}
+			}
+			clear_variable_list = $LIST$
+		}
+	}
+}
+
+overhaul_sync_exported_ship_buyers = {
+	save_temporary_scope_as = overhaul_export_seller
+	if = {
+		limit = {
+			any_scope_treaty = {
+				any_scope_article = { has_type = ship_transfer }
+			}
+		}
+		every_scope_treaty = {
+			every_scope_article = {
+				limit = {
+					has_type = ship_transfer
+					source_country ?= scope:overhaul_export_seller
+					exists = target_country
+					NOT = { target_country = scope:overhaul_export_seller }
+					exists = input_ship
+				}
+				target_country = { save_temporary_scope_as = overhaul_export_buyer }
+				input_ship = {
+					if = {
+						limit = { is_ship_type = ship_type:ship_type_ship_of_the_line }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_ship_of_the_line_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_monitor }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_monitor_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_early_ironclad }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_early_ironclad_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_coastal_defense_ship_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_modern_ironclad }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_modern_ironclad_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_pre_dreadnought }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_pre_dreadnought_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_dreadnought }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_dreadnought_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_frigate }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_frigate_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_iron_frigate }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_iron_frigate_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_early_troop_ship }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_early_troop_ship_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_protected_cruiser }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_protected_cruiser_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_armored_cruiser }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_armored_cruiser_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_seaplane_tender }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_seaplane_tender_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_torpedo_boat }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_torpedo_boat_buyers }
+					}
+					else_if = {
+						limit = { is_ship_type = ship_type:ship_type_torpedo_boat_destroyer }
+						overhaul_record_ship_export_buyer = { LIST = overhaul_exported_torpedo_boat_destroyer_buyers }
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = overhaul_has_exported_ship_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_ship_of_the_line LIST = overhaul_exported_ship_of_the_line_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_monitor LIST = overhaul_exported_monitor_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_early_ironclad LIST = overhaul_exported_early_ironclad_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_coastal_defense_ship LIST = overhaul_exported_coastal_defense_ship_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_modern_ironclad LIST = overhaul_exported_modern_ironclad_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_pre_dreadnought LIST = overhaul_exported_pre_dreadnought_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_dreadnought LIST = overhaul_exported_dreadnought_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_frigate LIST = overhaul_exported_frigate_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_iron_frigate LIST = overhaul_exported_iron_frigate_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_early_troop_ship LIST = overhaul_exported_early_troop_ship_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_protected_cruiser LIST = overhaul_exported_protected_cruiser_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_armored_cruiser LIST = overhaul_exported_armored_cruiser_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_seaplane_tender LIST = overhaul_exported_seaplane_tender_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_torpedo_boat LIST = overhaul_exported_torpedo_boat_buyers }
+		overhaul_prune_exported_ship_buyer_list = { HULL = ship_type:ship_type_torpedo_boat_destroyer LIST = overhaul_exported_torpedo_boat_destroyer_buyers }
+		if = {
+			limit = {
+				NOR = {
+					has_variable_list = overhaul_exported_ship_of_the_line_buyers
+					has_variable_list = overhaul_exported_monitor_buyers
+					has_variable_list = overhaul_exported_early_ironclad_buyers
+					has_variable_list = overhaul_exported_coastal_defense_ship_buyers
+					has_variable_list = overhaul_exported_modern_ironclad_buyers
+					has_variable_list = overhaul_exported_pre_dreadnought_buyers
+					has_variable_list = overhaul_exported_dreadnought_buyers
+					has_variable_list = overhaul_exported_frigate_buyers
+					has_variable_list = overhaul_exported_iron_frigate_buyers
+					has_variable_list = overhaul_exported_early_troop_ship_buyers
+					has_variable_list = overhaul_exported_protected_cruiser_buyers
+					has_variable_list = overhaul_exported_armored_cruiser_buyers
+					has_variable_list = overhaul_exported_seaplane_tender_buyers
+					has_variable_list = overhaul_exported_torpedo_boat_buyers
+					has_variable_list = overhaul_exported_torpedo_boat_destroyer_buyers
+				}
+			}
+			remove_variable = overhaul_has_exported_ship_buyers
+		}
+	}
+}

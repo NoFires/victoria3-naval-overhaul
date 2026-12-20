@@ -7,12 +7,14 @@
 on_ship_constructed = {
 	on_actions = {
 		naval_overhaul_on_ship_constructed
+		overhaul_story_launch
 	}
 }
 
 on_naval_battle_won = {
 	on_actions = {
 		naval_overhaul_on_naval_battle_won
+		overhaul_air_report
 	}
 }
 
@@ -25,23 +27,7 @@ on_flagship_battle_won = {
 on_monthly_pulse_country = {
 	on_actions = {
 		naval_overhaul_on_monthly_pulse_country
-	}
-	random_events = {
-		chance_to_happen = 8
-		100 = 0
-		5 = naval_overhaul.2
-		5 = naval_overhaul.3
-		5 = naval_overhaul.4
-		5 = naval_overhaul.5
-		5 = naval_overhaul.6
-		5 = naval_overhaul.8
-		5 = naval_overhaul.9
-		5 = naval_overhaul.10
-		5 = naval_overhaul.11
-		5 = naval_overhaul.12
-		5 = naval_overhaul.13
-		5 = naval_overhaul.14
-		6 = naval_overhaul.15
+		overhaul_admiralty_reviews
 	}
 }
 
@@ -54,13 +40,7 @@ naval_overhaul_on_game_started = {
 				is_player = yes
 				NOT = { has_variable = overhaul_supply_cap_initialized }
 			}
-			set_variable = overhaul_supply_cap_initialized
-			set_variable = overhaul_supply_cap_enabled
-			set_variable = overhaul_supply_cap_auto
-			set_variable = {
-				name = overhaul_supply_cap_target
-				value = overhaul_ai_wanted_supply_ships
-			}
+			overhaul_supply_refresh = yes
 		}
 	}
 }
@@ -114,7 +94,10 @@ naval_overhaul_on_naval_battle_won = {
 		if = {
 			limit = {
 				has_journal_entry = je_naval_arms_race
+				exists = scope:enemy_country
+				var:naval_arms_race_rival ?= scope:enemy_country
 				NOT = { has_variable = naval_overhaul_battle_race_cd }
+				overhaul_race_contested = yes
 			}
 			set_variable = { name = naval_overhaul_battle_race_cd days = 90 }
 			je:je_naval_arms_race ?= {
@@ -149,6 +132,32 @@ naval_overhaul_on_monthly_pulse_country = {
 			set_global_variable = naval_overhaul_active
 			set_global_variable = nte_naval_overhaul_detected
 		}
+		# Old saves can have a port but no active navy law. Respect custom laws and pending bills.
+		if = {
+			limit = {
+				is_player = no
+				has_port_country = yes
+				NOR = {
+					is_country_type = decentralized
+					exists = active_law:lawgroup_navy_model
+					exists = currently_enacting_law
+				}
+			}
+			activate_law = law_type:law_merchant_navy
+		}
+		# Track ship_transfer buyers so AI sellers do not scrap shared designs after treaties expire (1.15.3 crash guard).
+		if = {
+			limit = {
+				is_player = no
+				OR = {
+					has_variable = overhaul_has_exported_ship_buyers
+					any_scope_treaty = {
+						any_scope_article = { has_type = ship_transfer }
+					}
+				}
+			}
+			overhaul_sync_exported_ship_buyers = yes
+		}
 		if = {
 			limit = { navy_size > 0 }
 			set_variable = {
@@ -162,11 +171,32 @@ naval_overhaul_on_monthly_pulse_country = {
 				value = 0
 			}
 		}
+		# Concluded entries no longer have an inactive instance to check their own triggers.
+		if = {
+			limit = {
+				navy_size >= 35
+				NOR = {
+					has_journal_entry = je_naval_arms_race
+					has_inactive_journal_entry = je_naval_arms_race
+				}
+				overhaul_race_visible = yes
+				overhaul_race_can_start = yes
+			}
+			add_journal_entry = { type = je_naval_arms_race }
+		}
+		if = {
+			limit = { has_variable = overhaul_rebuild_goal }
+			overhaul_review_reconstruction = yes
+		}
 		if = {
 			limit = {
 				var:overhaul_fleet_power >= 32000
-				NOT = { has_variable = nte_mothballed_fleet_flag }
-				NOT = { has_variable = nte_isolated_sanction_flag }
+				overhaul_can_project = yes
+				NOT = { has_variable = overhaul_home_commitment }
+				in_default = no
+				scaled_debt < 0.35
+				any_scope_ship = { count >= 3 overhaul_modern_line_ship = yes }
+				any_scope_ship = { count >= 3 overhaul_screen = yes }
 				OR = {
 					NOT = { has_global_variable = mnms_active }
 					AND = {
@@ -187,8 +217,15 @@ naval_overhaul_on_monthly_pulse_country = {
 		else_if = {
 			limit = {
 				var:overhaul_fleet_power >= 15000
-				NOT = { has_variable = nte_mothballed_fleet_flag }
-				NOT = { has_variable = nte_isolated_sanction_flag }
+				overhaul_can_project = yes
+				NOT = { has_variable = overhaul_home_commitment }
+				OR = {
+					any_scope_ship = { count >= 3 overhaul_modern_line_ship = yes }
+					AND = {
+						any_scope_ship = { count >= 4 overhaul_raider = yes }
+						any_scope_ship = { count >= 3 overhaul_screen = yes }
+					}
+				}
 				OR = {
 					NOT = { has_global_variable = mnms_active }
 					AND = {
@@ -205,7 +242,7 @@ naval_overhaul_on_monthly_pulse_country = {
 			}
 		}
 		else_if = {
-			limit = { var:overhaul_fleet_power >= 5000 }
+			limit = { var:overhaul_fleet_power >= 5000 overhaul_can_project = yes }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_2 } remove_modifier = modifier_naval_hegemony_tier_2 }
 			if = { limit = { has_modifier = modifier_naval_hegemony_tier_3 } remove_modifier = modifier_naval_hegemony_tier_3 }
 			if = {
@@ -231,29 +268,10 @@ naval_overhaul_on_monthly_pulse_country = {
 				days = 90
 			}
 		}
-		# Player default smart 1.5x supply ship cap auto-initialization & monthly dynamic refresh
+		# Refresh the estimate without touching fixed limits or the player's allocation.
 		if = {
 			limit = { is_player = yes }
-			if = {
-				limit = { NOT = { has_variable = overhaul_supply_cap_initialized } }
-				set_variable = overhaul_supply_cap_initialized
-				set_variable = overhaul_supply_cap_enabled
-				set_variable = overhaul_supply_cap_auto
-				set_variable = {
-					name = overhaul_supply_cap_target
-					value = overhaul_ai_wanted_supply_ships
-				}
-			}
-			else_if = {
-				limit = {
-					has_variable = overhaul_supply_cap_enabled
-					has_variable = overhaul_supply_cap_auto
-				}
-				set_variable = {
-					name = overhaul_supply_cap_target
-					value = overhaul_ai_wanted_supply_ships
-				}
-			}
+			overhaul_supply_refresh = yes
 		}
 		# Safety cleanup: if an AI takes over a former player country (MP drop / tag switch),
 		# release the supply ship auto-build cap pause so AI naval logistics are never stuck.
@@ -263,6 +281,7 @@ naval_overhaul_on_monthly_pulse_country = {
 				OR = {
 					has_modifier = modifier_overhaul_supply_ship_cap_paused
 					has_variable = overhaul_supply_cap_paused
+					has_variable = overhaul_fleet_required
 				}
 			}
 			if = {
@@ -270,6 +289,8 @@ naval_overhaul_on_monthly_pulse_country = {
 				remove_modifier = modifier_overhaul_supply_ship_cap_paused
 			}
 			remove_variable = overhaul_supply_cap_paused
+			remove_variable = overhaul_fleet_required
+			remove_variable = overhaul_army_required
 		}
 	}
 }

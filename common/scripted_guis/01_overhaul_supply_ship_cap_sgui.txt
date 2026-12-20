@@ -1,248 +1,84 @@
-﻿overhaul_supply_cap_init_sgui = {
+﻿# Only the player UI knows required (as opposed to already assigned) hulls.
+overhaul_supply_cap_sync_sgui = {
 	scope = country
-	saved_scopes = { current_supply }
-
-	is_valid = {
-		is_player = yes
-		NOT = { has_variable = overhaul_supply_cap_initialized }
-	}
+	saved_scopes = { current_supply fleet_required army_required }
+	is_valid = { is_player = yes }
 
 	effect = {
-		set_variable = overhaul_supply_cap_initialized
-		set_variable = overhaul_supply_cap_enabled
-		set_variable = overhaul_supply_cap_auto
-		set_variable = {
-			name = overhaul_supply_cap_target
-			value = overhaul_ai_wanted_supply_ships
-		}
-		if = {
-			limit = { scope:current_supply >= var:overhaul_supply_cap_target }
-			set_variable = overhaul_supply_cap_paused
-			if = {
-				limit = { NOT = { has_modifier = modifier_overhaul_supply_ship_cap_paused } }
-				add_modifier = { name = modifier_overhaul_supply_ship_cap_paused }
-			}
-		}
-		else = {
-			remove_variable = overhaul_supply_cap_paused
-			if = {
-				limit = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
-				remove_modifier = modifier_overhaul_supply_ship_cap_paused
-			}
-		}
+		set_variable = { name = overhaul_fleet_required value = scope:fleet_required }
+		set_variable = { name = overhaul_army_required value = scope:army_required }
+		overhaul_supply_refresh = yes
+		overhaul_supply_apply_cap = yes
 	}
 }
 
 overhaul_supply_cap_toggle_sgui = {
 	scope = country
 	saved_scopes = { current_supply }
-
-	is_valid = {
-		is_player = yes
-	}
+	is_valid = { is_player = yes }
 
 	effect = {
-		set_variable = overhaul_supply_cap_initialized
 		if = {
 			limit = { has_variable = overhaul_supply_cap_enabled }
 			remove_variable = overhaul_supply_cap_enabled
-			remove_variable = overhaul_supply_cap_paused
-			if = {
-				limit = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
-				remove_modifier = modifier_overhaul_supply_ship_cap_paused
-			}
 		}
 		else = {
 			set_variable = overhaul_supply_cap_enabled
-			if = {
-				limit = {
-					OR = {
-						has_variable = overhaul_supply_cap_auto
-						NOT = { has_variable = overhaul_supply_cap_target }
-					}
-				}
-				set_variable = overhaul_supply_cap_auto
-				set_variable = {
-					name = overhaul_supply_cap_target
-					value = overhaul_ai_wanted_supply_ships
-				}
-			}
-			if = {
-				limit = { scope:current_supply >= var:overhaul_supply_cap_target }
-				set_variable = overhaul_supply_cap_paused
-				if = {
-					limit = { NOT = { has_modifier = modifier_overhaul_supply_ship_cap_paused } }
-					add_modifier = { name = modifier_overhaul_supply_ship_cap_paused }
-				}
-			}
-			else = {
-				remove_variable = overhaul_supply_cap_paused
-				if = {
-					limit = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
-					remove_modifier = modifier_overhaul_supply_ship_cap_paused
-				}
-			}
+			overhaul_supply_refresh = yes
 		}
+		overhaul_supply_apply_cap = yes
 	}
 }
 
 overhaul_supply_cap_set_auto_sgui = {
 	scope = country
-	saved_scopes = { current_supply }
-
-	is_valid = {
-		is_player = yes
-	}
+	saved_scopes = { current_supply lean }
+	is_valid = { is_player = yes }
 
 	effect = {
-		set_variable = overhaul_supply_cap_initialized
 		set_variable = overhaul_supply_cap_enabled
 		set_variable = overhaul_supply_cap_auto
-		set_variable = {
-			name = overhaul_supply_cap_target
-			value = overhaul_ai_wanted_supply_ships
-		}
 		if = {
-			limit = { scope:current_supply >= var:overhaul_supply_cap_target }
-			set_variable = overhaul_supply_cap_paused
-			if = {
-				limit = { NOT = { has_modifier = modifier_overhaul_supply_ship_cap_paused } }
-				add_modifier = { name = modifier_overhaul_supply_ship_cap_paused }
-			}
+			limit = { scope:lean = 1 }
+			set_variable = overhaul_supply_cap_lean
 		}
-		else = {
-			remove_variable = overhaul_supply_cap_paused
-			if = {
-				limit = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
-				remove_modifier = modifier_overhaul_supply_ship_cap_paused
-			}
-		}
+		else = { remove_variable = overhaul_supply_cap_lean }
+		overhaul_supply_refresh = yes
+		overhaul_supply_apply_cap = yes
 	}
 }
 
 overhaul_supply_cap_adjust_sgui = {
 	scope = country
 	saved_scopes = { delta current_supply }
-
-	is_valid = {
-		is_player = yes
-	}
+	is_valid = { is_player = yes }
 
 	effect = {
-		set_variable = overhaul_supply_cap_initialized
 		set_variable = overhaul_supply_cap_enabled
 		remove_variable = overhaul_supply_cap_auto
+		remove_variable = overhaul_supply_cap_lean
 		if = {
 			limit = { NOT = { has_variable = overhaul_supply_cap_target } }
-			set_variable = {
-				name = overhaul_supply_cap_target
-				value = scope:current_supply
-			}
+			set_variable = { name = overhaul_supply_cap_target value = scope:current_supply }
 		}
-		change_variable = {
+		set_variable = {
 			name = overhaul_supply_cap_target
-			add = scope:delta
+			value = { value = var:overhaul_supply_cap_target add = scope:delta min = 0 max = 99999 }
 		}
-		if = {
-			limit = { var:overhaul_supply_cap_target < 0 }
-			set_variable = {
-				name = overhaul_supply_cap_target
-				value = 0
-			}
-		}
-		if = {
-			limit = { var:overhaul_supply_cap_target > 99999 }
-			set_variable = {
-				name = overhaul_supply_cap_target
-				value = 99999
-			}
-		}
-		if = {
-			limit = { scope:current_supply >= var:overhaul_supply_cap_target }
-			set_variable = overhaul_supply_cap_paused
-			if = {
-				limit = { NOT = { has_modifier = modifier_overhaul_supply_ship_cap_paused } }
-				add_modifier = { name = modifier_overhaul_supply_ship_cap_paused }
-			}
-		}
-		else = {
-			remove_variable = overhaul_supply_cap_paused
-			if = {
-				limit = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
-				remove_modifier = modifier_overhaul_supply_ship_cap_paused
-			}
-		}
+		overhaul_supply_apply_cap = yes
 	}
 }
 
 overhaul_supply_cap_set_current_sgui = {
 	scope = country
 	saved_scopes = { current_supply }
-
-	is_valid = {
-		is_player = yes
-	}
+	is_valid = { is_player = yes }
 
 	effect = {
-		set_variable = overhaul_supply_cap_initialized
 		set_variable = overhaul_supply_cap_enabled
 		remove_variable = overhaul_supply_cap_auto
-		set_variable = {
-			name = overhaul_supply_cap_target
-			value = scope:current_supply
-		}
-		if = {
-			limit = { var:overhaul_supply_cap_target < 0 }
-			set_variable = {
-				name = overhaul_supply_cap_target
-				value = 0
-			}
-		}
-		set_variable = overhaul_supply_cap_paused
-		if = {
-			limit = { NOT = { has_modifier = modifier_overhaul_supply_ship_cap_paused } }
-			add_modifier = { name = modifier_overhaul_supply_ship_cap_paused }
-		}
-	}
-}
-
-overhaul_supply_cap_pause_sgui = {
-	scope = country
-
-	is_valid = {
-		is_player = yes
-		has_variable = overhaul_supply_cap_enabled
-		OR = {
-			NOT = { has_variable = overhaul_supply_cap_paused }
-			NOT = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
-		}
-	}
-
-	effect = {
-		set_variable = overhaul_supply_cap_paused
-		if = {
-			limit = { NOT = { has_modifier = modifier_overhaul_supply_ship_cap_paused } }
-			add_modifier = { name = modifier_overhaul_supply_ship_cap_paused }
-		}
-	}
-}
-
-overhaul_supply_cap_resume_sgui = {
-	scope = country
-
-	is_valid = {
-		is_player = yes
-		OR = {
-			has_variable = overhaul_supply_cap_paused
-			has_modifier = modifier_overhaul_supply_ship_cap_paused
-		}
-	}
-
-	effect = {
-		remove_variable = overhaul_supply_cap_paused
-		if = {
-			limit = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
-			remove_modifier = modifier_overhaul_supply_ship_cap_paused
-		}
+		remove_variable = overhaul_supply_cap_lean
+		set_variable = { name = overhaul_supply_cap_target value = scope:current_supply }
+		overhaul_supply_apply_cap = yes
 	}
 }

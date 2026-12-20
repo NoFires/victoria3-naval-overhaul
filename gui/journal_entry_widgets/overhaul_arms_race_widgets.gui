@@ -55,7 +55,7 @@ types overhaul_arms_race_widget_types
 					autoresize = yes
 					align = nobaseline
 					using = tooltip_font
-					text = "overhaul_race_decree_ready"
+					text = "[SelectLocalization(ScriptedButton.IsSelected, 'overhaul_cancel_order', 'overhaul_race_decree_ready')]"
 				}
 
 				textbox = {
@@ -63,7 +63,7 @@ types overhaul_arms_race_widget_types
 					autoresize = yes
 					align = nobaseline
 					using = tooltip_font
-					text = "overhaul_race_decree_blocked"
+					text = "[SelectLocalization(ScriptedButton.IsSelected, 'overhaul_order_active', 'overhaul_race_decree_blocked')]"
 				}
 			}
 
@@ -106,8 +106,8 @@ types overhaul_arms_race_widget_types
 	}
 
 	type overhaul_race_decree_card = widget {
-		size = { 250 118 }
-		alpha = "[TransparentIfFalse(IsValid( ScriptedButton.ExecuteEffect ))]"
+		size = { 250 80 }
+		alpha = "[TransparentIfFalse(Or(ScriptedButton.IsSelected, IsValid( ScriptedButton.ExecuteEffect )))]"
 		tooltipwidget = {
 			overhaul_fancy_tooltip_decree = {}
 		}
@@ -133,13 +133,13 @@ types overhaul_arms_race_widget_types
 
 		vbox = {
 			size = { 100% 100% }
-			margin = { 6 6 }
+			margin = { 6 5 }
 			spacing = 4
 
 			default_header_clean = {
 				blockoverride "size" {
 					layoutpolicy_horizontal = expanding
-					size = { 0 32 }
+					size = { 0 30 }
 				}
 				blockoverride "text_mod" {
 					max_width = 230
@@ -170,68 +170,6 @@ types overhaul_arms_race_widget_types
 				}
 			}
 
-			hbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 4 2 }
-
-				expand = {}
-
-				flowcontainer = {
-					spacing = 5
-					margin = { 8 3 }
-
-					background = {
-						using = entry_bg_simple_solid
-
-						modify_texture = {
-							spriteType = Corneredstretched
-							spriteborder = { 0 0 }
-							color = { 0.36 0.36 0.36 1.0 }
-							blend_mode = multiply
-							texture = "gfx/interface/backgrounds/white.dds"
-						}
-					}
-
-					icon = {
-						visible = "[ScriptedButton.IsPossible]"
-						size = { 16 16 }
-						parentanchor = vcenter
-						texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
-					}
-
-					icon = {
-						visible = "[Not(ScriptedButton.IsPossible)]"
-						size = { 16 16 }
-						parentanchor = vcenter
-						texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
-					}
-
-					textbox = {
-						visible = "[ScriptedButton.IsPossible]"
-						parentanchor = vcenter
-						autoresize = yes
-						align = nobaseline
-						fontsize = 13
-						text = "overhaul_race_decree_ready"
-					}
-
-					textbox = {
-						visible = "[Not(ScriptedButton.IsPossible)]"
-						parentanchor = vcenter
-						autoresize = yes
-						align = nobaseline
-						fontsize = 13
-						text = "overhaul_race_decree_blocked"
-					}
-				}
-
-				expand = {}
-			}
-
-			widget = {
-				layoutpolicy_vertical = expanding
-			}
-
 			button = {
 				size = { 226 31 }
 				using = default_button_action
@@ -246,7 +184,7 @@ types overhaul_arms_race_widget_types
 					autoresize = yes
 					align = center|nobaseline
 					fontsize = 15
-					text = "overhaul_race_decree_enact"
+					text = "[SelectLocalization(ScriptedButton.IsSelected, SelectLocalization(ScriptedButton.IsPossible, 'overhaul_cancel_order', 'overhaul_order_active'), SelectLocalization(ScriptedButton.IsPossible, 'overhaul_race_decree_enact', 'overhaul_race_decree_blocked'))]"
 				}
 			}
 		}
@@ -306,7 +244,7 @@ widget = {
 		}
 
 		textbox = {
-			visible = "[And(Not(And(GetGlobalVariable('nte_mod_loaded').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_escalator_clause_active').IsSet)), And(GetGlobalVariable('mnms_active').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_has_primary_artery').GetValue, '(CFixedPoint)1'), Not(JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet))))]"
+			visible = "[And(GetGlobalVariable('mnms_active').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_has_primary_artery').GetValue, '(CFixedPoint)1'), Not(JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet)))]"
 			autoresize = yes
 			align = center|nobaseline
 			fontsize = 13
@@ -314,7 +252,7 @@ widget = {
 		}
 
 		textbox = {
-			visible = "[And(Not(And(GetGlobalVariable('nte_mod_loaded').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_escalator_clause_active').IsSet)), And(GetGlobalVariable('mnms_active').IsSet, JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet))]"
+			visible = "[And(GetGlobalVariable('mnms_active').IsSet, JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet)]"
 			autoresize = yes
 			align = center|nobaseline
 			fontsize = 13
@@ -335,7 +273,7 @@ widget = {
 
 		widget = {
 			parentanchor = bottom|hcenter
-			size = { 202 44 }
+			size = { 202 65 }
 
 			background = {
 				using = dark_area
@@ -382,6 +320,17 @@ widget = {
 					align = center|nobaseline
 					fontsize = 14
 					text = "overhaul_race_banner_own_power"
+					tooltip = "overhaul_power_tt"
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 194
+					elide = right
+					align = center|nobaseline
+					fontsize = 13
+					text = "overhaul_race_banner_own_composition"
+					tooltip = "overhaul_fleet_lists_tt"
 				}
 			}
 		}
@@ -445,7 +394,7 @@ widget = {
 
 		widget = {
 			parentanchor = bottom|hcenter
-			size = { 202 44 }
+			size = { 202 65 }
 
 			background = {
 				using = dark_area
@@ -492,6 +441,17 @@ widget = {
 					align = center|nobaseline
 					fontsize = 14
 					text = "overhaul_race_banner_rival_power"
+					tooltip = "overhaul_power_tt"
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 194
+					elide = right
+					align = center|nobaseline
+					fontsize = 13
+					text = "overhaul_race_banner_rival_composition"
+					tooltip = "overhaul_fleet_lists_tt"
 				}
 			}
 		}
@@ -508,6 +468,35 @@ flowcontainer = {
 
 	divider_clean = {}
 
+	widget = {
+		size = { 506 27 }
+		parentanchor = hcenter
+		visible = "[JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid]"
+		background = { using = entry_bg_simple_solid }
+		textbox = {
+			parentanchor = left|vcenter
+			position = { 8 0 }
+			autoresize = yes
+			max_width = 342
+			elide = right
+			align = nobaseline
+			fontsize = 15
+			text = "overhaul_deployment_report"
+			tooltip = "overhaul_deployment_tt"
+		}
+		textbox = {
+			parentanchor = right|vcenter
+			position = { -8 0 }
+			autoresize = yes
+			max_width = 138
+			elide = right
+			align = nobaseline
+			fontsize = 14
+			text = "overhaul_hegemony_report"
+			tooltip = "overhaul_hegemony_tt"
+		}
+	}
+
 	dynamicgridbox = {
 		datamodel = "[JournalEntry.GetScriptedButtons]"
 		datamodel_wrap = 2
@@ -515,7 +504,7 @@ flowcontainer = {
 
 		item = {
 			widget = {
-				size = { 254 122 }
+				size = { 254 84 }
 				visible = "[ScriptedButton.IsVisible]"
 
 				overhaul_race_decree_card = {

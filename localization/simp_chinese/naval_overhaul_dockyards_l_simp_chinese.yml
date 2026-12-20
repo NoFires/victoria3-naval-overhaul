@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ pmg_overhaul_berths: "泊位分配"
+ pm_overhaul_regular_berths: "常规泊位"
+ pm_overhaul_packet_clippers: "增开帆船班次"
+ pm_overhaul_packet_steamers: "增开轮船班次"
+ pm_overhaul_repair_berths: "军舰检修泊位"
+ pmg_overhaul_slipways: "船台分配"
+ pm_overhaul_regular_slipways: "常规船台"
+ pm_overhaul_export_clippers: "商用帆船优先"
+ pm_overhaul_export_steamers: "商用轮船优先"
+ pm_overhaul_wooden_docks: "木壳军舰优先"
+ pm_overhaul_steam_docks: "蒸汽军舰优先"

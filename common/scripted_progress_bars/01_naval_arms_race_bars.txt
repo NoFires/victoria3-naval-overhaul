@@ -26,7 +26,7 @@
 				}
 			}
 			add = {
-				value = 3
+				value = 2
 				desc = "naval_arms_race_progress_commanding_desc"
 			}
 		}
@@ -36,7 +36,7 @@
 					exists = var:naval_arms_race_rival
 					has_variable = overhaul_fleet_power
 					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
-					var:overhaul_fleet_power > var:naval_arms_race_rival.var:overhaul_fleet_power
+					var:overhaul_fleet_power > { value = var:naval_arms_race_rival.var:overhaul_fleet_power multiply = 1.05 }
 				}
 			}
 			add = {
@@ -57,7 +57,7 @@
 				}
 			}
 			add = {
-				value = -3
+				value = -2.5
 				desc = "naval_arms_race_progress_outpaced_desc"
 			}
 		}
@@ -67,7 +67,7 @@
 					exists = var:naval_arms_race_rival
 					has_variable = overhaul_fleet_power
 					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
-					var:overhaul_fleet_power < var:naval_arms_race_rival.var:overhaul_fleet_power
+					var:overhaul_fleet_power < { value = var:naval_arms_race_rival.var:overhaul_fleet_power multiply = 0.95 }
 				}
 			}
 			add = {
@@ -77,19 +77,65 @@
 		}
 		else = {
 			add = {
-				value = 0.5
+				value = 0
 				desc = "naval_arms_race_progress_steady_desc"
 			}
 		}
 
+		# A tactic scores only while both fleets still match its stated conditions.
+		if = {
+			limit = { owner = { has_modifier = overhaul_raid_orders overhaul_raid_opportunity = yes } }
+			add = { value = owner.overhaul_raid_gain desc = "overhaul_raid_progress" }
+		}
+		else_if = {
+			limit = { owner = { has_modifier = overhaul_screen_orders overhaul_screen_opportunity = yes } }
+			add = { value = owner.overhaul_screen_gain desc = "overhaul_screen_progress" }
+		}
 		if = {
 			limit = {
-				owner = { has_modifier = modifier_naval_arms_race_emergency_budget }
+				owner = {
+					exists = var:naval_arms_race_rival
+					has_variable = overhaul_line_generation
+					var:naval_arms_race_rival = { has_variable = overhaul_line_generation }
+					var:overhaul_line_generation > var:naval_arms_race_rival.var:overhaul_line_generation
+				}
 			}
-			add = {
-				value = 1.5
-				desc = "naval_arms_race_progress_budget_desc"
+			add = { value = 0.5 desc = "overhaul_gunnery_lead" }
+		}
+		else_if = {
+			limit = {
+				owner = {
+					exists = var:naval_arms_race_rival
+					has_variable = overhaul_line_generation
+					var:naval_arms_race_rival = { has_variable = overhaul_line_generation }
+					var:overhaul_line_generation < var:naval_arms_race_rival.var:overhaul_line_generation
+				}
 			}
+			add = { value = -0.5 desc = "overhaul_gunnery_lag" }
+		}
+		if = {
+			limit = { owner = { has_modifier = modifier_naval_arms_race_emergency_budget } }
+			if = {
+				limit = {
+					owner = {
+						exists = var:naval_arms_race_rival
+						var:overhaul_fleet_power > var:naval_arms_race_rival.var:overhaul_fleet_power
+					}
+				}
+				add = { value = 0.5 desc = "overhaul_budget_leader" }
+			}
+			else = {
+				add = { value = 1.5 desc = "naval_arms_race_progress_budget_desc" }
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					exists = var:naval_arms_race_rival
+					var:naval_arms_race_rival = { has_modifier = modifier_naval_arms_race_emergency_budget }
+				}
+			}
+			add = { value = -1 desc = "overhaul_rival_budget" }
 		}
 		if = {
 			limit = {

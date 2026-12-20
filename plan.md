@@ -38,9 +38,11 @@
 2. **Phase 2（已实装 — 沙盒验证 + 22 舰种与 10 槽配件实装）**：
    - 使用 `sim_overhaul.py` 实现真实 VFS 合并、6 步固定护甲减伤模型与回归门禁；
    - 实装 `common/ship_types/`（含全部 22 舰种均衡 `default_modifications`、补给舰 4 槽零火炮还原、探照灯/迷彩恢复）、`common/ship_modifications/` 及中英双语本地化。
-3. **Phase 3（已实装部分 / 待扩展 Backlog）**：
+3. **Phase 3（舰队、港口与海战条件）**
    - **已实装**：`zz_naval_overhaul_script_values.txt`（`REPLACE:naval_battle_size` 侦察上下限安全阀与指挥上限保护）、`zz_naval_overhaul_missions.txt` 与 `ship_veterancy_levels`（4 级老练度重做）。
-   - **待规划 Backlog**：`building_port` / `building_shipyard` PM 经济反哺与 `naval_battle_conditions` 海战天气重做（当前版本尚未包含）。
+   - **泊位分配与船台分配** 已在原版建筑面板增加独立生产方式组，默认保留常规经营。港口可采购帆船或轮船增开班次，也可让出泊位检修军舰。造船厂承接更多商船订单会减少全国造舰力，改接军舰订单则需工具，并占用民船船台。各项变动按实际就业结算，造舰力仍受原版维护和分配规则约束。
+   - **海战条件** 脚本原有七类，包括夜间海战、突袭飑线、潜艇伏击海域、巨浪涌动、晴朗海空、驱逐舰烟幕掩护和战列决战齐射。设计器常驻舰种用途提示，悬停可查看七类战况及舰队配置对它们的影响。
+   - **离线验证** 以本机 1.15.3 数据运行生产方式专项测试，4 项通过，覆盖原版组保留、帆船和轮船订单、工具与服务价格、图标和双语键。海战模拟器的联装回归断言通过。
 4. **Phase 4（已实装 — 海权 AI + 风味事件与军备竞赛）**：
    - 实装 `zz_naval_overhaul_strategy.txt`（`INJECT:ai_strategy_default` 增量注入 `max_ship_design_complexity` 匹配 10 槽）与全配件 `ai_weight`；
    - 实装 `on_actions`、`je_naval_arms_race`（含完成防重入与失地失效出口）与 `events/naval_overhaul_events.txt`。

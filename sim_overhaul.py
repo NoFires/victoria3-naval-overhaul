@@ -1056,6 +1056,8 @@ def main() -> int:
     for fp in mod_txt_files:
         ftxt = fp.read_text(encoding="utf-8-sig")
         for mk, mv in re.findall(r"^\s*((?:ship|country|building|character)_[a-z0-9_]+)\s*=\s*([^\s#]+)", ftxt, re.M):
+            if fp.parent.name == "production_methods" and mv == "{" and mk in ("building_modifiers", "country_modifiers"):
+                continue
             if mk == "ship_group" or mk.startswith(("ship_type_", "ship_mod_", "ship_group_", "ship_veterancy_")):
                 continue
             if vanilla_mod_defs and mk not in vanilla_mod_defs and mk not in local_mod_defs:
@@ -1418,6 +1420,27 @@ def main() -> int:
                 failures.append(f"AI designer anomaly for {sid} (GP): slots={len(pk)}<7, lv={lv}/{base_ai_complexity+4.0}")
         if specs_default["ship_type_destroyer"].hp_max >= specs_default["ship_type_light_cruiser"].hp_max:
             failures.append(f"Destroyer HP ({specs_default['ship_type_destroyer'].hp_max:.0f}) >= Light Cruiser HP ({specs_default['ship_type_light_cruiser'].hp_max:.0f})")
+        # Recon & stealth rebalance assertions
+        for sid in ("ship_type_aircraft_carrier", "ship_type_seaplane_tender", "ship_type_light_cruiser", "ship_type_dreadnought"):
+            sp_sea = make_ship(sid, {"ship_mod_slot_utility_1": "utility_mod_scouting_seaplane"})
+            sp_rad = make_ship(sid, {"ship_mod_slot_utility_1": "utility_mod_fire_control_radar"})
+            sp_sl = make_ship(sid, {"ship_mod_slot_utility_1": "utility_mod_searchlights"})
+            if not (sp_sea.detection > sp_rad.detection > sp_sl.detection):
+                failures.append(f"Recon hierarchy broken on {sid}: sea={sp_sea.detection}, rad={sp_rad.detection}, sl={sp_sl.detection}")
+        dd_son = make_ship("ship_type_destroyer", {"ship_mod_slot_utility_1": "utility_mod_sonar_suite"})
+        dd_hyd = make_ship("ship_type_destroyer", {"ship_mod_slot_utility_1": "utility_mod_hydrophone_array"})
+        dd_sl = make_ship("ship_type_destroyer", {"ship_mod_slot_utility_1": "utility_mod_searchlights"})
+        if not (dd_son.detection > dd_hyd.detection > dd_sl.detection):
+            failures.append(f"Destroyer recon hierarchy broken: son={dd_son.detection}, hyd={dd_hyd.detection}, sl={dd_sl.detection}")
+        if not (dd_hyd.visibility < dd_son.visibility < dd_sl.visibility):
+            failures.append(f"Destroyer visibility ordering broken: hyd={dd_hyd.visibility}, son={dd_son.visibility}, sl={dd_sl.visibility}")
+        cl_default = make_ship("ship_type_light_cruiser")
+        cl_sl_ms = make_ship("ship_type_light_cruiser", {"ship_mod_slot_utility_1": "utility_mod_searchlights", "ship_mod_slot_utility_3": "utility_mod_minesweeping_gear"})
+        cl_budget = 100 * ship_ic_cost(cl_default, goods_prices)
+        cl_sl_ms_count = int(cl_budget / ship_ic_cost(cl_sl_ms, goods_prices))
+        cl_duel = simulate_battle_avg([cl_sl_ms] * cl_sl_ms_count, [cl_default] * 100, defines, runs=8, command_limits=limits)
+        if cl_duel["n_a"] >= cl_duel["n_b"] or cl_duel["avg_exchange_a_to_b"] >= 1.0:
+            failures.append(f"Equal-budget SL+Minesweep CL outperformed default scouting seaplane CL: n=({cl_duel['n_a']},{cl_duel['n_b']}), ex={cl_duel['avg_exchange_a_to_b']:.2f}")
         if failures:
             print("\n[FAIL] REGRESSION ASSERTIONS FAILED:")
             for f in failures:

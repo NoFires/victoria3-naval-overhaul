@@ -356,6 +356,24 @@ INJECT:ai_strategy_default = {
 		}
 		ai_ship_category_torpedo_craft = {
 			value = 20
+			# The same hull category supplies torpedo boats and their destroyer counters.
+			if = {
+				limit = {
+					OR = {
+						has_variable = overhaul_counter_orders
+						has_variable = overhaul_tactical_order
+					}
+					in_default = no
+					scaled_debt < 0.35
+					NOR = {
+						has_variable = nte_mothballed_fleet_flag
+						has_variable = nte_isolated_sanction_flag
+						has_variable = overhaul_arms_race_paused_by_treaty
+					}
+				}
+				add = 16
+			}
+
 
 			if = {
 				limit = { has_law_or_variant = law_type:law_jeune_ecole }
@@ -407,6 +425,23 @@ INJECT:ai_strategy_default = {
 		}
 		ai_ship_category_submarines = {
 			value = 0
+			if = {
+				limit = {
+					has_variable = overhaul_tactical_order
+					var:overhaul_tactical_order = 1
+					has_technology_researched = submarine
+					in_default = no
+					scaled_debt < 0.35
+					NOR = {
+						has_variable = nte_submarine_protocol_active
+						has_variable = nte_mothballed_fleet_flag
+						has_variable = nte_isolated_sanction_flag
+						has_variable = overhaul_arms_race_paused_by_treaty
+					}
+				}
+				add = 8
+			}
+
 			if = {
 				limit = {
 					has_technology_researched = submarine

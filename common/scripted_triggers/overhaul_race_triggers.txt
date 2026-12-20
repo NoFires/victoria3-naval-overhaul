@@ -1,0 +1,175 @@
+﻿# Country and ship checks shared by the race, its monthly ledger and AI.
+overhaul_race_frozen = {
+	OR = {
+		has_variable = overhaul_arms_race_paused_by_treaty
+		has_variable = nte_mothballed_fleet_flag
+		has_variable = nte_isolated_sanction_flag
+		has_variable = nte_bilateral_restricted_flag
+		AND = {
+			has_variable = gnl_participating_country
+			NOT = { has_variable = nte_escalator_clause_active }
+		}
+	}
+}
+
+overhaul_can_project = {
+	NOR = {
+		has_variable = nte_mothballed_fleet_flag
+		has_variable = nte_isolated_sanction_flag
+		has_variable = nte_global_over_limit_flag
+		has_variable = nte_bilateral_over_limit_flag
+	}
+}
+
+# In a candidate country, root is the country whose journal entry is being evaluated.
+overhaul_rival_eligible = {
+	is_country_alive = yes
+	any_scope_state = { is_coastal = yes }
+	NOR = {
+		this = root
+		has_variable = nte_mothballed_fleet_flag
+		has_treaty_alliance_with = { TARGET = root }
+		has_treaty_defensive_pact_with = { TARGET = root }
+	}
+}
+
+# Orders and rewards can be evaluated before the next monthly change of opponent.
+overhaul_race_contested = {
+	overhaul_race_frozen = no
+	navy_size >= 35
+	any_scope_state = { is_coastal = yes }
+	exists = var:naval_arms_race_rival
+	var:naval_arms_race_rival ?= { overhaul_rival_eligible = yes }
+}
+
+# A second race against the same nation requires a rebuilt fleet or a live dispute.
+overhaul_rematch_ready = {
+	OR = {
+		NOT = { exists = root.var:overhaul_settled_with }
+		NOT = { root.var:overhaul_settled_with ?= this }
+		has_war_with = root
+		AND = {
+			has_global_variable = mnms_active
+			root = { has_variable = mnms_fonop_alert_flag }
+			root.var:mnms_last_fonop_rival ?= this
+		}
+		AND = {
+			exists = root.var:overhaul_losing_admiralty
+			root.var:overhaul_losing_admiralty = { has_variable = overhaul_fleet_power }
+			root.var:overhaul_losing_admiralty.var:overhaul_fleet_power >= root.var:overhaul_rematch_goal
+		}
+	}
+}
+
+overhaul_artery_rival = {
+	has_global_variable = mnms_active
+	OR = { has_variable = mnms_fonop_alert_flag has_variable = mnms_lost_zone_cd }
+	exists = var:mnms_last_fonop_rival
+	var:mnms_last_fonop_rival ?= { navy_size >= 25 overhaul_rival_eligible = yes overhaul_rematch_ready = yes }
+}
+
+overhaul_great_power_rival = {
+	country_rank >= rank_value:great_power
+	navy_size >= 40
+	"relations(root)" < 20
+	overhaul_rival_eligible = yes
+	overhaul_rematch_ready = yes
+}
+
+overhaul_race_has_candidate = {
+	OR = {
+		overhaul_artery_rival = yes
+		any_rival_country = { navy_size >= 25 overhaul_rival_eligible = yes overhaul_rematch_ready = yes }
+		any_country = { overhaul_great_power_rival = yes }
+	}
+}
+
+# First activation and post-settlement re-entry share the same requirements.
+overhaul_race_visible = {
+	is_country_type = recognized
+	any_scope_state = {
+		is_coastal = yes
+	}
+	navy_size >= 20
+}
+
+overhaul_race_can_start = {
+	OR = {
+		AND = {
+			has_technology_researched = dreadnought_tech
+			navy_size >= 40
+		}
+		# 3-Mod Soft-Compat Synergy (Mare Nostrum): Maritime Sovereignty flashpoints ignite early Ironclad/Pre-Dreadnought arms races!
+		AND = {
+			has_global_variable = mnms_active
+			has_technology_researched = ironclad_tech
+			navy_size >= 35
+			OR = {
+				has_variable = mnms_fonop_alert_flag
+				has_variable = mnms_lost_zone_cd
+			}
+		}
+	}
+	custom_tooltip = {
+		text = overhaul_race_cooldown_tt
+		NOR = { has_variable = naval_arms_race_cooldown_var has_variable = naval_arms_race_frozen_cd }
+	}
+	custom_tooltip = {
+		text = overhaul_race_ready_tt
+		overhaul_race_frozen = no
+	}
+	custom_tooltip = {
+		text = je_naval_arms_race_need_rival_tt
+		overhaul_race_has_candidate = yes
+	}
+}
+
+overhaul_modern_line_ship = {
+	OR = {
+		is_ship_type = ship_type:ship_type_early_ironclad
+		is_ship_type = ship_type:ship_type_modern_ironclad
+		is_ship_type = ship_type:ship_type_pre_dreadnought
+		is_ship_type = ship_type:ship_type_dreadnought
+		is_ship_type = ship_type:ship_type_super_dreadnought
+		is_ship_type = ship_type:ship_type_aircraft_carrier
+	}
+}
+
+overhaul_raider = {
+	OR = {
+		is_ship_type = ship_type:ship_type_torpedo_boat
+		is_ship_type = ship_type:ship_type_submarine
+	}
+}
+
+overhaul_screen = {
+	OR = {
+		is_ship_type = ship_type:ship_type_torpedo_boat_destroyer
+		is_ship_type = ship_type:ship_type_destroyer
+	}
+}
+
+overhaul_raid_opportunity = {
+	exists = var:naval_arms_race_rival
+	has_variable = overhaul_raider_count
+	var:overhaul_raider_count >= 4
+	var:naval_arms_race_rival.var:overhaul_line_count >= 3
+	var:naval_arms_race_rival.var:overhaul_screen_count < 3
+}
+
+overhaul_screen_opportunity = {
+	exists = var:naval_arms_race_rival
+	has_variable = overhaul_screen_count
+	var:overhaul_screen_count >= 3
+	var:naval_arms_race_rival.var:overhaul_raider_count >= 4
+}
+
+overhaul_race_deadline = {
+	has_journal_entry = je_naval_arms_race
+	je:je_naval_arms_race ?= { journal_entry_age >= 1645 }
+}
+
+overhaul_race_stalled = {
+	has_journal_entry = je_naval_arms_race
+	je:je_naval_arms_race ?= { has_variable = overhaul_stall_months var:overhaul_stall_months >= 4 }
+}

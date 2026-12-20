@@ -19,7 +19,21 @@ modifier_naval_arms_race_diplomatic_restraint = {
 modifier_naval_arms_race_defeat = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_from_navy_power_projection_mult = -0.10
-	country_navy_goods_cost_mult = -0.08
+}
+
+overhaul_raid_orders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	ship_visibility_mult = -0.05
+	ship_screening_mult = -0.06
+	country_navy_goods_cost_mult = 0.04
+}
+
+overhaul_screen_orders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	ship_screening_mult = 0.08
+	ship_detection_add = 3
+	ship_movement_speed_mult = -0.04
+	country_navy_goods_cost_mult = 0.04
 }
 
 modifier_naval_arms_race_shipyard_contracts = {
@@ -61,6 +75,7 @@ modifier_naval_convoy_doctrine_reform = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	ship_screening_add = 8
 	ship_readiness_gain_mult = 0.05
+	country_navy_goods_cost_mult = 0.03
 	state_trade_capacity_mult = 0.05
 }
 
@@ -86,6 +101,11 @@ modifier_naval_flagship_triumph = {
 }
 
 # Interest-Group scoped reactions (valid in IG scope, never country-only modifiers)
+modifier_ig_overhaul_orders_dispute = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -4
+}
+
 modifier_ig_naval_modernization_support = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	interest_group_approval_add = 3
@@ -148,6 +168,11 @@ modifier_naval_home_waters_focus = {
 	country_navy_goods_cost_mult = -0.08
 }
 
+overhaul_instructor_drill = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	ship_screening_mult = 0.04
+}
+
 modifier_naval_ram_tactics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	ship_critical_hit_chance_add = 0.05
@@ -175,6 +200,7 @@ modifier_naval_design_cruiser_school = {
 	ship_movement_speed_mult = 0.06
 	ship_detection_add = 6
 	ship_supply_efficiency_mult = 0.10
+	country_navy_goods_cost_mult = 0.03
 }
 
 modifier_naval_flagship_trials_prestige = {

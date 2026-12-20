@@ -1,0 +1,65 @@
+﻿# Actual hulls and operational reports drive the Admiralty agenda.
+overhaul_trial_ironclad = {
+	OR = {
+		is_ship_type = ship_type:ship_type_early_ironclad
+		is_ship_type = ship_type:ship_type_modern_ironclad
+	}
+}
+
+overhaul_wooden_warship = {
+	OR = {
+		is_ship_type = ship_type:ship_type_ship_of_the_line
+		is_ship_type = ship_type:ship_type_frigate
+	}
+}
+
+overhaul_air_platform = {
+	OR = {
+		is_ship_type = ship_type:ship_type_seaplane_tender
+		is_ship_type = ship_type:ship_type_aircraft_carrier
+	}
+}
+
+overhaul_patrol_cruiser = {
+	OR = {
+		is_ship_type = ship_type:ship_type_iron_frigate
+		is_ship_type = ship_type:ship_type_protected_cruiser
+		is_ship_type = ship_type:ship_type_armored_cruiser
+		is_ship_type = ship_type:ship_type_light_cruiser
+	}
+}
+
+overhaul_station_strained = {
+	navy_size >= 15
+	has_port_country = yes
+	has_technology_researched = paddle_steamer
+	OR = {
+		AND = {
+			has_global_variable = mnms_active
+			has_variable = mnms_overextension
+			var:mnms_overextension >= 1
+		}
+		any_scope_fleet = { is_fleet = yes has_ship_outside_max_port_distance = yes }
+	}
+}
+
+overhaul_overseas_service = {
+	OR = {
+		AND = {
+			has_global_variable = mnms_active
+			has_variable = mnms_owned_zone_count
+			var:mnms_owned_zone_count >= 1
+		}
+		any_scope_fleet = { is_fleet = yes num_assigned_supply_ships > 0 }
+	}
+}
+
+overhaul_design_pressure = {
+	OR = {
+		has_variable = naval_arms_race_rival
+		has_variable = nte_global_near_limit_flag
+		has_variable = nte_global_over_limit_flag
+		has_variable = mnms_fonop_alert_flag
+		has_modifier = modifier_naval_arms_race_shipyard_contracts
+	}
+}

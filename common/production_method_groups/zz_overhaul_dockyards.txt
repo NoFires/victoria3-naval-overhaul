@@ -1,0 +1,24 @@
+﻿pmg_overhaul_berths = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_refining.dds"
+	ai_selection = most_profitable
+
+	production_methods = {
+		pm_overhaul_regular_berths
+		pm_overhaul_packet_clippers
+		pm_overhaul_packet_steamers
+		pm_overhaul_repair_berths
+	}
+}
+
+pmg_overhaul_slipways = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_military.dds"
+	ai_selection = most_profitable
+
+	production_methods = {
+		pm_overhaul_regular_slipways
+		pm_overhaul_export_clippers
+		pm_overhaul_export_steamers
+		pm_overhaul_wooden_docks
+		pm_overhaul_steam_docks
+	}
+}

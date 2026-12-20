@@ -12,6 +12,8 @@
 	scripted_progress_bar = naval_arms_race_progress_bar
 	scripted_button = naval_arms_race_emergency_budget_btn
 	scripted_button = naval_arms_race_diplomatic_inquiry_btn
+	scripted_button = overhaul_race_raid_btn
+	scripted_button = overhaul_race_screen_btn
 
 	widget = {
 		gui = "gui/journal_entry_widgets/overhaul_arms_race_widgets.gui"
@@ -32,6 +34,14 @@
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = overhaul_race_status_final
+				trigger = { overhaul_race_deadline = yes }
+			}
+			triggered_desc = {
+				desc = overhaul_race_status_stalled
+				trigger = { overhaul_race_stalled = yes }
+			}
+			triggered_desc = {
 				desc = je_naval_arms_race_status_treaty_escalator
 				trigger = {
 					has_variable = nte_escalator_clause_active
@@ -49,7 +59,7 @@
 					exists = var:naval_arms_race_rival
 					has_variable = overhaul_fleet_power
 					var:naval_arms_race_rival = { has_variable = overhaul_fleet_power }
-					var:overhaul_fleet_power >= var:naval_arms_race_rival.var:overhaul_fleet_power
+					var:overhaul_fleet_power > var:naval_arms_race_rival.var:overhaul_fleet_power
 				}
 			}
 			triggered_desc = {
@@ -164,226 +174,105 @@
 	}
 
 	activation_description = {
-		always = yes
+		custom_tooltip = overhaul_race_activation_tt
 	}
 
-	is_shown_when_inactive = {
-		is_country_type = recognized
-		any_scope_state = {
-			is_coastal = yes
-		}
-		navy_size >= 20
-	}
-
-	possible = {
-		OR = {
-			AND = {
-				has_technology_researched = dreadnought_tech
-				navy_size >= 40
-			}
-			# 3-Mod Soft-Compat Synergy (Mare Nostrum): Maritime Sovereignty flashpoints ignite early Ironclad/Pre-Dreadnought arms races!
-			AND = {
-				has_global_variable = mnms_active
-				has_technology_researched = ironclad_tech
-				navy_size >= 35
-				OR = {
-					has_variable = mnms_fonop_alert_flag
-					has_variable = mnms_lost_zone_cd
-				}
-			}
-		}
-		NOT = { has_variable = naval_arms_race_cooldown_var }
-		NOT = { has_variable = naval_arms_race_frozen_cd }
-		NOT = { has_variable = overhaul_arms_race_paused_by_treaty }
-		NOR = {
-			has_variable = nte_isolated_sanction_flag
-			AND = {
-				has_variable = gnl_participating_country
-				NOT = { has_variable = nte_escalator_clause_active }
-			}
-			has_variable = nte_bilateral_restricted_flag
-		}
-		custom_tooltip = {
-			text = je_naval_arms_race_need_rival_tt
-			OR = {
-				any_rival_country = {
-					is_country_alive = yes
-					any_scope_state = { is_coastal = yes }
-					navy_size >= 25
-				}
-				any_country = {
-					NOT = { this = root }
-					is_country_alive = yes
-					country_rank >= rank_value:great_power
-					any_scope_state = { is_coastal = yes }
-					navy_size >= 40
-					"relations(root)" < 20
-					NOR = {
-						has_treaty_alliance_with = { TARGET = root }
-						has_treaty_defensive_pact_with = { TARGET = root }
-					}
-				}
-			}
-		}
-	}
+	is_shown_when_inactive = { overhaul_race_visible = yes }
+	possible = { overhaul_race_can_start = yes }
 
 	immediate = {
-		set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
-		if = {
-			limit = {
-				has_global_variable = mnms_active
-				has_variable = mnms_last_fonop_rival
-				var:mnms_last_fonop_rival ?= {
-					NOT = { this = root }
-					is_country_alive = yes
-					any_scope_state = { is_coastal = yes }
-					navy_size >= 25
-					NOR = {
-						has_treaty_alliance_with = { TARGET = root }
-						has_treaty_defensive_pact_with = { TARGET = root }
-					}
-				}
-			}
-			var:mnms_last_fonop_rival = {
-				set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
-				save_scope_as = arms_race_locked_rival
-				root = {
-					set_variable = {
-						name = naval_arms_race_rival
-						value = scope:arms_race_locked_rival
-					}
-					je:je_naval_arms_race ?= {
-						add_involved_country = scope:arms_race_locked_rival
-					}
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				any_rival_country = {
-					is_country_alive = yes
-					any_scope_state = { is_coastal = yes }
-					navy_size >= 25
-				}
-			}
-			ordered_rival_country = {
-				limit = {
-					is_country_alive = yes
-					any_scope_state = { is_coastal = yes }
-					navy_size >= 25
-				}
-				order_by = overhaul_combat_fleet_power
-				position = 0
-				set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
-				save_scope_as = arms_race_locked_rival
-				prev = {
-					set_variable = {
-						name = naval_arms_race_rival
-						value = scope:arms_race_locked_rival
-					}
-					je:je_naval_arms_race ?= {
-						add_involved_country = scope:arms_race_locked_rival
-					}
-				}
-			}
-		}
-		else = {
-			ordered_country = {
-				limit = {
-					NOT = { this = root }
-					is_country_alive = yes
-					country_rank >= rank_value:great_power
-					any_scope_state = { is_coastal = yes }
-					navy_size >= 40
-					"relations(root)" < 20
-					NOR = {
-						has_treaty_alliance_with = { TARGET = root }
-						has_treaty_defensive_pact_with = { TARGET = root }
-					}
-				}
-				order_by = overhaul_combat_fleet_power
-				position = 0
-				set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
-				save_scope_as = arms_race_locked_rival
-				prev = {
-					set_variable = {
-						name = naval_arms_race_rival
-						value = scope:arms_race_locked_rival
-					}
-					je:je_naval_arms_race ?= {
-						add_involved_country = scope:arms_race_locked_rival
-					}
-				}
-			}
-		}
-		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_STARTED|country=[THIS.GetCountry.GetNameNoFormatting]"
+		overhaul_refresh_competitor = yes
+		overhaul_lock_rival = yes
+		debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('overhaul_log_year')|0].[THIS.ScriptValue('overhaul_log_month')|0]|event=ARMS_RACE_STARTED|country=[THIS.GetCountry.GetNameNoFormatting]"
 	}
 
 	on_monthly_pulse = {
 		effect = {
-			set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
-			# 3-Mod Synergy (Mare Nostrum): consume Show of Force surge flag for decisive Arms Race momentum
+			overhaul_refresh_competitor = yes
 			if = {
 				limit = {
-					has_global_variable = mnms_active
-					has_variable = mnms_show_of_force_surge_flag
+					exists = var:naval_arms_race_rival
+					var:naval_arms_race_rival = { overhaul_rival_eligible = yes }
 				}
-				remove_variable = mnms_show_of_force_surge_flag
-				je:je_naval_arms_race ?= {
-					add_progress = { value = 8 name = naval_arms_race_progress_bar }
-				}
-			}
-			# Re-acquire rival if locked opponent collapsed, lost coast, or allied with us
-			if = {
-				limit = {
-					OR = {
-						NOT = { exists = var:naval_arms_race_rival }
-						var:naval_arms_race_rival = {
-							OR = {
-								is_country_alive = no
-								NOT = { any_scope_state = { is_coastal = yes } }
-								has_treaty_alliance_with = { TARGET = root }
-							}
-						}
-					}
-				}
-				remove_variable = naval_arms_race_rival
+				var:naval_arms_race_rival = { overhaul_refresh_competitor = yes }
 				if = {
 					limit = {
-						any_rival_country = {
-							is_country_alive = yes
-							any_scope_state = { is_coastal = yes }
-							navy_size >= 25
-						}
+						has_global_variable = mnms_active
+						has_variable = mnms_show_of_force_surge_flag
+						overhaul_race_frozen = no
 					}
-					ordered_rival_country = {
+					remove_variable = mnms_show_of_force_surge_flag
+					scope:journal_entry = {
+						add_progress = { value = 8 name = naval_arms_race_progress_bar }
+					}
+				}
+				scope:journal_entry = { overhaul_track_stall = yes }
+				overhaul_order_response = yes
+			}
+			else = {
+				# A replacement opponent does not inherit a near-victory or a credit dispute.
+				if = {
+					limit = { exists = var:naval_arms_race_rival }
+					scope:journal_entry = { remove_involved_country = root.var:naval_arms_race_rival }
+				}
+				overhaul_end_race = yes
+				remove_variable = mnms_show_of_force_surge_flag
+				scope:journal_entry = {
+					remove_variable = overhaul_orders_rival
+					if = {
+						limit = { root = { has_modifier = modifier_naval_arms_race_diplomatic_restraint } }
+						set_variable = overhaul_talks_lapsed
+					}
+					set_bar_progress = { value = 50 name = naval_arms_race_progress_bar }
+				}
+				overhaul_lock_rival = yes
+			}
+			# The second hearing concerns a promise made in the first one.
+			if = {
+				limit = { overhaul_orders_current = yes }
+				if = {
+					limit = { scope:journal_entry = { NOT = { has_variable = overhaul_orders_reviewed } } }
+					if = {
+						limit = { scaled_debt < 0.35 }
+						scope:journal_entry = { set_variable = overhaul_orders_below_limit }
+					}
+					else_if = {
 						limit = {
-							is_country_alive = yes
-							any_scope_state = { is_coastal = yes }
-							navy_size >= 25
+							scaled_debt >= 0.35
+							scope:journal_entry = { has_variable = overhaul_orders_below_limit }
 						}
-						order_by = overhaul_combat_fleet_power
-						position = 0
-						set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
-						save_scope_as = arms_race_locked_rival
-						prev = {
-							set_variable = {
-								name = naval_arms_race_rival
-								value = scope:arms_race_locked_rival
-							}
-							je:je_naval_arms_race ?= {
-								add_involved_country = scope:arms_race_locked_rival
-							}
-						}
+						scope:journal_entry = { set_variable = overhaul_orders_reviewed }
+						trigger_event = { id = naval_overhaul.16 popup = yes }
 					}
 				}
-			}
-			else_if = {
-				limit = { exists = var:naval_arms_race_rival }
-				var:naval_arms_race_rival = {
-					set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
+				else_if = {
+					limit = {
+						scaled_debt >= 0.50
+						scope:journal_entry = { has_variable = overhaul_orders_pledged }
+					}
+					scope:journal_entry = {
+						remove_variable = overhaul_orders_pledged
+						set_variable = overhaul_orders_crisis
+					}
+					trigger_event = { id = naval_overhaul.17 popup = yes }
 				}
 			}
+		}
+	}
+
+	outcome = {
+		header = je_naval_arms_race_treaty_freeze_header
+		effect_header = je_naval_arms_race_treaty_freeze_effect_header
+		color = "blue_negative"
+		conclusion_desc = je_naval_arms_race_treaty_freeze_desc
+		trigger = { overhaul_race_frozen = yes }
+		effect = {
+			overhaul_end_race = yes
+			set_variable = {
+				name = naval_arms_race_frozen_cd
+				months = 12
+			}
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('overhaul_log_year')|0].[THIS.ScriptValue('overhaul_log_month')|0]|event=ARMS_RACE_FROZEN_BY_TREATY|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 
@@ -391,8 +280,9 @@
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
 		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
+		conclusion_desc = je_naval_arms_race_victory_desc
 		trigger = {
+			custom_tooltip = { text = overhaul_race_contested_tt overhaul_race_contested = yes }
 			custom_tooltip = {
 				text = je_naval_arms_race_win_bar_tt
 				scope:journal_entry = {
@@ -401,7 +291,8 @@
 			}
 		}
 		effect = {
-			remove_variable = naval_arms_race_rival
+			overhaul_record_settlement = { LOSER = var:naval_arms_race_rival }
+			overhaul_end_race = yes
 			set_variable = {
 				name = naval_arms_race_cooldown_var
 				months = 60
@@ -418,7 +309,7 @@
 				limit = { has_global_variable = nte_mod_loaded }
 				custom_tooltip = je_naval_arms_race_win_nte_tt
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_COMPLETED|country=[THIS.GetCountry.GetNameNoFormatting]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('overhaul_log_year')|0].[THIS.ScriptValue('overhaul_log_month')|0]|event=ARMS_RACE_COMPLETED|country=[THIS.GetCountry.GetNameNoFormatting]"
 			trigger_event = {
 				id = naval_overhaul.1
 				popup = yes
@@ -433,6 +324,11 @@
 		conclusion_desc = je_naval_arms_race_detente_desc
 		trigger = {
 			has_modifier = modifier_naval_arms_race_diplomatic_restraint
+			custom_tooltip = { text = overhaul_race_contested_tt overhaul_race_contested = yes }
+			custom_tooltip = {
+				text = overhaul_talks_current_tt
+				scope:journal_entry = { NOT = { has_variable = overhaul_talks_lapsed } }
+			}
 			exists = var:naval_arms_race_rival
 			NOT = { has_war_with = var:naval_arms_race_rival }
 			"relations(var:naval_arms_race_rival)" >= 20
@@ -474,6 +370,7 @@
 				limit = {
 					has_global_variable = nte_mod_loaded
 					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
 				}
 				custom_tooltip = je_naval_arms_race_detente_nte_tt
 				hidden_effect = {
@@ -484,7 +381,7 @@
 					}
 				}
 			}
-			remove_variable = naval_arms_race_rival
+			overhaul_end_race = yes
 			set_variable = {
 				name = naval_arms_race_cooldown_var
 				months = 60
@@ -493,7 +390,7 @@
 				name = modifier_naval_arms_race_detente
 				days = 1095
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_DETENTE|country=[THIS.GetCountry.GetNameNoFormatting]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('overhaul_log_year')|0].[THIS.ScriptValue('overhaul_log_month')|0]|event=ARMS_RACE_DETENTE|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 
@@ -503,6 +400,7 @@
 		color = "red_negative"
 		conclusion_desc = je_naval_arms_race_defeat_desc
 		trigger = {
+			custom_tooltip = { text = overhaul_race_contested_tt overhaul_race_contested = yes }
 			custom_tooltip = {
 				text = je_naval_arms_race_lose_bar_tt
 				scope:journal_entry = {
@@ -511,7 +409,8 @@
 			}
 		}
 		effect = {
-			remove_variable = naval_arms_race_rival
+			overhaul_record_settlement = { LOSER = root }
+			overhaul_end_race = yes
 			set_variable = {
 				name = naval_arms_race_cooldown_var
 				months = 48
@@ -524,6 +423,15 @@
 				limit = { has_global_variable = mnms_active }
 				custom_tooltip = je_naval_arms_race_lose_mnms_tt
 			}
+			if = {
+				limit = { has_global_variable = nte_mod_loaded }
+				custom_tooltip = je_naval_arms_race_lose_nte_tt
+			}
+			set_variable = {
+				name = overhaul_rebuild_goal
+				value = var:overhaul_rematch_goal
+				days = 1095
+			}
 			add_modifier = {
 				name = modifier_naval_arms_race_defeat
 				days = 1095
@@ -534,37 +442,7 @@
 					days = 1095
 				}
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_LOST|country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-	}
-
-	outcome = {
-		header = je_naval_arms_race_treaty_freeze_header
-		effect_header = je_naval_arms_race_treaty_freeze_effect_header
-		color = "blue_negative"
-		conclusion_desc = je_naval_arms_race_treaty_freeze_desc
-		trigger = {
-			OR = {
-				has_variable = overhaul_arms_race_paused_by_treaty
-				has_variable = nte_isolated_sanction_flag
-				AND = {
-					has_variable = gnl_participating_country
-					NOT = { has_variable = nte_escalator_clause_active }
-				}
-				has_variable = nte_bilateral_restricted_flag
-			}
-		}
-		effect = {
-			remove_variable = naval_arms_race_rival
-			set_variable = {
-				name = naval_arms_race_frozen_cd
-				months = 12
-			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_FROZEN_BY_TREATY|country=[THIS.GetCountry.GetNameNoFormatting]"
-			if = {
-				limit = { has_modifier = modifier_naval_arms_race_focus }
-				remove_modifier = modifier_naval_arms_race_focus
-			}
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('overhaul_log_year')|0].[THIS.ScriptValue('overhaul_log_month')|0]|event=ARMS_RACE_LOST|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 
@@ -576,20 +454,20 @@
 		trigger = {
 			OR = {
 				navy_size < 35
-				NOT = { exists = var:naval_arms_race_rival }
+				custom_tooltip = {
+					text = overhaul_race_no_rival_tt
+					NOT = { exists = var:naval_arms_race_rival }
+					overhaul_race_has_candidate = no
+				}
 			}
 		}
 		effect = {
-			remove_variable = naval_arms_race_rival
+			overhaul_end_race = yes
 			set_variable = {
 				name = naval_arms_race_cooldown_var
 				months = 24
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_ABORTED_SHRINK|country=[THIS.GetCountry.GetNameNoFormatting]"
-			if = {
-				limit = { has_modifier = modifier_naval_arms_race_focus }
-				remove_modifier = modifier_naval_arms_race_focus
-			}
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('overhaul_log_year')|0].[THIS.ScriptValue('overhaul_log_month')|0]|event=ARMS_RACE_ABORTED_SHRINK|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 
@@ -597,14 +475,14 @@
 		header = JOURNAL_ENTRY_TIMEOUT
 		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
 		flags = { timeout }
-		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		conclusion_desc = je_naval_arms_race_timeout_desc
 		effect = {
-			remove_variable = naval_arms_race_rival
+			overhaul_end_race = yes
 			set_variable = {
 				name = naval_arms_race_cooldown_var
 				months = 24
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=ARMS_RACE_TIMED_OUT|country=[THIS.GetCountry.GetNameNoFormatting]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('overhaul_log_year')|0].[THIS.ScriptValue('overhaul_log_month')|0]|event=ARMS_RACE_TIMED_OUT|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 
@@ -619,11 +497,7 @@
 			}
 		}
 		effect = {
-			remove_variable = naval_arms_race_rival
-			if = {
-				limit = { has_modifier = modifier_naval_arms_race_focus }
-				remove_modifier = modifier_naval_arms_race_focus
-			}
+			overhaul_end_race = yes
 		}
 	}
 

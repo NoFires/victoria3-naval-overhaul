@@ -1,0 +1,51 @@
+﻿# Monthly estimates and event-driven updates share one policy. Fixed limits
+# survive new deployments, switching the cap off, and loading an existing save.
+overhaul_supply_refresh = {
+	if = {
+		limit = { NOT = { has_variable = overhaul_supply_cap_initialized } }
+		set_variable = overhaul_supply_cap_initialized
+		set_variable = overhaul_supply_cap_enabled
+		set_variable = overhaul_supply_cap_auto
+	}
+	set_variable = { name = overhaul_supply_plan value = overhaul_supply_demand }
+	set_variable = {
+		name = overhaul_supply_advice
+		value = { value = var:overhaul_supply_plan multiply = 1.5 ceiling = yes }
+	}
+	if = {
+		limit = { has_variable = overhaul_supply_cap_enabled has_variable = overhaul_supply_cap_auto }
+		if = {
+			limit = { has_variable = overhaul_supply_cap_lean }
+			set_variable = {
+				name = overhaul_supply_cap_target
+				value = overhaul_supply_lean_target
+			}
+		}
+		else = {
+			set_variable = { name = overhaul_supply_cap_target value = var:overhaul_supply_advice }
+		}
+	}
+}
+
+# Count the entire stock, including ships at sea. Never decommission a surplus.
+overhaul_supply_apply_cap = {
+	if = {
+		limit = {
+			has_variable = overhaul_supply_cap_enabled
+			has_variable = overhaul_supply_cap_target
+			scope:current_supply >= var:overhaul_supply_cap_target
+		}
+		set_variable = overhaul_supply_cap_paused
+		if = {
+			limit = { NOT = { has_modifier = modifier_overhaul_supply_ship_cap_paused } }
+			add_modifier = { name = modifier_overhaul_supply_ship_cap_paused }
+		}
+	}
+	else = {
+		remove_variable = overhaul_supply_cap_paused
+		if = {
+			limit = { has_modifier = modifier_overhaul_supply_ship_cap_paused }
+			remove_modifier = modifier_overhaul_supply_ship_cap_paused
+		}
+	}
+}

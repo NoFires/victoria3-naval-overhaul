@@ -135,24 +135,36 @@ naval_overhaul.2 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
 	trigger = {
-		navy_size >= 30
-		OR = {
-			has_technology_researched = submarine
-			has_technology_researched = dreadnought_tech
-		}
+		navy_size >= 25
 		NOT = { has_variable = naval_overhaul_exercise_cooldown }
+		OR = {
+			has_variable = overhaul_exercise_report
+			AND = {
+				has_variable = overhaul_story_defeat
+				OR = { has_technology_researched = submarine has_technology_researched = dreadnought_tech }
+			}
+		}
 	}
 
 	immediate = {
-		set_variable = {
-			name = naval_overhaul_exercise_cooldown
-			days = 1825
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = naval_overhaul_exercise_cooldown days = 1095 }
+		remove_variable = overhaul_story_defeat
+		set_variable = { name = overhaul_exercise_reason value = 0 days = 120 }
+		if = {
+			limit = { has_variable = overhaul_exercise_report }
+			set_variable = { name = overhaul_exercise_reason value = var:overhaul_exercise_report days = 120 }
 		}
+		remove_variable = overhaul_exercise_report
 	}
 
 	option = {
 		name = naval_overhaul.2.a
 		default_option = yes
+		if = {
+			limit = { has_modifier = modifier_naval_victory_morale }
+			remove_modifier = modifier_naval_victory_morale
+		}
 		add_modifier = {
 			name = modifier_naval_victory_morale
 			days = 730
@@ -185,6 +197,15 @@ naval_overhaul.2 = {
 
 	option = {
 		name = naval_overhaul.2.b
+		if = {
+			limit = { has_modifier = modifier_naval_submarine_crisis_mobilization }
+			custom_tooltip = overhaul_story_2_demobilize
+			remove_modifier = modifier_naval_submarine_crisis_mobilization
+		}
+		if = {
+			limit = { has_modifier = modifier_naval_construction_boom }
+			remove_modifier = modifier_naval_construction_boom
+		}
 		add_modifier = {
 			name = modifier_naval_construction_boom
 			days = 730
@@ -232,21 +253,23 @@ naval_overhaul.4 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
 	trigger = {
+		has_variable = overhaul_convoy_losses
 		has_technology_researched = submarine
 		navy_size >= 25
 		NOT = { has_variable = naval_overhaul_sub_crisis_cd }
 	}
 
 	immediate = {
-		set_variable = {
-			name = naval_overhaul_sub_crisis_cd
-			days = 3650
-		}
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = naval_overhaul_sub_crisis_cd days = 1825 }
+		set_variable = { name = overhaul_reported_losses value = var:overhaul_convoy_losses days = 120 }
+		remove_variable = overhaul_convoy_losses
 	}
 
 	option = {
 		name = naval_overhaul.4.a
 		default_option = yes
+		custom_tooltip = overhaul_story_4_a
 		add_modifier = {
 			name = modifier_naval_convoy_doctrine_reform
 			days = 1095
@@ -287,6 +310,7 @@ naval_overhaul.4 = {
 
 	option = {
 		name = naval_overhaul.4.b
+		custom_tooltip = overhaul_story_4_b
 		add_modifier = {
 			name = modifier_naval_submarine_crisis_mobilization
 			days = 1095
@@ -326,13 +350,17 @@ naval_overhaul.5 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
 	trigger = {
+		has_variable = overhaul_range_data
 		has_technology_researched = carrier_tech
-		navy_size >= 30
-		NOT = { has_variable = naval_overhaul_radar_breakthrough_done }
+		navy_size >= 25
+		NOT = { has_variable = overhaul_radar_cd }
+		any_scope_ship = { overhaul_air_platform = yes }
 	}
 
 	immediate = {
-		set_variable = naval_overhaul_radar_breakthrough_done
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = overhaul_radar_cd days = 1825 }
+		remove_variable = overhaul_range_data
 	}
 
 	option = {
@@ -365,6 +393,10 @@ naval_overhaul.5 = {
 
 	option = {
 		name = naval_overhaul.5.b
+		if = {
+			limit = { has_modifier = modifier_naval_arms_race_focus }
+			remove_modifier = modifier_naval_arms_race_focus
+		}
 		add_modifier = {
 			name = modifier_naval_arms_race_focus
 			days = 1095
@@ -402,18 +434,24 @@ naval_overhaul.6 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
 	trigger = {
+		has_variable = overhaul_air_delivery
 		has_technology_researched = military_aviation
 		navy_size >= 25
-		NOT = { has_variable = naval_overhaul_aviation_trials_done }
+		NOT = { has_variable = overhaul_aviation_cd }
+		any_scope_ship = { overhaul_air_platform = yes }
 	}
 
 	immediate = {
-		set_variable = naval_overhaul_aviation_trials_done
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = overhaul_aviation_cd days = 1825 }
+		remove_variable = overhaul_air_delivery
 	}
 
 	option = {
 		name = naval_overhaul.6.a
 		default_option = yes
+		custom_tooltip = overhaul_story_6_a
+		hidden_effect = { set_variable = { name = overhaul_range_data days = 1460 } }
 		add_modifier = {
 			name = modifier_naval_aviation_pioneers
 			days = 1460
@@ -444,6 +482,8 @@ naval_overhaul.6 = {
 
 	option = {
 		name = naval_overhaul.6.b
+		custom_tooltip = overhaul_story_6_b
+		hidden_effect = { set_variable = { name = overhaul_aviation_observer days = 1460 } }
 		add_modifier = {
 			name = modifier_naval_victory_morale
 			days = 1095
@@ -507,6 +547,191 @@ naval_overhaul.7 = {
 			modifier = {
 				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
 				add = 25
+			}
+		}
+	}
+}
+
+# Event 16: Review of emergency orders after debt crosses the race penalty threshold.
+naval_overhaul.16 = {
+	type = country_event
+	placement = root
+	title = naval_overhaul.16.t
+	desc = naval_overhaul.16.d
+	flavor = naval_overhaul.16.f
+	duration = 1
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/overhaul_ironclad_dockyard_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		overhaul_orders_pending = yes
+	}
+
+	option = {
+		name = naval_overhaul.16.a
+		default_option = yes
+		if = {
+			limit = { overhaul_orders_pending = yes }
+			je:je_naval_arms_race ?= { set_variable = overhaul_orders_pledged }
+			custom_tooltip = naval_overhaul.16.keep_tt
+		}
+		else = { custom_tooltip = naval_overhaul.16.lapsed_tt }
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					exists = var:naval_arms_race_rival
+					has_war_with = var:naval_arms_race_rival
+				}
+				add = 80
+			}
+		}
+	}
+
+	option = {
+		name = naval_overhaul.16.b
+		trigger = { overhaul_orders_pending = yes }
+		if = {
+			limit = { overhaul_orders_pending = yes }
+			remove_modifier = modifier_naval_arms_race_emergency_budget
+			add_modifier = {
+				name = modifier_naval_arms_race_diplomatic_restraint
+				days = 365
+			}
+			je:je_naval_arms_race ?= {
+				remove_variable = overhaul_orders_rival
+				hidden_effect = { remove_variable = overhaul_talks_lapsed }
+				add_progress = { value = -10 name = naval_arms_race_progress_bar }
+			}
+			if = {
+				limit = { NOT = { has_war_with = var:naval_arms_race_rival } }
+				change_relations = { country = var:naval_arms_race_rival value = 10 }
+			}
+			custom_tooltip = naval_overhaul.16.recall_tt
+		}
+		else = { custom_tooltip = naval_overhaul.16.lapsed_tt }
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						scaled_debt >= 0.50
+					}
+				}
+				add = 100
+			}
+			modifier = {
+				trigger = {
+					exists = var:naval_arms_race_rival
+					NOT = { has_war_with = var:naval_arms_race_rival }
+					"relations(var:naval_arms_race_rival)" >= 10
+				}
+				add = 40
+			}
+		}
+	}
+}
+
+# Event 17: The Admiralty honoured the orders but credit has since run short.
+naval_overhaul.17 = {
+	type = country_event
+	placement = root
+	title = naval_overhaul.17.t
+	desc = naval_overhaul.17.d
+	flavor = naval_overhaul.17.f
+	duration = 1
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/overhaul_ironclad_dockyard_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = { overhaul_orders_crisis_pending = yes }
+
+	option = {
+		name = naval_overhaul.17.a
+		default_option = yes
+		if = {
+			limit = { overhaul_orders_crisis_pending = yes }
+			je:je_naval_arms_race ?= { remove_variable = overhaul_orders_rival }
+			custom_tooltip = naval_overhaul.17.priority_tt
+			ig:ig_industrialists ?= {
+				if = {
+					limit = { NOT = { has_modifier = modifier_ig_overhaul_orders_dispute } }
+					add_modifier = { name = modifier_ig_overhaul_orders_dispute days = 365 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				custom_tooltip = naval_overhaul.17.treaty_tt
+				hidden_effect = {
+					change_global_variable = { name = gnl_treaty_stability add = -2 }
+					if = {
+						limit = { global_var:gnl_treaty_stability < 0 }
+						set_global_variable = { name = gnl_treaty_stability value = 0 }
+					}
+				}
+			}
+		}
+		else = { custom_tooltip = naval_overhaul.16.lapsed_tt }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					exists = var:naval_arms_race_rival
+					has_war_with = var:naval_arms_race_rival
+				}
+				add = 90
+			}
+			modifier = {
+				trigger = { je:je_naval_arms_race ?= { "scripted_bar_progress(naval_arms_race_progress_bar)" <= 10 } }
+				add = 120
+			}
+		}
+	}
+
+	option = {
+		name = naval_overhaul.17.b
+		trigger = { overhaul_orders_crisis_pending = yes }
+		if = {
+			limit = { overhaul_orders_crisis_pending = yes }
+			remove_modifier = modifier_naval_arms_race_emergency_budget
+			je:je_naval_arms_race ?= {
+				remove_variable = overhaul_orders_rival
+				add_progress = { value = -10 name = naval_arms_race_progress_bar }
+			}
+			ig:ig_armed_forces ?= {
+				if = {
+					limit = { NOT = { has_modifier = modifier_ig_overhaul_orders_dispute } }
+					add_modifier = { name = modifier_ig_overhaul_orders_dispute days = 365 }
+				}
+			}
+			custom_tooltip = naval_overhaul.17.suspend_tt
+		}
+		else = { custom_tooltip = naval_overhaul.16.lapsed_tt }
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = { OR = { in_default = yes scaled_debt >= 0.65 } }
+				add = 120
+			}
+			modifier = {
+				trigger = {
+					has_variable = gnl_participating_country
+					has_global_variable = gnl_treaty_stability
+					global_var:gnl_treaty_stability < 55
+				}
+				add = 40
 			}
 		}
 	}

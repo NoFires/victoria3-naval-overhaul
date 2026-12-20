@@ -1,0 +1,48 @@
+﻿overhaul_orders_current = {
+	has_modifier = modifier_naval_arms_race_emergency_budget
+	has_journal_entry = je_naval_arms_race
+	navy_size >= 35
+	any_scope_state = { is_coastal = yes }
+	exists = var:naval_arms_race_rival
+	var:naval_arms_race_rival ?= {
+		is_country_alive = yes
+		any_scope_state = { is_coastal = yes }
+		NOT = { has_treaty_alliance_with = { TARGET = root } }
+		NOT = { has_treaty_defensive_pact_with = { TARGET = root } }
+		NOT = { has_variable = nte_mothballed_fleet_flag }
+	}
+	je:je_naval_arms_race ?= {
+		exists = var:overhaul_orders_rival
+		var:overhaul_orders_rival ?= root.var:naval_arms_race_rival
+		"scripted_bar_progress(naval_arms_race_progress_bar)" > 0
+		"scripted_bar_progress(naval_arms_race_progress_bar)" < 100
+	}
+	NOR = {
+		has_variable = overhaul_arms_race_paused_by_treaty
+		has_variable = nte_isolated_sanction_flag
+		has_variable = nte_mothballed_fleet_flag
+		AND = {
+			has_variable = gnl_participating_country
+			NOT = { has_variable = nte_escalator_clause_active }
+		}
+		has_variable = nte_bilateral_restricted_flag
+	}
+}
+
+overhaul_orders_pending = {
+	overhaul_orders_current = yes
+	scaled_debt >= 0.35
+	je:je_naval_arms_race ?= {
+		has_variable = overhaul_orders_reviewed
+		NOR = {
+			has_variable = overhaul_orders_pledged
+			has_variable = overhaul_orders_crisis
+		}
+	}
+}
+
+overhaul_orders_crisis_pending = {
+	overhaul_orders_current = yes
+	scaled_debt >= 0.50
+	je:je_naval_arms_race ?= { has_variable = overhaul_orders_crisis }
+}

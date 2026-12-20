@@ -1,0 +1,141 @@
+﻿# Only contenders need the extra breakdown. Keep it out of the per-country and UI loops.
+overhaul_refresh_competitor = {
+	set_variable = { name = overhaul_fleet_power value = overhaul_combat_fleet_power }
+	set_variable = { name = overhaul_line_generation value = overhaul_line_generation }
+	set_local_variable = { name = overhaul_line value = 0 }
+	set_local_variable = { name = overhaul_raiders value = 0 }
+	set_local_variable = { name = overhaul_screens value = 0 }
+	remove_variable = overhaul_has_submarines
+	remove_variable = overhaul_has_destroyers
+	every_scope_ship = {
+		if = {
+			limit = { overhaul_modern_line_ship = yes }
+			change_local_variable = { name = overhaul_line add = 1 }
+		}
+		else_if = {
+			limit = { overhaul_raider = yes }
+			change_local_variable = { name = overhaul_raiders add = 1 }
+			if = {
+				limit = { is_ship_type = ship_type:ship_type_submarine }
+				prev = { set_variable = overhaul_has_submarines }
+			}
+		}
+		else_if = {
+			limit = { overhaul_screen = yes }
+			change_local_variable = { name = overhaul_screens add = 1 }
+			if = {
+				limit = { is_ship_type = ship_type:ship_type_destroyer }
+				prev = { set_variable = overhaul_has_destroyers }
+			}
+		}
+	}
+	set_variable = { name = overhaul_line_count value = local_var:overhaul_line }
+	set_variable = { name = overhaul_raider_count value = local_var:overhaul_raiders }
+	set_variable = { name = overhaul_screen_count value = local_var:overhaul_screens }
+}
+
+overhaul_lock_rival = {
+	if = {
+		limit = { overhaul_artery_rival = yes }
+		var:mnms_last_fonop_rival = { save_temporary_scope_as = overhaul_race_candidate }
+	}
+	else_if = {
+		limit = { any_rival_country = { navy_size >= 25 overhaul_rival_eligible = yes overhaul_rematch_ready = yes } }
+		ordered_rival_country = {
+			limit = { navy_size >= 25 overhaul_rival_eligible = yes overhaul_rematch_ready = yes }
+			order_by = overhaul_rival_threat
+			position = 0
+			save_temporary_scope_as = overhaul_race_candidate
+		}
+	}
+	else_if = {
+		limit = { any_country = { overhaul_great_power_rival = yes } }
+		ordered_country = {
+			limit = { overhaul_great_power_rival = yes }
+			order_by = overhaul_rival_threat
+			position = 0
+			save_temporary_scope_as = overhaul_race_candidate
+		}
+	}
+	if = {
+		limit = { exists = scope:overhaul_race_candidate }
+		set_variable = { name = naval_arms_race_rival value = scope:overhaul_race_candidate }
+		scope:overhaul_race_candidate = { overhaul_refresh_competitor = yes }
+		scope:journal_entry = {
+			add_involved_country = scope:overhaul_race_candidate
+			set_variable = { name = overhaul_last_score value = 50 }
+			set_variable = { name = overhaul_stall_months value = 0 }
+		}
+	}
+}
+
+overhaul_record_settlement = {
+	set_variable = { name = overhaul_settled_with value = var:naval_arms_race_rival }
+	set_variable = { name = overhaul_losing_admiralty value = $LOSER$ }
+	set_variable = {
+		name = overhaul_rematch_goal
+		value = { value = $LOSER$.var:overhaul_fleet_power multiply = 1.10 min = 1 ceiling = yes }
+	}
+}
+
+overhaul_stand_down = {
+	if = { limit = { has_modifier = overhaul_raid_orders } remove_modifier = overhaul_raid_orders }
+	if = { limit = { has_modifier = overhaul_screen_orders } remove_modifier = overhaul_screen_orders }
+}
+
+overhaul_end_race = {
+	overhaul_stand_down = yes
+	remove_variable = overhaul_tactical_order
+	remove_variable = overhaul_redeployment
+	remove_variable = naval_arms_race_rival
+}
+
+# In the journal entry. A four-month standstill merits one reminder, with no repeat event.
+overhaul_track_stall = {
+	if = {
+		limit = {
+			has_variable = overhaul_last_score
+			"scripted_bar_progress(naval_arms_race_progress_bar)" = var:overhaul_last_score
+		}
+		change_variable = { name = overhaul_stall_months add = 1 }
+	}
+	else = { set_variable = { name = overhaul_stall_months value = 0 } }
+	set_variable = { name = overhaul_last_score value = "scripted_bar_progress(naval_arms_race_progress_bar)" }
+}
+
+# A threatened admiralty can redirect the next six months of procurement.
+overhaul_order_response = {
+	if = {
+		limit = {
+			overhaul_race_frozen = no
+			OR = {
+				has_modifier = modifier_naval_arms_race_emergency_budget
+				has_modifier = overhaul_raid_orders
+			}
+			exists = var:naval_arms_race_rival
+			var:naval_arms_race_rival = {
+				is_player = no
+				in_default = no
+				scaled_debt < 0.35
+				has_technology_researched = sea_lane_strategies
+				overhaul_race_frozen = no
+				NOT = { has_variable = overhaul_counter_orders }
+			}
+		}
+		var:naval_arms_race_rival = { set_variable = { name = overhaul_counter_orders days = 180 } }
+	}
+}
+
+overhaul_review_reconstruction = {
+	if = {
+		limit = {
+			has_modifier = modifier_naval_arms_race_defeat
+			overhaul_can_project = yes
+			in_default = no
+			scaled_debt < 0.35
+			var:overhaul_fleet_power >= var:overhaul_rebuild_goal
+		}
+		remove_modifier = modifier_naval_arms_race_defeat
+		remove_variable = overhaul_rebuild_goal
+	}
+}

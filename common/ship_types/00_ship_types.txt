@@ -9,10 +9,12 @@ ship_type_ship_of_the_line = {
 
     is_obsolete = {
         has_technology_researched = ironclad_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_ship_of_the_line LIST = overhaul_exported_ship_of_the_line_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = monitor_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_ship_of_the_line LIST = overhaul_exported_ship_of_the_line_buyers }
     }
 
     vulnerability_exploitation = 65
@@ -134,10 +136,12 @@ ship_type_monitor = {
             has_technology_researched = monitor_tech
             has_technology_researched = pre_dreadnought_tech
         }
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_monitor LIST = overhaul_exported_monitor_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_monitor LIST = overhaul_exported_monitor_buyers }
     }
 
     vulnerability_exploitation = 50
@@ -271,10 +275,12 @@ ship_type_early_ironclad = {
 
     is_obsolete = {
         has_technology_researched = monitor_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_early_ironclad LIST = overhaul_exported_early_ironclad_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = pre_dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_early_ironclad LIST = overhaul_exported_early_ironclad_buyers }
     }
 
     vulnerability_exploitation = 75
@@ -405,10 +411,12 @@ ship_type_coastal_defense_ship = {
 
     is_obsolete = {
         has_technology_researched = pre_dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_coastal_defense_ship LIST = overhaul_exported_coastal_defense_ship_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_coastal_defense_ship LIST = overhaul_exported_coastal_defense_ship_buyers }
     }
 
     vulnerability_exploitation = 55
@@ -546,10 +554,12 @@ ship_type_modern_ironclad = {
 
     is_obsolete = {
         has_technology_researched = pre_dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_modern_ironclad LIST = overhaul_exported_modern_ironclad_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_modern_ironclad LIST = overhaul_exported_modern_ironclad_buyers }
     }
 
     vulnerability_exploitation = 90
@@ -685,10 +695,12 @@ ship_type_pre_dreadnought = {
 
     is_obsolete = {
         has_technology_researched = dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_pre_dreadnought LIST = overhaul_exported_pre_dreadnought_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = battleship_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_pre_dreadnought LIST = overhaul_exported_pre_dreadnought_buyers }
     }
 
     vulnerability_exploitation = 125
@@ -817,6 +829,7 @@ ship_type_dreadnought = {
 
     is_obsolete = {
         has_technology_researched = battleship_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_dreadnought LIST = overhaul_exported_dreadnought_buyers }
     }
 
     ship_group = ship_group_capital_ships
@@ -1103,10 +1116,12 @@ ship_type_frigate = {
 
     is_obsolete = {
         has_technology_researched = ironclad_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_frigate LIST = overhaul_exported_frigate_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = monitor_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_frigate LIST = overhaul_exported_frigate_buyers }
     }
 
     vulnerability_exploitation = 45
@@ -1221,10 +1236,12 @@ ship_type_iron_frigate = {
 
     is_obsolete = {
         has_technology_researched = sea_lane_strategies
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_iron_frigate LIST = overhaul_exported_iron_frigate_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = pre_dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_iron_frigate LIST = overhaul_exported_iron_frigate_buyers }
     }
 
     vulnerability_exploitation = 75
@@ -1349,10 +1366,12 @@ ship_type_early_troop_ship = {
 
     is_obsolete = {
         has_technology_researched = ironclad_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_early_troop_ship LIST = overhaul_exported_early_troop_ship_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = monitor_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_early_troop_ship LIST = overhaul_exported_early_troop_ship_buyers }
     }
 
     modifier = {
@@ -1562,10 +1581,12 @@ ship_type_protected_cruiser = {
 
     is_obsolete = {
         has_technology_researched = pre_dreadnought_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_protected_cruiser LIST = overhaul_exported_protected_cruiser_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = battleship_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_protected_cruiser LIST = overhaul_exported_protected_cruiser_buyers }
     }
 
     vulnerability_exploitation = 100
@@ -1698,6 +1719,7 @@ ship_type_armored_cruiser = {
 
     is_obsolete = {
         has_technology_researched = battleship_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_armored_cruiser LIST = overhaul_exported_armored_cruiser_buyers }
     }
 
     vulnerability_exploitation = 125
@@ -1961,6 +1983,7 @@ ship_type_seaplane_tender = {
 
     is_obsolete = {
         has_technology_researched = carrier_tech
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_seaplane_tender LIST = overhaul_exported_seaplane_tender_buyers }
     }
 
     vulnerability_exploitation = 110
@@ -2226,10 +2249,12 @@ ship_type_torpedo_boat = {
 
     is_obsolete = {
         has_technology_researched = sea_lane_strategies
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_torpedo_boat LIST = overhaul_exported_torpedo_boat_buyers }
     }
 
     is_very_obsolete = {
         has_technology_researched = destroyer
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_torpedo_boat LIST = overhaul_exported_torpedo_boat_buyers }
     }
 
     vulnerability_exploitation = 90
@@ -2358,6 +2383,7 @@ ship_type_torpedo_boat_destroyer = {
 
     is_obsolete = {
         has_technology_researched = destroyer
+        overhaul_can_retire_ship_class = { HULL = ship_type:ship_type_torpedo_boat_destroyer LIST = overhaul_exported_torpedo_boat_destroyer_buyers }
     }
 
     vulnerability_exploitation = 125

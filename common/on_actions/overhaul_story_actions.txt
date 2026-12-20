@@ -1,0 +1,173 @@
+﻿# Choice-dependent papers come before the Admiralty only while the facts are current.
+on_naval_battle_lost = {
+	on_actions = {
+		overhaul_story_defeat_report
+		overhaul_air_report
+	}
+}
+
+on_our_supply_ships_raided = {
+	on_actions = { overhaul_story_convoy_loss }
+}
+
+overhaul_story_defeat_report = {
+	trigger = { navy_size >= 15 }
+	effect = { set_variable = { name = overhaul_story_defeat days = 540 } }
+}
+
+overhaul_air_report = {
+	trigger = { has_variable = overhaul_aviation_observer }
+	effect = {
+		remove_variable = overhaul_aviation_observer
+		set_variable = { name = overhaul_range_data days = 1095 }
+	}
+}
+
+overhaul_story_convoy_loss = {
+	trigger = {
+		scope:num_sunk_ships > 0
+		has_technology_researched = submarine
+		navy_size >= 25
+	}
+	effect = {
+		if = {
+			limit = { has_modifier = modifier_naval_convoy_doctrine_reform }
+			set_variable = { name = overhaul_exercise_report value = 1 days = 540 }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = naval_overhaul_sub_crisis_cd } }
+			set_variable = { name = overhaul_convoy_losses value = scope:num_sunk_ships days = 540 }
+			remove_variable = overhaul_raid_source
+			if = {
+				limit = { exists = scope:attacker }
+				set_variable = { name = overhaul_raid_source value = scope:attacker days = 660 }
+			}
+		}
+	}
+}
+
+overhaul_story_launch = {
+	trigger = { exists = scope:ship }
+	effect = {
+		if = {
+			limit = {
+				has_variable = overhaul_line_commission
+				scope:ship = { overhaul_modern_line_ship = yes ship_group = ship_group:ship_group_capital_ships }
+			}
+			remove_variable = overhaul_line_commission
+			set_variable = { name = overhaul_line_delivery days = 730 }
+		}
+		if = {
+			limit = { has_variable = overhaul_cruiser_commission scope:ship = { overhaul_patrol_cruiser = yes } }
+			remove_variable = overhaul_cruiser_commission
+			set_variable = { name = overhaul_civil_delivery days = 730 }
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_naval_submarine_crisis_mobilization
+				scope:ship = { overhaul_screen = yes }
+			}
+			set_variable = { name = overhaul_exercise_report value = 2 days = 540 }
+		}
+		if = {
+			limit = { scope:ship = { overhaul_air_platform = yes } }
+			set_variable = { name = overhaul_air_delivery days = 730 }
+		}
+		if = {
+			limit = {
+				NOT = { has_technology_researched = dreadnought_tech }
+				scope:ship = { overhaul_trial_ironclad = yes }
+			}
+			set_variable = { name = overhaul_ironclad_delivery days = 730 }
+		}
+	}
+}
+
+overhaul_admiralty_reviews = {
+	trigger = {
+		OR = {
+			AND = { has_port_country = yes navy_size >= 15 }
+			has_variable = overhaul_strain_months
+			has_variable = overhaul_recovery_months
+			has_variable = overhaul_design_answer
+			has_variable = naval_overhaul_coaling_done
+		}
+	}
+	effect = {
+		# 1 is a warning, 2 is eligible, 3 is a continuing episode already heard.
+		if = {
+			limit = { overhaul_station_strained = yes }
+			if = {
+				limit = { NOT = { has_variable = overhaul_strain_months } }
+				set_variable = { name = overhaul_strain_months value = 1 }
+			}
+			else_if = {
+				limit = { var:overhaul_strain_months = 1 }
+				change_variable = { name = overhaul_strain_months add = 1 }
+			}
+		}
+		else = { remove_variable = overhaul_strain_months }
+
+		if = {
+			limit = { has_variable = overhaul_recovery_months }
+			if = {
+				limit = {
+					OR = {
+						navy_size < 15
+						has_port_country = no
+						NOR = {
+							has_modifier = modifier_naval_coaling_network
+							has_modifier = modifier_naval_overseas_coaling_charter
+						}
+					}
+				}
+				remove_variable = overhaul_recovery_months
+			}
+			else_if = {
+				limit = {
+					OR = { has_variable = overhaul_strain_months overhaul_overseas_service = no }
+				}
+				set_variable = { name = overhaul_recovery_months value = 0 }
+			}
+			else_if = {
+				limit = { var:overhaul_recovery_months < 3 }
+				change_variable = { name = overhaul_recovery_months add = 1 }
+			}
+		}
+
+		if = {
+			limit = { has_variable = overhaul_design_answer overhaul_design_pressure = no }
+			remove_variable = overhaul_design_answer
+		}
+		if = {
+			limit = { has_variable = naval_overhaul_coaling_done overhaul_overseas_service = no }
+			remove_variable = naval_overhaul_coaling_done
+		}
+		if = {
+			limit = {
+				has_port_country = yes
+				navy_size >= 15
+				NOR = { has_variable = overhaul_story_interval has_variable = nte_mothballed_fleet_flag }
+			}
+			trigger_event = { on_action = overhaul_admiralty_agenda }
+		}
+	}
+}
+
+overhaul_admiralty_agenda = {
+	first_valid = {
+		naval_overhaul.4
+		naval_overhaul.14
+		naval_overhaul.2
+		naval_overhaul.15
+		naval_overhaul.12
+		naval_overhaul.13
+		naval_overhaul.5
+		naval_overhaul.6
+		naval_overhaul.8
+		naval_overhaul.3
+		naval_overhaul.10
+		naval_overhaul.9
+		naval_overhaul.11
+	}
+}

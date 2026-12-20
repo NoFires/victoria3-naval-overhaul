@@ -2,6 +2,20 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.3.0] - 2026-12-20
+
+### Added
+- Added Arms Race tactical counter-orders (Torpedo Raid vs. Destroyer Escort), a two-stage debt crisis review chain (35% / 50% credit utilization), rival reconstruction rematch triggers, and Home/Overseas Estimates spending decisions.
+- Added new dockyard and port industrial production methods (sail/steam mail, warship refit berths, merchant/wooden/steam shipyard specializations) and causal event chains driven by deliveries, battle results, and conflicts.
+- Extended AI shared-design retirement protection (`overhaul_can_retire_ship_class`) to all 15 obsolete-capable ship classes with persistent monthly `ship_transfer` buyer tracking and chained resale support (A→B→C), verified live on a 1908.1.1 save past the prior 1908.7.18 expiry crash.
+
+### Changed
+- Rebalanced reconnaissance and stealth ship modifications: replaced vanilla Searchlights (`+10` detection, `+6` visibility, `-30%` foul-weather accuracy penalty; removed `+50%` multiplier) and Camouflage (`-22%` visibility, `-6%` incoming accuracy), differentiating Catapult Seaplanes (`+28` detection), Fire Control Radar (`+22` / `-45%` foul-weather penalty), Active Sonar (`+20` / `+2` visibility), Passive Hydrophones (`+14` / zero exposure), Dazzle Camouflage (`-10%` incoming accuracy, `-15%` crit), Minesweeping Gear (`+4` detection), and ASW Depth Charges (`+8` detection); added live visibility readouts to the designer condition report.
+- Embedded the Supply Ship Yard cap panel natively inside Construction → Ships as a collapsible row (Auto 1.5× / Lean 1× / Lock Current with full demand breakdown); restricted Arms Race battle progress to the locked rival, removed defeat goods-cost discounts, and aligned designer treaty tonnage and blue-water previews.
+
+### Fixed
+- Fixed vanilla 1.15.3 Simplified Chinese/English naval battle ship-count header errors, added a fallback Merchant Navy law repair for legacy coastal AI countries lacking an active navy model, and added multiplayer sync/observer-safety tests.
+
 ## [v0.2.11] - 2026-12-15
 
 ### Changed

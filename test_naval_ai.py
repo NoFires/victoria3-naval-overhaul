@@ -31,12 +31,18 @@ def score(rule, **scenario):
             tests = (matches(k, v, scope) for k, vs in value.items() for v in _as_list(vs))
             result = any(tests) if key in ("OR", "NOR", "NOT") else all(tests)
             return not result if key.startswith("N") else result
+        if key in ("any_scope_treaty", "any_scope_article", "any_scope_ship"):
+            return any(matches("AND", value, entry) for entry in scope.get(key, []))
+        if key == "input_ship" and value["_op"] == "?=":
+            return key in scope and matches("AND", value["_val"], scope[key])
         if key == "any_in_list":
             checks = {k: v for k, v in value.items() if k != "variable"}
             return any(matches("AND", checks, sea) for sea in scope.get(value["variable"], []))
         if key in ("has_variable", "has_global_variable", "has_variable_list",
                    "has_modifier", "has_technology_researched"):
             return value in scope
+        if key == "is_country_alive":
+            return scope.get("is_country_alive", True) == (value == "yes" or value is True)
         if key == "exists":
             return value.removeprefix("var:") in scope
         if key == "has_war_with":
@@ -87,6 +93,105 @@ def score(rule, **scenario):
 
 
 class NavalAI(unittest.TestCase):
+    def test_legacy_coast_without_an_active_navy_law(self):
+        pulse = script("on_actions/01_naval_overhaul_on_actions.txt")["naval_overhaul_on_monthly_pulse_country"]
+        repairs = [v for k, v in pulse["effect"].items() if k.startswith("if@") and "activate_law" in v]
+        self.assertEqual(len(repairs), 1)
+        self.assertEqual(repairs[0]["activate_law"], "law_type:law_merchant_navy")
+        rule = {"if": {"limit": repairs[0]["limit"], "add": 1}}
+        coast = dict(is_player=False, has_port_country=True, is_country_type="recognized")
+        self.assertEqual(score(rule, **coast), 1)
+        for state in ({"is_player": True}, {"has_port_country": False}, {"is_country_type": "decentralized"},
+                      {"currently_enacting_law": "law_diplomatic_navy"},
+                      {"active_law:lawgroup_navy_model": "law_merchant_navy"},
+                      {"active_law:lawgroup_navy_model": "law_custom_navy"}):
+            with self.subTest(state=state):
+                self.assertEqual(score(rule, **(coast | state)), 0)
+
+    def test_legacy_retirement_respects_fleet_transfers(self):
+        ships = script("ship_types/00_ship_types.txt")
+        name = "overhaul_can_retire_ship_class"
+        source = (MOD_DIR / "common/scripted_triggers/overhaul_ship_triggers.txt").read_text(encoding="utf-8-sig")
+        effects_text = (MOD_DIR / "common/scripted_effects/overhaul_ship_effects.txt").read_text(encoding="utf-8-sig")
+        on_actions_text = (MOD_DIR / "common/on_actions/01_naval_overhaul_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("overhaul_sync_exported_ship_buyers = yes", on_actions_text)
+        expected_hulls = (
+            ("ship_type_ship_of_the_line", "overhaul_exported_ship_of_the_line_buyers"),
+            ("ship_type_monitor", "overhaul_exported_monitor_buyers"),
+            ("ship_type_early_ironclad", "overhaul_exported_early_ironclad_buyers"),
+            ("ship_type_coastal_defense_ship", "overhaul_exported_coastal_defense_ship_buyers"),
+            ("ship_type_modern_ironclad", "overhaul_exported_modern_ironclad_buyers"),
+            ("ship_type_pre_dreadnought", "overhaul_exported_pre_dreadnought_buyers"),
+            ("ship_type_dreadnought", "overhaul_exported_dreadnought_buyers"),
+            ("ship_type_frigate", "overhaul_exported_frigate_buyers"),
+            ("ship_type_iron_frigate", "overhaul_exported_iron_frigate_buyers"),
+            ("ship_type_early_troop_ship", "overhaul_exported_early_troop_ship_buyers"),
+            ("ship_type_protected_cruiser", "overhaul_exported_protected_cruiser_buyers"),
+            ("ship_type_armored_cruiser", "overhaul_exported_armored_cruiser_buyers"),
+            ("ship_type_seaplane_tender", "overhaul_exported_seaplane_tender_buyers"),
+            ("ship_type_torpedo_boat", "overhaul_exported_torpedo_boat_buyers"),
+            ("ship_type_torpedo_boat_destroyer", "overhaul_exported_torpedo_boat_destroyer_buyers"),
+        )
+        # Every ship class with is_obsolete or is_very_obsolete must be covered.
+        actual_obsolete = {
+            sid for sid, body in ships.items()
+            if isinstance(body, dict) and ("is_obsolete" in body or "is_very_obsolete" in body)
+        }
+        self.assertEqual(actual_obsolete, {h for h, _ in expected_hulls})
+
+        for hull, buyer_list in expected_hulls:
+            self.assertIn(f"LIST = {buyer_list}", effects_text)
+            self.assertIn(f"has_variable_list = {buyer_list}", effects_text)
+            for level in ("is_obsolete", "is_very_obsolete"):
+                if level not in ships[hull]:
+                    continue
+                with self.subTest(hull=hull, level=level):
+                    limit = ships[hull][level].copy()
+                    args = limit.pop(name)
+                    target = args["HULL"]
+                    list_name = args["LIST"]
+                    self.assertEqual(target, "ship_type:" + hull)
+                    self.assertEqual(list_name, buyer_list)
+                    expanded = source.replace("$HULL$", target).replace("$LIST$", list_name)
+                    trigger_block = parse_clausewitz(expanded)[name]
+                    if "OR" in limit:
+                        # ship_type_monitor checks either monitor_tech or pre_dreadnought_tech; wrap in AND so dict keys don't collide.
+                        tech = "monitor_tech"
+                        combined_limit = {"AND": [limit, trigger_block]}
+                    else:
+                        tech = limit["has_technology_researched"]
+                        combined_limit = {**limit, **trigger_block}
+                    rule = {"if": {"limit": combined_limit, "add": 1}}
+                    ai = dict(is_player=False, is_revolutionary=False, is_secessionist=False)
+                    self.assertEqual(score(rule, **ai), 0)
+                    ai[tech] = 1
+                    self.assertEqual(score(rule, **ai), 1)
+                    article = dict(has_type="ship_transfer", input_ship=dict(is_ship_type=target))
+                    transfer = dict(any_scope_treaty=[dict(any_scope_article=[article])])
+                    # Active treaty, revolutionary/secessionist AI hold retirement; players bypass.
+                    for hold in (dict(is_revolutionary=True), dict(is_secessionist=True), transfer):
+                        self.assertEqual(score(rule, **(ai | hold)), 0)
+                        self.assertEqual(score(rule, **(ai | hold | dict(is_player=True))), 1)
+                    # Unrelated treaty article or hull does not hold retirement.
+                    article["has_type"] = "alliance"
+                    self.assertEqual(score(rule, **ai, **transfer), 1)
+                    article["has_type"] = "ship_transfer"
+                    article["input_ship"]["is_ship_type"] = "ship_type:ship_type_destroyer"
+                    self.assertEqual(score(rule, **ai, **transfer), 1)
+                    del article["input_ship"]
+                    self.assertEqual(score(rule, **ai, **transfer), 1)
+                    # Expired treaty (any_scope_treaty empty): persistent buyer list still protects live sister ships (NAVY-003).
+                    alive_buyer = dict(is_country_alive=True, any_scope_ship=[dict(is_ship_type=target)])
+                    self.assertEqual(score(rule, **ai, any_scope_treaty=[], **{list_name: [alive_buyer]}), 0)
+                    # Chained resale A->B->C: B has no ship left, but B still has a non-empty buyer list for C.
+                    resale_buyer = dict(is_country_alive=True, any_scope_ship=[], **{list_name: [alive_buyer]})
+                    self.assertEqual(score(rule, **ai, any_scope_treaty=[], **{list_name: [resale_buyer]}), 0)
+                    # Protection releases once buyer has no ship & no resale list, or is no longer alive.
+                    empty_buyer = dict(is_country_alive=True, any_scope_ship=[])
+                    dead_buyer = dict(is_country_alive=False, any_scope_ship=[dict(is_ship_type=target)])
+                    self.assertEqual(score(rule, **ai, any_scope_treaty=[], **{list_name: [empty_buyer]}), 1)
+                    self.assertEqual(score(rule, **ai, any_scope_treaty=[], **{list_name: [dead_buyer]}), 1)
+
     def test_home_response(self):
         ai = script("defines/01_naval_overhaul_defines.txt")["NAI"]
         self.assertGreater(ai.get("DEFEND_COAST_SCORE_MULT", 4), 4)
@@ -213,6 +318,17 @@ class NavalAI(unittest.TestCase):
         self.assertEqual(score(DETENTE, **race, is_at_war=True, enemy="FRA"), 0)
         self.assertEqual(score(BUDGET), 0)
         self.assertEqual(score(DETENTE), 0)
+
+    def test_supply_tooltip_exposes_actual_demand(self):
+        values = script("script_values/zz_naval_overhaul_script_values.txt")
+        for language in ("english", "simp_chinese"):
+            loc = MOD_DIR / "localization" / language / f"naval_overhaul_supply_cap_l_{language}.yml"
+            text = loc.read_text(encoding="utf-8-sig")
+            for item in ("fleet_supply_demand", "trade_supply_demand", "army_supply_demand",
+                         "patrol_supply_demand", "assigned_supply_demand", "supply_ship_capacity_mult"):
+                self.assertIn(f"ScriptValue('overhaul_ai_{item}')", text)
+                self.assertIn(f"overhaul_ai_{item}", values)
+            self.assertIn("GetSupplyMaintenanceFulfillment", text)
 
     def test_crisis_reserves(self):
         supply = STRATEGY["wanted_num_supply_ships"]
@@ -434,6 +550,43 @@ class NavalAI(unittest.TestCase):
             has_strategic_adjacency=True,
         )
         self.assertTrue(eval_single("nte_ai_can_enforce_punitive_play", "yes", peer_enforcer, peer_violator, peer_enforcer))
+
+    def test_recon_and_stealth_rebalance(self):
+        from pathlib import Path
+        from sim_overhaul import load_vfs_folder
+
+        vanilla = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game")
+        mods = load_vfs_folder([vanilla, MOD_DIR], "common/ship_modifications", [])
+        sl = mods["utility_mod_searchlights"]["modifier"]
+        rad = mods["utility_mod_fire_control_radar"]["modifier"]
+        sea = mods["utility_mod_scouting_seaplane"]["modifier"]
+        son = mods["utility_mod_sonar_suite"]["modifier"]
+        hyd = mods["utility_mod_hydrophone_array"]["modifier"]
+        wir = mods["utility_mod_wireless_hydrography"]["modifier"]
+        flg = mods["utility_mod_admiralty_flag_bridge"]["modifier"]
+        msw = mods["utility_mod_minesweeping_gear"]["modifier"]
+        asw = mods["ship_mod_secondary_asw_depth_charges"]["modifier"]
+        cam = mods["utility_mod_camouflage"]["modifier"]
+        daz = mods["utility_mod_dazzle_camo"]["modifier"]
+
+        self.assertNotIn("ship_detection_mult", sl)
+        self.assertGreater(sl["ship_detection_add"], 0)
+        self.assertGreater(sl["ship_visibility_add"], 0)
+        # Smaller magnitude penalty offset than radar (-0.30 vs -0.45 -> sl value > rad value)
+        self.assertGreater(sl["ship_battle_condition_accuracy_penalty_mult"], rad["ship_battle_condition_accuracy_penalty_mult"])
+        self.assertGreater(sea["ship_detection_add"], rad["ship_detection_add"])
+        self.assertGreater(rad["ship_detection_add"], son["ship_detection_add"])
+        self.assertGreater(son["ship_detection_add"], wir["ship_detection_add"])
+        self.assertGreater(wir["ship_detection_add"], hyd["ship_detection_add"])
+        self.assertGreater(hyd["ship_detection_add"], sl["ship_detection_add"])
+        self.assertEqual(sl["ship_detection_add"], flg["ship_detection_add"])
+        self.assertLessEqual(msw["ship_detection_add"], 4)
+        self.assertLessEqual(asw["ship_detection_add"], 8)
+        self.assertGreater(son["ship_visibility_add"], 0)
+        self.assertNotIn("ship_visibility_add", hyd)
+        self.assertLess(cam["ship_visibility_mult"], daz["ship_visibility_mult"])
+        self.assertLess(daz["ship_suffered_accuracy_mult"], cam["ship_suffered_accuracy_mult"])
+        self.assertLess(daz["ship_suffered_crit_chance_mult"], 0)
 
 
 if __name__ == "__main__":

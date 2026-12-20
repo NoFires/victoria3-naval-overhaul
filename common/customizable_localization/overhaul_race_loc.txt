@@ -1,0 +1,88 @@
+﻿overhaul_deployment_state = {
+	type = country
+	text = {
+		trigger = { has_modifier = overhaul_raid_orders overhaul_raid_opportunity = yes }
+		localization_key = overhaul_raid_succeeds
+	}
+	text = {
+		trigger = { has_modifier = overhaul_screen_orders overhaul_screen_opportunity = yes }
+		localization_key = overhaul_screen_succeeds
+	}
+	text = {
+		trigger = { has_modifier = overhaul_raid_orders }
+		localization_key = overhaul_raid_stalls
+	}
+	text = {
+		trigger = { has_modifier = overhaul_screen_orders }
+		localization_key = overhaul_screen_stalls
+	}
+	text = {
+		trigger = { overhaul_raid_opportunity = yes overhaul_screen_opportunity = yes }
+		localization_key = overhaul_two_openings
+	}
+	text = {
+		trigger = { overhaul_raid_opportunity = yes }
+		localization_key = overhaul_ready_to_raid
+	}
+	text = {
+		trigger = { overhaul_screen_opportunity = yes }
+		localization_key = overhaul_ready_to_screen
+	}
+	text = { trigger = { always = yes } localization_key = overhaul_await_orders }
+}
+
+overhaul_hegemony_state = {
+	type = country
+	text = { trigger = { overhaul_can_project = no } localization_key = overhaul_dominance_blocked }
+	text = { trigger = { has_variable = overhaul_home_commitment } localization_key = overhaul_dominance_home }
+	text = { trigger = { has_modifier = modifier_naval_hegemony_tier_3 } localization_key = overhaul_dominance_global }
+	text = { trigger = { has_modifier = modifier_naval_hegemony_tier_2 } localization_key = overhaul_dominance_ocean }
+	text = { trigger = { has_modifier = modifier_naval_hegemony_tier_1 } localization_key = overhaul_dominance_local }
+	text = { trigger = { always = yes } localization_key = overhaul_dominance_none }
+}
+
+overhaul_race_advice = {
+	type = country
+	text = { trigger = { has_variable = overhaul_rebuild_goal } localization_key = overhaul_rebuilding }
+	text = { trigger = { overhaul_race_frozen = yes } localization_key = overhaul_race_ready_tt }
+	text = {
+		trigger = { OR = { has_variable = naval_arms_race_cooldown_var has_variable = naval_arms_race_frozen_cd } }
+		localization_key = overhaul_rest_notice
+	}
+	text = {
+		trigger = {
+			has_modifier = modifier_naval_arms_race_diplomatic_restraint
+			je:je_naval_arms_race ?= { has_variable = overhaul_talks_lapsed }
+		}
+		localization_key = overhaul_talks_current_tt
+	}
+	text = { trigger = { has_journal_entry = je_naval_arms_race } localization_key = overhaul_choose_route }
+	text = {
+		trigger = {
+			exists = var:overhaul_settled_with
+			exists = var:overhaul_losing_admiralty
+			var:overhaul_losing_admiralty = { is_country_alive = yes has_variable = overhaul_fleet_power }
+			var:overhaul_losing_admiralty.var:overhaul_fleet_power < var:overhaul_rematch_goal
+		}
+		localization_key = overhaul_waiting_rematch
+	}
+	text = { trigger = { always = yes } localization_key = overhaul_race_activation_tt }
+}
+
+overhaul_counter_intel = {
+	type = country
+	text = {
+		trigger = { has_modifier = modifier_naval_arms_race_emergency_budget }
+		localization_key = overhaul_counter_budget
+	}
+	text = {
+		trigger = {
+			has_variable = overhaul_counter_orders
+			in_default = no
+			scaled_debt < 0.35
+			overhaul_race_frozen = no
+		}
+		localization_key = overhaul_counter_priority
+	}
+	text = { trigger = { always = yes } localization_key = overhaul_counter_normal }
+}

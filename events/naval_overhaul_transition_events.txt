@@ -20,17 +20,28 @@ naval_overhaul.3 = {
 
 	trigger = {
 		has_technology_researched = ironclad_tech
+		NOT = { has_technology_researched = dreadnought_tech }
 		navy_size >= 15
-		NOT = { has_variable = naval_overhaul_ironclad_transition_done }
+		NOT = { has_variable = overhaul_transition_cd }
+		OR = {
+			NOT = { has_variable = naval_overhaul_ironclad_transition_done }
+			has_variable = overhaul_story_defeat
+		}
+		any_scope_ship = { overhaul_wooden_warship = yes }
 	}
 
 	immediate = {
+		set_variable = { name = overhaul_story_interval days = 270 }
 		set_variable = naval_overhaul_ironclad_transition_done
+		set_variable = { name = overhaul_transition_cd days = 1825 }
+		overhaul_file_battle_report = yes
 	}
 
 	option = {
 		name = naval_overhaul.3.a
 		default_option = yes
+		custom_tooltip = overhaul_story_3_a
+		hidden_effect = { remove_variable = overhaul_old_instructors }
 		add_modifier = {
 			name = modifier_naval_ironclad_modernization_drive
 			days = 1095
@@ -41,11 +52,12 @@ naval_overhaul.3 = {
 				days = 730
 			}
 		}
-		ig:ig_armed_forces ?= {
-			add_modifier = {
-				name = modifier_ig_naval_modernization_resentment
-				days = 730
-			}
+		if = {
+			limit = { has_variable = overhaul_gunnery_class }
+			ig:ig_armed_forces ?= { add_modifier = { name = modifier_ig_naval_modernization_resentment days = 365 } }
+		}
+		else = {
+			ig:ig_armed_forces ?= { add_modifier = { name = modifier_ig_naval_modernization_resentment days = 730 } }
 		}
 		ai_chance = {
 			base = 55
@@ -68,6 +80,8 @@ naval_overhaul.3 = {
 
 	option = {
 		name = naval_overhaul.3.b
+		custom_tooltip = overhaul_story_3_b
+		hidden_effect = { set_variable = { name = overhaul_old_instructors days = 2190 } }
 		add_modifier = {
 			name = modifier_naval_ironclad_transition_strain
 			days = 730
@@ -78,9 +92,12 @@ naval_overhaul.3 = {
 				days = 730
 			}
 		}
-		add_loyalists = {
-			value = small_radicals
-			pop_type = officers
+		if = {
+			limit = { NOT = { has_variable = overhaul_defeat_review } }
+			add_loyalists = {
+				value = small_radicals
+				pop_type = officers
+			}
 		}
 		ai_chance = {
 			base = 45
@@ -118,16 +135,26 @@ naval_overhaul.8 = {
 		has_technology_researched = shell_gun
 		NOT = { has_technology_researched = ironclad_tech }
 		navy_size >= 15
-		NOT = { has_variable = naval_overhaul_shell_gun_done }
+		NOT = { has_variable = overhaul_shell_review_cd }
+		OR = {
+			NOT = { has_variable = naval_overhaul_shell_gun_done }
+			has_variable = overhaul_story_defeat
+		}
+		any_scope_ship = { overhaul_wooden_warship = yes }
 	}
 
 	immediate = {
+		set_variable = { name = overhaul_story_interval days = 270 }
 		set_variable = naval_overhaul_shell_gun_done
+		set_variable = { name = overhaul_shell_review_cd days = 1825 }
+		overhaul_file_battle_report = yes
 	}
 
 	option = {
 		name = naval_overhaul.8.a
 		default_option = yes
+		custom_tooltip = overhaul_story_8_a
+		hidden_effect = { set_variable = overhaul_gunnery_class }
 		add_modifier = {
 			name = modifier_naval_shell_gun_doctrine
 			days = 1095
@@ -149,6 +176,8 @@ naval_overhaul.8 = {
 
 	option = {
 		name = naval_overhaul.8.b
+		custom_tooltip = overhaul_story_8_b
+		hidden_effect = { remove_variable = overhaul_gunnery_class }
 		add_modifier = {
 			name = modifier_naval_traditional_seamanship
 			days = 1095
@@ -189,16 +218,26 @@ naval_overhaul.9 = {
 	trigger = {
 		has_technology_researched = screw_frigate
 		navy_size >= 20
-		NOT = { has_variable = naval_overhaul_coaling_done }
+		NOR = {
+			has_variable = naval_overhaul_coaling_done
+			has_variable = overhaul_coaling_review_cd
+			has_variable = naval_overhaul_coaling_artery_cd
+		}
+		overhaul_overseas_service = yes
+		any_scope_ship = { OR = { overhaul_patrol_cruiser = yes overhaul_modern_line_ship = yes } }
 	}
 
 	immediate = {
+		set_variable = { name = overhaul_story_interval days = 270 }
 		set_variable = naval_overhaul_coaling_done
+		set_variable = { name = overhaul_coaling_review_cd days = 1460 }
 	}
 
 	option = {
 		name = naval_overhaul.9.a
 		default_option = yes
+		custom_tooltip = overhaul_story_9_a
+		hidden_effect = { set_variable = { name = overhaul_recovery_months value = 0 } }
 		add_modifier = {
 			name = modifier_naval_coaling_network
 			days = 1460
@@ -224,6 +263,7 @@ naval_overhaul.9 = {
 
 	option = {
 		name = naval_overhaul.9.b
+		custom_tooltip = overhaul_story_9_b
 		add_modifier = {
 			name = modifier_naval_home_waters_focus
 			days = 1460
@@ -265,16 +305,27 @@ naval_overhaul.10 = {
 		has_technology_researched = ironclad_tech
 		NOT = { has_technology_researched = dreadnought_tech }
 		navy_size >= 20
-		NOT = { has_variable = naval_overhaul_ram_debate_done }
+		NOT = { has_variable = overhaul_ram_review_cd }
+		OR = { has_variable = overhaul_ironclad_delivery has_variable = overhaul_story_defeat }
+		any_scope_ship = { overhaul_trial_ironclad = yes }
 	}
 
 	immediate = {
-		set_variable = naval_overhaul_ram_debate_done
+		set_variable = { name = overhaul_story_interval days = 270 }
+		set_variable = { name = overhaul_ram_review_cd days = 1825 }
+		overhaul_file_battle_report = yes
+		remove_variable = overhaul_ironclad_delivery
 	}
 
 	option = {
 		name = naval_overhaul.10.a
 		default_option = yes
+		if = {
+			limit = { has_variable = overhaul_old_instructors }
+			custom_tooltip = overhaul_story_10_training
+			add_modifier = { name = overhaul_instructor_drill days = 730 }
+		}
+		hidden_effect = { remove_variable = overhaul_old_instructors }
 		add_modifier = {
 			name = modifier_naval_ram_tactics
 			days = 1095
@@ -290,6 +341,7 @@ naval_overhaul.10 = {
 
 	option = {
 		name = naval_overhaul.10.b
+		hidden_effect = { remove_variable = overhaul_old_instructors }
 		add_modifier = {
 			name = modifier_naval_gunnery_discipline
 			days = 1095

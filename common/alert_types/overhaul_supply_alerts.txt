@@ -1,0 +1,24 @@
+﻿# The vanilla upkeep alert takes priority. A deliberate low ceiling alone is
+# not a shortage: require actual demand above BOTH the cap and assigned hulls.
+overhaul_supply_limit_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/ship_supply_maintenance_alert.dds"
+	open_panel = construction|ships
+	type = important_action
+	color = yellow
+
+	valid = {
+		has_variable = overhaul_supply_cap_enabled
+		has_variable = overhaul_supply_cap_paused
+		NOT = { has_variable = overhaul_supply_cap_auto }
+		has_variable = overhaul_supply_cap_target
+		has_variable = overhaul_fleet_required
+		has_variable = overhaul_army_required
+		supply_ship_maintenance_fulfillment >= 1
+		var:overhaul_fleet_required > {
+			value = var:overhaul_supply_cap_target
+			min = overhaul_ai_assigned_supply_demand
+			subtract = var:overhaul_army_required
+		}
+	}
+}

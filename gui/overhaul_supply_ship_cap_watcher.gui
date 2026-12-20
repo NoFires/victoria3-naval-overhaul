@@ -1,56 +1,20 @@
-﻿# =============================================================================
-# Iron & Steam: Naval Overhaul - Supply Ship Auto-Build Cap Watcher
-# -----------------------------------------------------------------------------
-# Bridges GUI-only Country.GetTotalSupplyShipCount into synchronized scripted
-# GUIs so players start with the smart 1.5x auto cap enabled by default (even
-# on loaded saves), automatically pause new supply ship builds at target, and
-# resume when losses, decommissioning, or fleet/army expansion drop count below.
-# =============================================================================
-
+﻿# Only transmit when a requirement changes (including old saves) or the
+# stock crosses the chosen ceiling. No monthly overwrite of a manual setting.
 widget = {
 	name = "overhaul_supply_ship_cap_watcher"
 	layer = top
 	size = { 0 0 }
-	alpha = 0
-	max_update_rate = 8
-	visible = "[And(IsInGame, And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver)))]"
+	max_update_rate = 4
+	# The same visibility transition must fire on country takeover and on a stock crossing.
+	visible = "[And(And(IsInGame, And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver))), Or(
+		Or(IsnoSupplyNeedChanged('overhaul_fleet_required', GetPlayer.GetNumRequiredSupplyShipsToFleets),
+		   IsnoSupplyNeedChanged('overhaul_army_required', GetPlayer.GetNumRequiredSupplyShipsToArmies)),
+		Or(And(IsnoSupplyAtCap, Not(IsnoSupplyPaused)), And(Not(IsnoSupplyAtCap), IsnoSupplyPaused))
+	))]"
 
-	# One-time default initialization (handles both new games and existing saves immediately on Day 1)
-	widget = {
-		size = { 0 0 }
-		visible = "[Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_initialized').IsSet)]"
-
-		state = {
-			name = _show
-			alpha = 1
-			duration = 0
-			on_start = "[GetScriptedGui('overhaul_supply_cap_init_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).End)]"
-		}
-	}
-
-	# Trigger pause once total supply ships reach or exceed the configured cap
-	widget = {
-		size = { 0 0 }
-		visible = "[And(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet, And(Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet), GreaterThanOrEqualTo_CFixedPoint(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount), GetPlayer.MakeScope.Var('overhaul_supply_cap_target').GetValue)))]"
-
-		state = {
-			name = _show
-			alpha = 1
-			duration = 0
-			on_start = "[GetScriptedGui('overhaul_supply_cap_pause_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		}
-	}
-
-	# Trigger resume if cap is disabled or total supply ships drop below target
-	widget = {
-		size = { 0 0 }
-		visible = "[And(GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet, Or(Not(GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet), LessThan_CFixedPoint(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount), GetPlayer.MakeScope.Var('overhaul_supply_cap_target').GetValue)))]"
-
-		state = {
-			name = _show
-			alpha = 1
-			duration = 0
-			on_start = "[GetScriptedGui('overhaul_supply_cap_resume_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		}
+	state = {
+		name = _show
+		alpha = 1
+		on_start = "[GetScriptedGui('overhaul_supply_cap_sync_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('current_supply', MakeScopeValue(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount))).AddScope('fleet_required', MakeScopeValue(IntToFixedPoint(GetPlayer.GetNumRequiredSupplyShipsToFleets))).AddScope('army_required', MakeScopeValue(IntToFixedPoint(GetPlayer.GetNumRequiredSupplyShipsToArmies))).End)]"
 	}
 }

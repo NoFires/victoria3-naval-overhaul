@@ -1,0 +1,12 @@
+﻿l_english:
+ pmg_overhaul_berths: "Berth Allocation"
+ pm_overhaul_regular_berths: "Regular Berths"
+ pm_overhaul_packet_clippers: "Clipper Packets"
+ pm_overhaul_packet_steamers: "Steam Packets"
+ pm_overhaul_repair_berths: "Naval Repair Berths"
+ pmg_overhaul_slipways: "Slipway Allocation"
+ pm_overhaul_regular_slipways: "Regular Slipways"
+ pm_overhaul_export_clippers: "Merchant Clippers"
+ pm_overhaul_export_steamers: "Merchant Steamers"
+ pm_overhaul_wooden_docks: "Wooden Warships"
+ pm_overhaul_steam_docks: "Steam Warships"

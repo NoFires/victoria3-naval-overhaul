@@ -1,0 +1,27 @@
+﻿# 1.15.3 can discard a design still used by inherited or exported ships when the AI scraps a sister ship.
+overhaul_can_retire_ship_class = {
+	OR = {
+		is_player = yes
+		NOR = {
+			is_revolutionary = yes
+			is_secessionist = yes
+			any_scope_treaty = {
+				any_scope_article = {
+					has_type = ship_transfer
+					input_ship ?= { is_ship_type = $HULL$ }
+				}
+			}
+			AND = {
+				has_variable_list = $LIST$
+				any_in_list = {
+					variable = $LIST$
+					is_country_alive = yes
+					OR = {
+						any_scope_ship = { is_ship_type = $HULL$ }
+						has_variable_list = $LIST$
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,40 @@
+﻿# The same comparisons drive the background guard and the visible construction card.
+macro = {
+	definition = "IsnoSupplyEnabled"
+	replace_with = "GetPlayer.MakeScope.Var('overhaul_supply_cap_enabled').IsSet"
+}
+
+macro = {
+	definition = "IsnoSupplyPaused"
+	replace_with = "GetPlayer.MakeScope.Var('overhaul_supply_cap_paused').IsSet"
+}
+
+macro = {
+	definition = "IsnoSupplyAutomatic"
+	replace_with = "And(IsnoSupplyEnabled, GetPlayer.MakeScope.Var('overhaul_supply_cap_auto').IsSet)"
+}
+
+macro = {
+	definition = "IsnoSupplyAtCap"
+	replace_with = "And(IsnoSupplyEnabled, And(GetPlayer.MakeScope.Var('overhaul_supply_cap_target').IsSet, GreaterThanOrEqualTo_CFixedPoint(IntToFixedPoint(GetPlayer.GetTotalSupplyShipCount), GetPlayer.MakeScope.Var('overhaul_supply_cap_target').GetValue)))"
+}
+
+macro = {
+	definition = "IsnoSupplyNeedChanged(Variable, Need)"
+	replace_with = "Or(Not(GetPlayer.MakeScope.Var(Variable).IsSet), NotEqualTo_CFixedPoint(GetPlayer.MakeScope.Var(Variable).GetValue, IntToFixedPoint(Need)))"
+}
+
+macro = {
+	definition = "IsnoSupplyGap"
+	replace_with = "Or(LessThan_int32(GetPlayer.GetNumAssignedSupplyShipsToFleets, GetPlayer.GetNumRequiredSupplyShipsToFleets), LessThan_int32(GetPlayer.GetNumAssignedSupplyShipsToArmies, GetPlayer.GetNumRequiredSupplyShipsToArmies))"
+}
+
+macro = {
+	definition = "IsnoSupplyCapTooLow"
+	replace_with = "And(IsnoSupplyEnabled, LessThan_CFixedPoint(GetPlayer.MakeScope.Var('overhaul_supply_cap_target').GetValue, IntToFixedPoint(Add_int32(GetPlayer.GetNumRequiredSupplyShipsToFleets, GetPlayer.GetNumRequiredSupplyShipsToArmies))))"
+}
+
+macro = {
+	definition = "IsnoSupplyMaintenanceGap"
+	replace_with = "And(GreaterThan_CFixedPoint(GetPlayer.GetSupplyMaintenanceDemand, '(CFixedPoint)0'), LessThan_CFixedPoint(GetPlayer.GetSupplyMaintenanceFulfillment, '(CFixedPoint)1'))"
+}

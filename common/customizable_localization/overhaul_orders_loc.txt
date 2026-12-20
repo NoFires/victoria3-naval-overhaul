@@ -1,0 +1,39 @@
+﻿overhaul_orders_notice = {
+	type = country
+	text = {
+		trigger = { overhaul_orders_crisis_pending = yes }
+		localization_key = overhaul_orders_notice_crisis
+	}
+	text = {
+		trigger = {
+			overhaul_orders_current = yes
+			je:je_naval_arms_race ?= { has_variable = overhaul_orders_pledged }
+		}
+		localization_key = overhaul_orders_notice_pledged
+	}
+	text = {
+		trigger = {
+			je:je_naval_arms_race ?= { has_variable = overhaul_orders_reviewed }
+			OR = {
+				has_modifier = modifier_naval_arms_race_emergency_budget
+				scaled_debt >= 0.25
+			}
+		}
+		localization_key = overhaul_orders_notice_reviewed
+	}
+	text = {
+		trigger = {
+			has_modifier = modifier_naval_arms_race_emergency_budget
+			je:je_naval_arms_race ?= { NOT = { exists = var:overhaul_orders_rival } }
+		}
+		localization_key = overhaul_orders_notice_lapsed
+	}
+	text = {
+		trigger = {
+			scaled_debt >= 0.35
+			NOT = { je:je_naval_arms_race ?= { has_variable = overhaul_orders_below_limit } }
+		}
+		localization_key = overhaul_orders_notice_above
+	}
+	text = { trigger = { always = yes } localization_key = overhaul_orders_notice_ready }
+}

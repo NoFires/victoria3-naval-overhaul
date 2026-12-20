@@ -7,7 +7,12 @@
 		always = yes
 	}
 
+	selected = { has_modifier = modifier_naval_arms_race_emergency_budget }
 	possible = {
+		custom_tooltip = {
+			text = overhaul_race_contested_tt
+			overhaul_race_contested = yes
+		}
 		NOT = { has_modifier = modifier_naval_arms_race_emergency_budget }
 		NOT = { has_modifier = modifier_naval_arms_race_diplomatic_restraint }
 	}
@@ -65,6 +70,7 @@
 			days = 365
 		}
 		change_infamy = 1
+		hidden_effect = { overhaul_order_response = yes }
 		if = {
 			limit = { exists = var:naval_arms_race_rival }
 			change_relations = {
@@ -80,6 +86,28 @@
 		}
 		je:je_naval_arms_race ?= {
 			add_progress = { value = 10 name = naval_arms_race_progress_bar }
+			hidden_effect = {
+				# Refinance only a genuinely recovered navy, and only with a fresh appropriation.
+				remove_variable = overhaul_orders_rival
+				remove_variable = overhaul_orders_below_limit
+				remove_variable = overhaul_orders_pledged
+				remove_variable = overhaul_orders_crisis
+				if = {
+					limit = { root = { scaled_debt < 0.25 } }
+					remove_variable = overhaul_orders_reviewed
+				}
+				if = {
+					limit = {
+						exists = root.var:naval_arms_race_rival
+						NOT = { has_variable = overhaul_orders_reviewed }
+					}
+					set_variable = { name = overhaul_orders_rival value = root.var:naval_arms_race_rival }
+					if = {
+						limit = { root = { scaled_debt < 0.35 } }
+						set_variable = overhaul_orders_below_limit
+					}
+				}
+			}
 		}
 		if = {
 			limit = {
@@ -118,7 +146,14 @@ naval_arms_race_diplomatic_inquiry_btn = {
 		always = yes
 	}
 
+	selected = { has_modifier = modifier_naval_arms_race_diplomatic_restraint }
 	possible = {
+		custom_tooltip = {
+			text = overhaul_race_contested_tt
+			overhaul_race_contested = yes
+		}
+		exists = var:naval_arms_race_rival
+		NOT = { has_war_with = var:naval_arms_race_rival }
 		NOT = { has_modifier = modifier_naval_arms_race_diplomatic_restraint }
 		NOT = { has_modifier = modifier_naval_arms_race_emergency_budget }
 	}
@@ -186,6 +221,7 @@ naval_arms_race_diplomatic_inquiry_btn = {
 			}
 		}
 		je:je_naval_arms_race ?= {
+			hidden_effect = { remove_variable = overhaul_talks_lapsed }
 			if = {
 				limit = {
 					"scripted_bar_progress(naval_arms_race_progress_bar)" > 20
@@ -238,6 +274,131 @@ naval_arms_race_diplomatic_inquiry_btn = {
 					set_global_variable = { name = gnl_treaty_stability value = 100 }
 				}
 			}
+		}
+	}
+}
+
+overhaul_race_raid_btn = {
+	name = "overhaul_race_raid_btn"
+	desc = "overhaul_race_raid_btn_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_crises.dds"
+
+	visible = { always = yes }
+	selected = { has_modifier = overhaul_raid_orders }
+	possible = {
+		custom_tooltip = {
+			text = overhaul_race_contested_tt
+			overhaul_race_contested = yes
+		}
+		custom_tooltip = {
+			text = overhaul_redeployment_tt
+			NOT = { has_variable = overhaul_redeployment }
+		}
+		custom_tooltip = {
+			text = overhaul_raid_strength_tt
+			OR = {
+				has_modifier = overhaul_raid_orders
+				any_scope_ship = { count >= 4 overhaul_raider = yes }
+			}
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_modifier = overhaul_raid_orders
+				OR = { overhaul_raid_opportunity = no in_default = yes scaled_debt >= 0.35 }
+				OR = { overhaul_screen_opportunity = no in_default = yes scaled_debt >= 0.35 }
+			}
+			add = 40
+		}
+		else_if = {
+			limit = {
+				in_default = no
+				scaled_debt < 0.35
+				overhaul_raid_opportunity = yes
+				NOT = { has_modifier = overhaul_raid_orders }
+				NAND = { has_modifier = overhaul_screen_orders overhaul_screen_opportunity = yes }
+			}
+			add = 70
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_modifier = overhaul_raid_orders }
+			remove_modifier = overhaul_raid_orders
+			hidden_effect = { remove_variable = overhaul_tactical_order }
+		}
+		else = {
+			if = { limit = { has_modifier = overhaul_screen_orders } remove_modifier = overhaul_screen_orders }
+			add_modifier = { name = overhaul_raid_orders }
+			hidden_effect = { set_variable = { name = overhaul_tactical_order value = 1 } }
+		}
+		hidden_effect = {
+			set_variable = { name = overhaul_redeployment days = 180 }
+			overhaul_order_response = yes
+		}
+	}
+}
+
+overhaul_race_screen_btn = {
+	name = "overhaul_race_screen_btn"
+	desc = "overhaul_race_screen_btn_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+
+	visible = { always = yes }
+	selected = { has_modifier = overhaul_screen_orders }
+	possible = {
+		custom_tooltip = {
+			text = overhaul_race_contested_tt
+			overhaul_race_contested = yes
+		}
+		custom_tooltip = {
+			text = overhaul_redeployment_tt
+			NOT = { has_variable = overhaul_redeployment }
+		}
+		custom_tooltip = {
+			text = overhaul_screen_strength_tt
+			OR = {
+				has_modifier = overhaul_screen_orders
+				any_scope_ship = { count >= 3 overhaul_screen = yes }
+			}
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_modifier = overhaul_screen_orders
+				OR = { overhaul_screen_opportunity = no in_default = yes scaled_debt >= 0.35 }
+				OR = { overhaul_raid_opportunity = no in_default = yes scaled_debt >= 0.35 }
+			}
+			add = 40
+		}
+		else_if = {
+			limit = {
+				in_default = no
+				scaled_debt < 0.35
+				overhaul_screen_opportunity = yes
+				NOT = { has_modifier = overhaul_screen_orders }
+				NAND = { has_modifier = overhaul_raid_orders overhaul_raid_opportunity = yes }
+			}
+			add = 70
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_modifier = overhaul_screen_orders }
+			remove_modifier = overhaul_screen_orders
+			hidden_effect = { remove_variable = overhaul_tactical_order }
+		}
+		else = {
+			if = { limit = { has_modifier = overhaul_raid_orders } remove_modifier = overhaul_raid_orders }
+			add_modifier = { name = overhaul_screen_orders }
+			hidden_effect = { set_variable = { name = overhaul_tactical_order value = 2 } }
+		}
+		hidden_effect = {
+			set_variable = { name = overhaul_redeployment days = 180 }
 		}
 	}
 }

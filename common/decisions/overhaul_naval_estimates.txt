@@ -1,0 +1,49 @@
+﻿# The Admiralty reviews its commitments with the same fleet ledger as the normal monthly tiers.
+overhaul_home_estimates = {
+	is_shown = {
+		NOT = { has_variable = overhaul_home_commitment }
+		OR = {
+			has_modifier = modifier_naval_hegemony_tier_2
+			has_modifier = modifier_naval_hegemony_tier_3
+		}
+	}
+	possible = {
+		is_at_war = no
+		custom_tooltip = { text = overhaul_estimates_cd_tt NOT = { has_variable = overhaul_estimates_cd } }
+	}
+	when_taken = {
+		custom_tooltip = overhaul_home_estimates_tt
+		hidden_effect = {
+			set_variable = overhaul_home_commitment
+			set_variable = { name = overhaul_estimates_cd days = 365 }
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { OR = { in_default = yes scaled_debt >= 0.45 } }
+			add = 100
+		}
+	}
+}
+
+overhaul_ocean_estimates = {
+	is_shown = { has_variable = overhaul_home_commitment }
+	possible = {
+		custom_tooltip = { text = overhaul_estimates_cd_tt NOT = { has_variable = overhaul_estimates_cd } }
+	}
+	when_taken = {
+		custom_tooltip = overhaul_ocean_estimates_tt
+		hidden_effect = {
+			remove_variable = overhaul_home_commitment
+			set_variable = { name = overhaul_estimates_cd days = 365 }
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { in_default = no scaled_debt < 0.20 has_variable = overhaul_fleet_power var:overhaul_fleet_power >= 15000 overhaul_can_project = yes }
+			add = 100
+		}
+	}
+}

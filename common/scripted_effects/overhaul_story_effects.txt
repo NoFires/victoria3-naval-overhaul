@@ -1,0 +1,20 @@
+﻿# The permanent station contract replaces the temporary supply appropriation.
+overhaul_retire_coal_subsidy = {
+	if = {
+		limit = { has_modifier = modifier_naval_coaling_network }
+		remove_modifier = modifier_naval_coaling_network
+	}
+	if = {
+		limit = { has_modifier = modifier_naval_overseas_coaling_charter }
+		remove_modifier = modifier_naval_overseas_coaling_charter
+	}
+}
+
+# Preserve the cause in the hearing, then consume the report for all other schools.
+overhaul_file_battle_report = {
+	if = {
+		limit = { has_variable = overhaul_story_defeat }
+		set_variable = { name = overhaul_defeat_review days = 120 }
+		remove_variable = overhaul_story_defeat
+	}
+}

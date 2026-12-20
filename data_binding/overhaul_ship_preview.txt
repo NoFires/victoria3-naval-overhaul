@@ -1,0 +1,217 @@
+﻿# Design estimate in ShipTemplate + Country context. No changes to the player's ledger.
+# Compare with nte_single_ship_effective_tonnage and nte_compute_tonnage_breakdown.
+macro = {
+    definition = "IsnoHull(Kind)"
+    replace_with = "ObjectsEqual(ShipTemplate.GetType.Self, GetShipType(Kind).Self)"
+}
+
+macro = {
+    definition = "IsnoCoastal"
+    replace_with = "IsnoHull('ship_type_coastal_defense_ship')"
+}
+
+macro = {
+    definition = "IsnoCapital"
+    replace_with = "And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(IsnoCoastal))"
+}
+
+macro = {
+    definition = "IsnoCruiser"
+    replace_with = "And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), Not(Or(IsnoHull('ship_type_troop_ship'), IsnoHull('ship_type_early_troop_ship'))))"
+}
+
+macro = {
+    definition = "IsnoGunCruiser"
+    replace_with = "And(IsnoCruiser, Not(Or(IsnoHull('ship_type_aircraft_carrier'), IsnoHull('ship_type_seaplane_tender'))))"
+}
+
+macro = {
+    definition = "IsnoCounted"
+    replace_with = "Or(IsnoCoastal, Or(IsnoCapital, IsnoCruiser))"
+}
+
+macro = {
+    definition = "IsnoRound(Amount)"
+    replace_with = "IntToFixedPoint(FixedPointToInt(Add_CFixedPoint(Amount, '(CFixedPoint)0.5')))"
+}
+
+macro = {
+    definition = "IsnoHP"
+    replace_with = "IsnoRound(ShipTemplate.GetHitPointsMax)"
+}
+
+macro = {
+    definition = "IsnoCost"
+    replace_with = "IsnoRound(ShipTemplate.GetConstructionCost)"
+}
+
+macro = {
+    definition = "IsnoAtLimit(Stat,CapitalLimit,CruiserLimit)"
+    replace_with = "Or(And(IsnoCapital, GreaterThanOrEqualTo_CFixedPoint(Stat, CapitalLimit)), And(IsnoGunCruiser, GreaterThanOrEqualTo_CFixedPoint(Stat, CruiserLimit)))"
+}
+
+macro = {
+    definition = "IsnoHPLimit"
+    replace_with = "IsnoAtLimit(IsnoHP, Country.MakeScope.ScriptValue('nte_capital_hp_limit'), Country.MakeScope.ScriptValue('nte_cruiser_hp_limit'))"
+}
+
+macro = {
+    definition = "IsnoArmorLimit"
+    replace_with = "IsnoAtLimit(ShipTemplate.GetArmor, Country.MakeScope.ScriptValue('nte_capital_armor_limit'), Country.MakeScope.ScriptValue('nte_cruiser_armor_limit'))"
+}
+
+macro = {
+    definition = "IsnoCostLimit"
+    replace_with = "IsnoAtLimit(IsnoCost, Country.MakeScope.ScriptValue('nte_capital_cost_limit'), Country.MakeScope.ScriptValue('nte_cruiser_cost_limit'))"
+}
+
+macro = {
+    definition = "IsnoRedline"
+    replace_with = "Or(IsnoHPLimit, Or(IsnoArmorLimit, IsnoCostLimit))"
+}
+
+macro = {
+    definition = "IsnoHeavyCruiser"
+    replace_with = "And(IsnoGunCruiser, IsnoRedline)"
+}
+
+macro = {
+    definition = "IsnoCapitalBase"
+    replace_with = "Select_int32(IsnoHull('ship_type_monitor'), '(int32)10', Select_int32(IsnoHull('ship_type_ship_of_the_line'), '(int32)12', Select_int32(IsnoHull('ship_type_early_ironclad'), '(int32)18', Select_int32(IsnoHull('ship_type_modern_ironclad'), '(int32)24', Select_int32(IsnoHull('ship_type_pre_dreadnought'), '(int32)30', Select_int32(IsnoHull('ship_type_dreadnought'), '(int32)40', Select_int32(IsnoHull('ship_type_super_dreadnought'), '(int32)55', '(int32)20')))))))"
+}
+
+macro = {
+    definition = "IsnoCruiserBase"
+    replace_with = "Select_int32(IsnoHull('ship_type_frigate'), '(int32)3', Select_int32(IsnoHull('ship_type_iron_frigate'), '(int32)5', Select_int32(IsnoHull('ship_type_protected_cruiser'), '(int32)6', Select_int32(IsnoHull('ship_type_armored_cruiser'), '(int32)8', Select_int32(IsnoHull('ship_type_light_cruiser'), '(int32)9', Select_int32(IsnoHull('ship_type_seaplane_tender'), '(int32)13', Select_int32(IsnoHull('ship_type_aircraft_carrier'), '(int32)22', '(int32)6')))))))"
+}
+
+macro = {
+    definition = "IsnoScale(Coastal,Capital,Cruiser)"
+    replace_with = "Select_int32(IsnoCoastal, Coastal, Select_int32(IsnoCapital, Capital, Select_int32(IsnoCruiser, Cruiser, '(int32)0')))"
+}
+
+macro = {
+    definition = "IsnoBase"
+    replace_with = "IsnoScale('(int32)14', IsnoCapitalBase, IsnoCruiserBase)"
+}
+
+macro = {
+    definition = "IsnoPremium(Amount,Threshold,Increment,Ceiling)"
+    replace_with = "FixedPointToInt(Min_CFixedPoint(Ceiling, Max_CFixedPoint('(CFixedPoint)0', Divide_CFixedPoint(Subtract_CFixedPoint(Amount, Threshold), Increment))))"
+}
+
+macro = {
+    definition = "IsnoHPPremium"
+    replace_with = "IsnoScale( IsnoPremium(IsnoHP, '(CFixedPoint)1400', '(CFixedPoint)250', '(CFixedPoint)12'), IsnoPremium(IsnoHP, '(CFixedPoint)2000', '(CFixedPoint)200', '(CFixedPoint)40'), IsnoPremium(IsnoHP, '(CFixedPoint)1200', '(CFixedPoint)200', '(CFixedPoint)16'))"
+}
+
+macro = {
+    definition = "IsnoArmorPremium"
+    replace_with = "IsnoScale( IsnoPremium(ShipTemplate.GetArmor, '(CFixedPoint)40', '(CFixedPoint)20', '(CFixedPoint)8'), IsnoPremium(ShipTemplate.GetArmor, '(CFixedPoint)60', '(CFixedPoint)15', '(CFixedPoint)30'), IsnoPremium(ShipTemplate.GetArmor, '(CFixedPoint)50', '(CFixedPoint)20', '(CFixedPoint)14'))"
+}
+
+macro = {
+    definition = "IsnoCostPremium"
+    replace_with = "IsnoScale( IsnoPremium(IsnoCost, '(CFixedPoint)600', '(CFixedPoint)200', '(CFixedPoint)8'), IsnoPremium(IsnoCost, '(CFixedPoint)1000', '(CFixedPoint)400', '(CFixedPoint)35'), IsnoPremium(IsnoCost, '(CFixedPoint)600', '(CFixedPoint)200', '(CFixedPoint)14'))"
+}
+
+macro = {
+    definition = "IsnoDiscount"
+    replace_with = "And(And(IsnoCruiser, Not(IsnoHeavyCruiser)), EqualTo_CFixedPoint(Country.MakeScope.ScriptValue('overhaul_design_cruiser_rate'), '(CFixedPoint)0.72'))"
+}
+
+macro = {
+    definition = "IsnoDesignTons"
+    replace_with = "Multiply_CFixedPoint( IntToFixedPoint(Add_int32(Add_int32(IsnoBase, IsnoHPPremium), Add_int32(Add_int32(IsnoArmorPremium, IsnoCostPremium), Select_int32(IsnoHeavyCruiser, '(int32)8', '(int32)0')))), Divide_CFixedPoint(IntToFixedPoint(Select_int32(IsnoDiscount, '(int32)72', '(int32)100')), '(CFixedPoint)100'))"
+}
+
+macro = {
+    definition = "IsnoGlobalQuota"
+    replace_with = "And(Country.MakeScope.Var('gnl_participating_country').IsSet, Country.MakeScope.Var('nte_current_legal_limit').IsSet)"
+}
+
+macro = {
+    definition = "IsnoBilateralQuota"
+    replace_with = "And(Country.MakeScope.Var('nte_bilateral_restricted_flag').IsSet, Country.MakeScope.Var('nte_bilateral_cap').IsSet)"
+}
+
+macro = {
+    definition = "IsnoHasLedger"
+    replace_with = "And(Country.MakeScope.Var('nte_preview_raw_tonnage').IsSet, Country.MakeScope.Var('nte_reduction_pct').IsSet)"
+}
+
+macro = {
+    definition = "IsnoProjectedTons"
+    replace_with = "IsnoRound(Multiply_CFixedPoint( Add_CFixedPoint(Country.MakeScope.Var('nte_preview_raw_tonnage').GetValue, IsnoDesignTons), Divide_CFixedPoint(Subtract_CFixedPoint('(CFixedPoint)100', Country.MakeScope.Var('nte_reduction_pct').GetValue), '(CFixedPoint)100')))"
+}
+
+# Full-strength, unflagged hull. Sum fixed points before rounding for the display.
+macro = {
+    definition = "IsnoLine"
+    replace_with = "And(IsnoCapital, Not(IsnoHull('ship_type_monitor')))"
+}
+
+macro = {
+    definition = "IsnoScreen"
+    replace_with = "And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Not(IsnoHull('ship_type_submarine')))"
+}
+
+macro = {
+    definition = "IsnoNoPatrol"
+    replace_with = "Not(Or(IsnoLine, Or(IsnoCruiser, IsnoScreen)))"
+}
+
+macro = {
+    definition = "IsnoLineArmor"
+    replace_with = "Min_CFixedPoint('(CFixedPoint)220', Multiply_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)0.65'))"
+}
+
+macro = {
+    definition = "IsnoLineHull"
+    replace_with = "Min_CFixedPoint('(CFixedPoint)180', Divide_CFixedPoint(IsnoHP, '(CFixedPoint)45'))"
+}
+
+macro = {
+    definition = "IsnoLineRefit"
+    replace_with = "Min_CFixedPoint('(CFixedPoint)160', Divide_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)20'))"
+}
+
+macro = {
+    definition = "IsnoLinePower"
+    replace_with = "Add_CFixedPoint(Add_CFixedPoint(ShipTemplate.GetPowerProjection, IsnoLineArmor), Add_CFixedPoint(IsnoLineHull, IsnoLineRefit))"
+}
+
+macro = {
+    definition = "IsnoCruiserBasePower"
+    replace_with = "Multiply_CFixedPoint(ShipTemplate.GetPowerProjection, '(CFixedPoint)0.85')"
+}
+
+macro = {
+    definition = "IsnoCruiserArmor"
+    replace_with = "Min_CFixedPoint('(CFixedPoint)120', Multiply_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)0.45'))"
+}
+
+macro = {
+    definition = "IsnoCruiserSpeed"
+    replace_with = "Min_CFixedPoint('(CFixedPoint)150', Multiply_CFixedPoint(ShipTemplate.GetMovementSpeed, '(CFixedPoint)14'))"
+}
+
+macro = {
+    definition = "IsnoCruiserRefit"
+    replace_with = "Min_CFixedPoint('(CFixedPoint)110', Divide_CFixedPoint(Multiply_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)150'), '(CFixedPoint)3500'))"
+}
+
+macro = {
+    definition = "IsnoCruiserPower"
+    replace_with = "Add_CFixedPoint(Add_CFixedPoint(IsnoCruiserBasePower, IsnoCruiserSpeed), Add_CFixedPoint(IsnoCruiserArmor, IsnoCruiserRefit))"
+}
+
+macro = {
+    definition = "IsnoScreenPower"
+    replace_with = "Min_CFixedPoint('(CFixedPoint)30', Multiply_CFixedPoint(ShipTemplate.GetPowerProjection, '(CFixedPoint)0.12'))"
+}
+
+macro = {
+    definition = "IsnoProjectedPower(Baseline)"
+    replace_with = "Divide_CFixedPoint(Multiply_CFixedPoint(Baseline, Country.MakeScope.ScriptValue('mnms_national_projection_pct')), '(CFixedPoint)100')"
+}
