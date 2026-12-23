@@ -2,6 +2,11 @@
 
 # 更新日志 — 铁与蒸汽：海军大修
 
+## [v0.3.1] - 2026-12-23
+
+### 修复
+- 将 naval_battle_size 中 4 处对 MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER 宏的读取替换为原版字面量 20，修复与 Officer Class: General Staff 等调低该全局宏的模组联用时，无提督或低阶军官舰队在海战中接战上限被压至 5 艘的问题（未装此类模组时数值完全不变）。
+
 ## [v0.3.0] - 2026-12-20
 
 ### 新增

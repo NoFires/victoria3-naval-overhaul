@@ -1,12 +1,12 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# 铁与蒸汽：海军大修 Iron & Steam: Naval Overhaul `[早期测试版 v0.3.0]`
+# 铁与蒸汽：海军大修 Iron & Steam: Naval Overhaul `[早期测试版 v0.3.1]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3726415174-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174&l=schinese)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#版本信息)
 
-> **⚠ 早期测试版说明（v0.3.0）：**当前仍处于早期测试阶段，核心海战改动、10 槽舰船设计器、相关事件与模组联动已实装，长线平衡仍在持续调整，欢迎反馈 Bug 或平衡建议。
+> **⚠ 早期测试版说明（v0.3.1）：**当前仍处于早期测试阶段，核心海战改动、10 槽舰船设计器、相关事件与模组联动已实装，长线平衡仍在持续调整，欢迎反馈 Bug 或平衡建议。
 
 **《铁与蒸汽：海军大修》**是面向 **Victoria 3（`1.15.*`）** 的海军系统大修 Mod，调整了海上探测、接敌规模、舰船改装、破交封锁与海军 AI。
 
@@ -69,7 +69,7 @@
 
 ## 版本信息
 
-- **当前版本**：`v0.3.0`（早期测试版）
+- **当前版本**：`v0.3.1`（早期测试版）
 - **支持语言**：简体中文、English
 - **联机支持**：支持多人联机同步
 - **游戏版本**：Victoria 3 **`1.15.*`**（已适配 `1.15.3`）

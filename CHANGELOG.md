@@ -2,6 +2,11 @@
 
 # Changelog — Iron & Steam: Naval Overhaul
 
+## [v0.3.1] - 2026-12-23
+
+### Fixed
+- Replaced the four MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER define reads in naval_battle_size with the vanilla literal 20 so mods that lower that global define (such as Officer Class: General Staff) no longer cap uncommanded or junior-officer fleets down to 5 ships in naval battles. Behavior without such mods is unchanged.
+
 ## [v0.3.0] - 2026-12-20
 
 ### Added

@@ -1,12 +1,12 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# Iron & Steam: Naval Overhaul `[Early Demo v0.3.0]`
+# Iron & Steam: Naval Overhaul `[Early Demo v0.3.1]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3726415174-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
 
-> **⚠️ Early Demo Notice (`v0.3.0`):** Currently in early playable demo stage. Core naval combat changes, the 10-slot ship designer, related events, and companion mod integration are implemented while long-campaign pacing continues to be tuned. Bug reports and balance feedback are welcome.
+> **⚠️ Early Demo Notice (`v0.3.1`):** Currently in early playable demo stage. Core naval combat changes, the 10-slot ship designer, related events, and companion mod integration are implemented while long-campaign pacing continues to be tuned. Bug reports and balance feedback are welcome.
 
 **Iron & Steam: Naval Overhaul** is a naval warfare overhaul for **Victoria 3 (`1.15.*`)** covering naval detection, engagement battle size, ship design, convoy raiding, blockades, and naval AI.
 
@@ -69,7 +69,7 @@
 
 ## Version Info
 
-- **Current Version**: `v0.3.0` (Early Demo)
+- **Current Version**: `v0.3.1` (Early Demo)
 - **Supported Languages**: English, 简体中文
 - **Multiplayer**: Synchronized
 - **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)

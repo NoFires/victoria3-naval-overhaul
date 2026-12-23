@@ -595,7 +595,7 @@ def battle_sizes(
     side_a: List[ShipSpec], side_b: List[ShipSpec], mil_def: Dict[str, Any], command_limits: Tuple[int, int],
     contexts: Tuple[BattleContext, BattleContext] = NEUTRAL_SIDES,
 ) -> Tuple[int, int]:
-    fallback = int(mil_def.get("MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER", DEFAULT_NO_COMMANDER_LIMIT))
+    fallback = DEFAULT_NO_COMMANDER_LIMIT
     return (
         calc_naval_battle_size(side_a, side_b, command_limits[0], fallback, contexts[0]),
         calc_naval_battle_size(side_b, side_a, command_limits[1], fallback, contexts[1]),
@@ -1382,9 +1382,11 @@ def main() -> int:
                 second = simulate_battle_avg(pure, mixed, defines, 4, (40, 40), (line, line))
                 if not first["avg_exchange_a_to_b"] > 1 > second["avg_exchange_a_to_b"]:
                     failures.append(f"Mixed fleet lost its exchange advantage: {capital_id}/{escort_id}, {case}")
-        custom = {"MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER": 12}
-        if battle_sizes([ship] * 40, [ship] * 40, custom, (0, 40)) != (12, 30):
-            failures.append("Battle size ignored the formation fallback or side-specific command limit")
+        custom = {"MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER": 5}
+        if battle_sizes([ship] * 40, [ship] * 40, custom, (0, 40)) != (20, 30):
+            failures.append("Battle size was affected by lowered NO_COMMANDER define or broke side-specific command limit")
+        if battle_sizes([ship] * 40, [ship] * 40, custom, (5, 10)) != (20, 20):
+            failures.append("Battle size did not enforce literal 20 floor/cap for sub-20 commanders")
         for own, enemy, command, detection, expected in (
             (200, 100, 100, 10, 90),
             (100, 200, 100, 10, 85),

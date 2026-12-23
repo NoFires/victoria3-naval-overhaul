@@ -49,13 +49,13 @@ REPLACE:naval_battle_size = {
 			multiply = 0.5
 			desc = "[concept_command_limit]"
 		}
-		min = define:NMilitary|MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER
+		min = 20 # Literal vanilla default (20) so mods lowering MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER do not shrink naval battles
 	}
 	else_if = {
 		limit = {
 			NOT = { exists = scope:own_commander }
 		}
-		max = define:NMilitary|MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER
+		max = 20 # Literal vanilla default (20) so mods lowering MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER do not shrink naval battles
 	}
 
 	save_temporary_value_as = post_command_limit_base_amount_cap
@@ -234,12 +234,12 @@ REPLACE:naval_battle_size = {
 				scope:own_commander = {
 					add = this.command_limit_num_units
 				}
-				min = define:NMilitary|MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER
+				min = 20 # Literal vanilla default (20) so mods lowering MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER do not shrink naval battles
 				desc = "[concept_command_limit]"
 			}
 		}
 		else = {
-			max = define:NMilitary|MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER
+			max = 20 # Literal vanilla default (20) so mods lowering MILITARY_FORMATION_COMMAND_LIMIT_NO_COMMANDER do not shrink naval battles
 		}
 	}
 }
